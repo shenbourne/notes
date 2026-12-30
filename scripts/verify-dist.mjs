@@ -268,6 +268,12 @@ function runVerify() {
   const woff2Fonts = fs.readdirSync(ASSETS_DIR).filter((name) => /^KaTeX_.*\.woff2$/.test(name));
   assert(woff2Fonts.length === 19, `KaTeX woff2 字体应为 19 个，实际为 ${woff2Fonts.length}`);
   const styleCss = katexCss ? fs.readFileSync(katexCss, 'utf8') : '';
+  for (const selector of ['.VPDoc .content-container', '.VPDoc.has-aside .content-container']) {
+    assert(
+      /(?:^|;)\s*max-width:\s*700px\s*!important(?:\s*;|$)/.test(cssRule(styleCss, selector)),
+      `打包 CSS 未将 ${selector} 的正文最大宽度覆盖为 700px`,
+    );
+  }
   const desktopWrap = cssRule(mediaRules(styleCss, 'min-width:641px'), '.obsidian-image--wrap-right');
   const mobileWrap = cssRule(mediaRules(styleCss, 'max-width:640px'), '.obsidian-image--wrap-right');
   assert(
@@ -552,6 +558,7 @@ function runVerify() {
   console.log(` - KaTeX 公式渲染数：${katexSpanCount}，katex-error：${katexErrorCount}`);
   console.log(` - 行内 \\displaystyle：${displaystyleCount}/${inlineMathCount}（100%）；display 公式：${blockMathCount}/961（表格内 ${tableStats.displayMath}/176）`);
   console.log(` - 本地 KaTeX CSS：assets/${summary.katexCssAsset}；本地 KaTeX_*.woff2 字体：${summary.woff2FontCount} 个；未引用外部样式表或字体`);
+  console.log(' - 正文最大宽度：700px；有无右侧大纲均覆盖默认样式');
   console.log(` - 语法残留：双链 ${residualSummary.wikilink}、Callout ${residualSummary.callout}、裸块 ID ${residualSummary.blockId}、图片修饰 ${residualSummary.imageModifier}、未渲染 $$ ${residualSummary.doubleDollar}、未渲染 ::: ${residualSummary.containerFence}`);
   console.log(` - 站内锚点：${hashLinksMatched}/${hashLinksChecked} 命中（100%）；块双链 ${blockLinksChecked}/9，线性代数第 5 节标题双链 ${headingWikilinkChecked}/1`);
   console.log(` - 外部图片：${renderedImageUrls.length}/112，右环绕 ${wrapRightCount}/33，块级居中 ${wrapBlockCount}/1；桌面浮动、块级清除浮动与移动端居中规则齐全`);

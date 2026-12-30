@@ -1,3 +1,8 @@
+.VPDoc .content-container,
+.VPDoc.has-aside .content-container {
+  max-width: 700px !important;
+}
+
 .vp-doc {
   overflow-wrap: break-word;
 }
