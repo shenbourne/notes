@@ -1,8 +1,8 @@
 ---
-title: "「大学物理」Chapter 1 动力学"
+title: "Chapter 1 动力学"
 ---
 
-# 「大学物理」Chapter 1 动力学
+# Chapter 1 动力学
 
 ## 1 质点动力学
 

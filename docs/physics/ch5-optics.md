@@ -1,8 +1,8 @@
 ---
-title: "「大学物理」Chapter 5 光学"
+title: "Chapter 5 光学"
 ---
 
-# 「大学物理」Chapter 5 光学
+# Chapter 5 光学
 
 ## 11 光的干涉
 

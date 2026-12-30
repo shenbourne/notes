@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { NOTES } from './sync-obsidian.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST_DIR = path.join(ROOT_DIR, 'docs/.vitepress/dist');
@@ -45,6 +46,35 @@ function decodeEntities(text) {
     .replace(/&gt;/g, '>')
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&');
+}
+
+function textContent(html) {
+  return decodeEntities(html.replace(/<[^>]*>/g, '')).replace(/\u200B/g, '').trim();
+}
+
+function collectLinks(html) {
+  return [...html.matchAll(/<a\b[^>]*\bhref=(?:"([^"]*)"|'([^']*)')[^>]*>([\s\S]*?)<\/a>/g)]
+    .map(([, doubleQuoted, singleQuoted, content]) => ({
+      url: decodeEntities(doubleQuoted ?? singleQuoted),
+      title: textContent(content),
+    }));
+}
+
+function cssRule(css, selector) {
+  return [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .filter(([, selectors]) => selectors.trim() === selector || selectors.split(',').some((item) => item.trim() === selector))
+    .map(([, , declarations]) => declarations)
+    .join(';');
+}
+
+function mediaRules(css, condition) {
+  const prefix = `@media(${condition}){`;
+  const compact = css.replace(/\s/g, '');
+  const start = compact.indexOf(prefix);
+  if (start === -1) return '';
+  const inner = compact.slice(start + prefix.length);
+  const end = inner.indexOf('}}');
+  return end === -1 ? '' : inner.slice(0, end + 1);
 }
 
 function collectIds(html) {
@@ -114,24 +144,8 @@ function collectCallouts(html) {
 
 function extractImgSourcesFromMarkdown() {
   const urls = [];
-  const noteMds = [
-    'docs/complex-analysis.md',
-    'docs/probability-statistics.md',
-    'docs/theoretical-mechanics.md',
-    'docs/linear-algebra.md',
-    'docs/physics/ch1-dynamics.md',
-    'docs/physics/ch2-electromagnetism.md',
-    'docs/physics/ch3-thermodynamics.md',
-    'docs/physics/ch4-waves.md',
-    'docs/physics/ch5-optics.md',
-    'docs/physics/ch6-modern-physics.md',
-    'docs/calculus/part-1.md',
-    'docs/calculus/part-2.md',
-    'docs/calculus/part-3.md',
-    'docs/calculus/advanced.md',
-  ];
-  for (const rel of noteMds) {
-    const content = fs.readFileSync(path.join(ROOT_DIR, rel), 'utf8');
+  for (const { dest } of NOTES) {
+    const content = fs.readFileSync(path.join(ROOT_DIR, dest), 'utf8');
     for (const m of content.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)) urls.push(decodeEntities(m[1]));
   }
   return urls.sort();
@@ -153,6 +167,44 @@ function runVerify() {
     if (!htmlCache.has(rel)) htmlCache.set(rel, fs.readFileSync(path.join(DIST_DIR, rel), 'utf8'));
     return htmlCache.get(rel);
   };
+
+  const homeHtml = getHtml('index.html');
+  const homeNav = collectLinks(homeHtml.match(/<header class="VPNav"[^]*?<\/header>/)?.[0] ?? '');
+  const homeCards = new Map([...homeHtml.matchAll(
+    /<a class="note-card" href="([^"]+)"><strong>([^<]+)<\/strong><span>([^<]+)<\/span><\/a>/g,
+  )].map(([, url, title, description]) => [url, { title: textContent(title), description: textContent(description) }]));
+  const expectedTitles = new Map(NOTES.map(({ url, title }) => [url, title]));
+  const legacyTitle = /《数学分析[ +]*[IVⅠⅡⅢ]+》|《数学分析进阶》|「大学物理」Chapter/;
+  const hasCanonicalLabels = (links) => {
+    const noteLinks = links.filter(({ url }) => expectedTitles.has(url));
+    return new Set(noteLinks.map(({ url }) => url)).size === NOTES.length &&
+      noteLinks.every(({ url, title }) => expectedTitles.get(url) === title) &&
+      links.every(({ title }) => !legacyTitle.test(title));
+  };
+  assert(NOTES.length === NOTE_HTML_PAGES.length && homeCards.size === NOTES.length, '首页卡片或笔记数量不等于 14');
+  assert(hasCanonicalLabels(homeNav), '顶部导航未完整使用 14 个规范名称');
+  let verifiedNotes = 0;
+  for (const { title, url, dest, rel } of NOTES) {
+    const page = `${url.slice(1)}.html`;
+    assert(
+      NOTE_HTML_PAGES.includes(page) && dest === `docs${url}.md` && path.posix.basename(rel, '.md') === title,
+      `${url} 的路由、输出文件或源文件名与白名单不一致`,
+    );
+    const html = getHtml(page);
+    const markdown = fs.readFileSync(path.join(ROOT_DIR, dest), 'utf8').replace(/\r\n/g, '\n');
+    const pageTitle = textContent(html.match(/<title>([^<]+)<\/title>/)?.[1] ?? '');
+    const heading = textContent(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '');
+    assert(
+      markdown.startsWith(`---\ntitle: ${JSON.stringify(title)}\n---\n`) &&
+      pageTitle === `${title} | Bourne Shen 笔记库` && heading === title && !legacyTitle.test(title),
+      `${page} 的 frontmatter、<title> 或一级标题未同步为「${title}」`,
+    );
+    const card = homeCards.get(url);
+    assert(card?.title === title && card.description && !legacyTitle.test(card.description), `${url} 首页卡片名称或简介无效`);
+    const sidebar = collectLinks(html.match(/<aside class="VPSidebar"[^]*?<\/aside>/)?.[0] ?? '');
+    assert(hasCanonicalLabels(sidebar), `${page} 的侧栏未完整使用 14 个规范名称`);
+    verifiedNotes += 1;
+  }
 
   let katexErrorCount = 0;
   let katexSpanCount = 0;
@@ -215,15 +267,45 @@ function runVerify() {
   assert(Boolean(katexCss), 'assets 中未找到包含 KaTeX 规则的本地 CSS 文件');
   const woff2Fonts = fs.readdirSync(ASSETS_DIR).filter((name) => /^KaTeX_.*\.woff2$/.test(name));
   assert(woff2Fonts.length === 19, `KaTeX woff2 字体应为 19 个，实际为 ${woff2Fonts.length}`);
-  const customCssHasWrap = cssFiles.some((file) =>
-    fs.readFileSync(file, 'utf8').includes('.obsidian-image--wrap-right'),
+  const styleCss = katexCss ? fs.readFileSync(katexCss, 'utf8') : '';
+  const desktopWrap = cssRule(mediaRules(styleCss, 'min-width:641px'), '.obsidian-image--wrap-right');
+  const mobileWrap = cssRule(mediaRules(styleCss, 'max-width:640px'), '.obsidian-image--wrap-right');
+  assert(
+    /float:right\b/.test(desktopWrap) && /max-width:45%/.test(desktopWrap) &&
+    /float:none\b/.test(mobileWrap) && /max-width:100%/.test(mobileWrap) && /margin:[^;]+auto\b/.test(mobileWrap) &&
+    /text-align:\s*center\b/.test(cssRule(styleCss, '.obsidian-image--wrap-block')),
+    '打包 CSS 未保留桌面右浮动、移动端居中和块级图片居中',
   );
-  assert(customCssHasWrap, 'assets 中未找到图片环绕 CSS 规则');
-  const tableCss = katexCss ? fs.readFileSync(katexCss, 'utf8') : '';
-  const cellRule = tableCss.match(/\.vp-doc table th\s*,\s*\.vp-doc table td\s*\{([^}]+)\}/)?.[1] ?? '';
-  const tableCentered = /text-align:\s*center\s*!important\b/.test(cellRule) &&
-    /vertical-align:\s*middle\b/.test(cellRule);
+  for (const selector of ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', '.katex-block', '.katex-display', 'hr', '.custom-block', 'table']) {
+    const clearRule = [...cssRule(styleCss, `.vp-doc ${selector}`).matchAll(/\bclear:\s*([-\w]+)/g)].at(-1);
+    assert(clearRule?.[1] === 'both', `${selector} 未清除图片浮动`);
+  }
+  for (const mode of ['', '.dark ']) {
+    for (const [type, channel] of [['definition', 1], ['theorem', 2]]) {
+      const rule = cssRule(styleCss, `${mode}.vp-doc .custom-block.${type}`);
+      const background = rule.match(/--lesson-bg:\s*#([\da-f]{6})\b/i)?.[1];
+      const rgb = background?.match(/../g).map((hex) => parseInt(hex, 16)) ?? [];
+      assert(rgb.length === 3 && rgb.every((value, index) => index === channel || value < rgb[channel]),
+        `${mode || '浅色 '}${type} 未使用预期的${type === 'definition' ? '绿' : '蓝'}色背景`);
+    }
+  }
+  assert(
+    /background-color:var\(--lesson-bg\)/.test(cssRule(styleCss, '.vp-doc .custom-block:is(.definition,.theorem)')) &&
+    /background-color:var\(--vp-custom-block-info-bg\)/.test(cssRule(styleCss, '.custom-block.info')),
+    '定义、定理或默认 info 容器未应用对应的背景色',
+  );
+  const tableRule = cssRule(styleCss, '.vp-doc table');
+  const headerRule = cssRule(styleCss, '.vp-doc table th');
+  const tableCentered = [headerRule, cssRule(styleCss, '.vp-doc table td')].every((rule) =>
+    /text-align:\s*center\s*!important\b/.test(rule) && /vertical-align:\s*middle\b/.test(rule));
   assert(tableCentered, '打包 CSS 未将表格单元格水平与垂直居中，或无法覆盖原 Markdown 的对齐');
+  assert(
+    /white-space:\s*nowrap\b/.test(headerRule) && /overflow-x:\s*auto\b/.test(tableRule) &&
+    /width:\s*fit-content\b/.test(tableRule) && /margin:[^;]+auto\b/.test(tableRule),
+    '打包 CSS 未保留表头不换行、窄表居中或宽表横向滚动',
+  );
+  assert(/text-align:\s*center\b/.test(cssRule(styleCss, '.katex-display>.katex')), '行间公式未居中');
+  assert(!/@import[^;]*?(?:https?:)?\/\//i.test(styleCss), '打包 CSS 加载了外部样式表');
 
   const residualSummary = { wikilink: 0, callout: 0, blockId: 0, imageModifier: 0, doubleDollar: 0, containerFence: 0 };
   const calloutCounts = { total: 0, definition: 0, theorem: 0, info: 0 };
@@ -241,8 +323,8 @@ function runVerify() {
     const callouts = checked.match(/\[![A-Za-z]+\]/g) ?? [];
     const blockIds = visible.match(/\^[A-Za-z0-9][A-Za-z0-9-]{4,}/g) ?? [];
     const modifiers =
-      visible.match(/\|\s*(?:wrap-(?:right|left|block)|gap-0|\d{2,4})(?=[|\]\s<]|$)/gi) ?? [];
-    const escapedWidth = visible.match(/\\\|\d+/g) ?? [];
+      visible.match(/\|\s*(?:wrap-(?:right|left|block)|gap-0|width|\d{2,4})(?=[|\]\s<]|$)/gi) ?? [];
+    const escapedWidth = visible.match(/\\\|(?:width|\d+)\b/gi) ?? [];
     const dd = visible.match(/\$\$/g) ?? [];
     const containerFences = visible.match(/:{3,}/g) ?? [];
     residualSummary.wikilink += wikilinks.length;
@@ -307,6 +389,7 @@ function runVerify() {
     idsByFile.set(rel, collectIds(getHtml(rel)));
   }
   let hashLinksChecked = 0;
+  let hashLinksMatched = 0;
   let blockLinksChecked = 0;
   let headingWikilinkChecked = 0;
   const sourceHeadingAdditions = new Set([
@@ -320,12 +403,11 @@ function runVerify() {
   for (const file of allHtmlFiles) {
     const rel = path.relative(DIST_DIR, file).replace(/\\/g, '/');
     const html = getHtml(rel);
-    for (const match of html.matchAll(/<a\b[^>]*\bhref=(?:"([^"]*)"|'([^']*)')/g)) {
-      const href = decodeEntities(match[1] ?? match[2]);
-      if (/^(?:https?:|mailto:|tel:|javascript:)/i.test(href)) continue;
+    for (const { url: href, title } of collectLinks(html)) {
+      if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(href)) continue;
       const hashIdx = href.indexOf('#');
       if (hashIdx === -1 || hashIdx === href.length - 1) continue;
-      const urlPart = href.slice(0, hashIdx);
+      const urlPart = href.slice(0, hashIdx).split('?')[0];
       let hash = href.slice(hashIdx + 1);
       try {
         hash = decodeURIComponent(hash);
@@ -333,38 +415,52 @@ function runVerify() {
         // keep raw hash
       }
       const targetRel = urlPart ? resolveHtmlFileFromUrlPath(urlPart, rel) : rel;
-      if (!targetRel) continue;
       hashLinksChecked += 1;
+      if (!targetRel) {
+        errors.push(`${rel} 的链接 href="${href}" 指向不存在的页面`);
+        continue;
+      }
       const targetIds = idsByFile.get(targetRel) ?? new Set();
       if (!targetIds.has(hash)) {
         errors.push(`${rel} 的链接 href="${href}" 在目标页 ${targetRel} 中找不到对应 id`);
+        continue;
       }
+      hashLinksMatched += 1;
       if (hash.startsWith('block-')) blockLinksChecked += 1;
-      if (hash === '五、矩阵相似常考题型') headingWikilinkChecked += 1;
+      if (rel === 'linear-algebra.html' && targetRel === rel && title === '相似对角化' &&
+        hash === '_5-矩阵相似常考题型') headingWikilinkChecked += 1;
       if (targetRel === 'probability-statistics.html' && sourceHeadingAdditions.has(hash)) {
         sourceHeadingAdditionsChecked.add(hash);
       }
     }
   }
-  assert(blockLinksChecked >= 9, `转换后的 #block- 链接数量不足（期望至少 9，实际 ${blockLinksChecked}）`);
+  assert(blockLinksChecked === 9, `转换后的 #block- 链接数量应为 9，实际 ${blockLinksChecked}`);
   assert(sourceHeadingAdditionsChecked.size === sourceHeadingAdditions.size, '概率统计新增的 5 个标题锚点未全部命中');
   assert(
     hashLinksChecked === 516 + sourceHeadingAdditions.size,
     `站内锚点应为 521 个（原有 516 个、源笔记新增 5 个），实际为 ${hashLinksChecked}`,
   );
-  assert(headingWikilinkChecked >= 1, '未找到线性代数标题双链转换后的 #五、矩阵相似常考题型 链接');
+  assert(headingWikilinkChecked === 1, '线性代数「相似对角化」标题双链未命中新节号 #_5-矩阵相似常考题型');
 
   const renderedImageUrls = [];
   let wrapRightCount = 0;
+  let wrapBlockCount = 0;
   for (const rel of NOTE_HTML_PAGES) {
     const html = getHtml(rel);
     for (const m of html.matchAll(/<img\b[^>]*\bsrc=(?:"([^"]*)"|'([^']*)')/g)) {
       const src = decodeEntities(m[1] ?? m[2]);
       if (src.startsWith('http://') || src.startsWith('https://')) renderedImageUrls.push(src);
     }
-    wrapRightCount += (
-      html.match(/<figure\b[^>]*class="[^"]*\bobsidian-image--wrap-right\b[^"]*"/g) ?? []
-    ).length;
+    for (const [figure] of html.matchAll(/<figure\b[^>]*\bclass="[^"]*\bobsidian-image--wrap-(?:right|block)\b[^"]*"[^>]*>/g)) {
+      if (figure.includes('obsidian-image--wrap-right')) {
+        wrapRightCount += 1;
+        assert(/--image-wrap-width:\s*\d+px/.test(figure), `${rel} 的右环绕图片未保留宽度`);
+      } else {
+        wrapBlockCount += 1;
+        assert(rel === 'complex-analysis.html' && figure.includes('obsidian-image--gap-0') &&
+          /max-width:\s*250px\b/.test(figure), `${rel} 的块级图片未保留 gap-0 和 250px 宽度`);
+      }
+    }
   }
   assert(renderedImageUrls.length === 112, `外部图片数量应为 112，实际为 ${renderedImageUrls.length}`);
   const expectedUrls = extractImgSourcesFromMarkdown();
@@ -374,15 +470,17 @@ function runVerify() {
     '构建后的图片 URL 列表与同步生成 Markdown 中的图片 URL 不完全一致',
   );
   assert(wrapRightCount === 33, `右环绕图片（obsidian-image--wrap-right）应为 33 处，实际为 ${wrapRightCount}`);
+  assert(wrapBlockCount === 1, `块级居中图片应为 1 处，实际为 ${wrapBlockCount}`);
 
   const opticsHtml = getHtml('physics/ch5-optics.html');
-  const anchorMatch =
-    opticsHtml.match(/<p><strong>几何光学三定律<\/strong><\/p>/) ??
-    opticsHtml.match(/<h3\b[^>]*id="[^"]*12-1-[^"]*"[^>]*>/);
-  assert(Boolean(anchorMatch), 'ch5-optics.html 未找到几何光学三定律（12.1 节）结构起点');
-  if (anchorMatch && anchorMatch.index !== undefined) {
-    const start = anchorMatch.index + anchorMatch[0].length;
-    const section = opticsHtml.slice(start, start + 12000);
+  const opticsSection = opticsHtml.match(
+    /<h3\b[^>]*id="_11-1-几何光学简介"[^>]*>[^]*?<\/h3>((?:(?!<h[23]\b)[\s\S])*)/,
+  )?.[1] ?? '';
+  const opticsLaws = '<p><strong>几何光学三定律</strong></p>';
+  const opticsLawsIndex = opticsSection.indexOf(opticsLaws);
+  assert(opticsLawsIndex !== -1, 'ch5-optics.html 未在光学 11.1 节找到几何光学三定律');
+  if (opticsLawsIndex !== -1) {
+    const section = opticsSection.slice(opticsLawsIndex + opticsLaws.length).split('<p><strong>全反射')[0];
     const figureMatch = section.match(
       /<figure\b[^>]*obsidian-image--wrap-right[^>]*--image-wrap-width:\s*166px/,
     );
@@ -390,14 +488,14 @@ function runVerify() {
     const ulPos = section.indexOf('<ul');
     const ulEnd = section.indexOf('</ul>');
     const formulaPos = section.indexOf('katex-display', ulEnd);
-    assert(figurePos !== -1, '12.1 节缺少 166px 宽的 wrap-right 光路图');
+    assert(figurePos !== -1, '11.1 节缺少 166px 宽的 wrap-right 光路图');
     assert(
       figurePos !== -1 && ulPos > figurePos && ulEnd > ulPos && formulaPos > ulEnd,
-      '12.1 节结构顺序异常（应为 wrap-right 图 -> 左侧无序列表 -> 下方公式）',
+      '11.1 节结构顺序异常（应为 wrap-right 图 -> 左侧无序列表 -> 下方公式）',
     );
     if (ulPos !== -1 && ulEnd !== -1) {
       const liCount = (section.slice(ulPos, ulEnd).match(/<li>/g) ?? []).length;
-      assert(liCount === 3, `12.1 节光路图下无序列表应有 3 项，实际为 ${liCount}`);
+      assert(liCount === 3, `11.1 节光路图下无序列表应有 3 项，实际为 ${liCount}`);
     }
   }
 
@@ -450,17 +548,18 @@ function runVerify() {
 
   console.log('构建产物校验全部通过：');
   console.log(` - 核心页面：${summary.corePagesFound}/15（dist 全部 HTML 页面：${summary.totalHtmlPages}）`);
+  console.log(` - 规范标题与路由：${verifiedNotes}/14 篇；frontmatter、<title>、一级标题、顶部导航、侧栏和首页卡片一致`);
   console.log(` - KaTeX 公式渲染数：${katexSpanCount}，katex-error：${katexErrorCount}`);
   console.log(` - 行内 \\displaystyle：${displaystyleCount}/${inlineMathCount}（100%）；display 公式：${blockMathCount}/961（表格内 ${tableStats.displayMath}/176）`);
   console.log(` - 本地 KaTeX CSS：assets/${summary.katexCssAsset}；本地 KaTeX_*.woff2 字体：${summary.woff2FontCount} 个；未引用外部样式表或字体`);
   console.log(` - 语法残留：双链 ${residualSummary.wikilink}、Callout ${residualSummary.callout}、裸块 ID ${residualSummary.blockId}、图片修饰 ${residualSummary.imageModifier}、未渲染 $$ ${residualSummary.doubleDollar}、未渲染 ::: ${residualSummary.containerFence}`);
-  console.log(` - 站内锚点核验：${hashLinksChecked} 个带片段链接全部命中目标 id（原有 516 个、概率统计新增 ${sourceHeadingAdditionsChecked.size} 个，其中 #block- 链接 ${blockLinksChecked} 个）`);
-  console.log(` - 外部图片：${renderedImageUrls.length}/112（URL 与源图床链接逐一一致），右环绕图片 ${wrapRightCount}/33`);
-  console.log(` - 全站 Callout：${calloutCounts.total} 个（definition ${calloutCounts.definition}、theorem ${calloutCounts.theorem}、默认 info ${calloutCounts.info}）`);
+  console.log(` - 站内锚点：${hashLinksMatched}/${hashLinksChecked} 命中（100%）；块双链 ${blockLinksChecked}/9，线性代数第 5 节标题双链 ${headingWikilinkChecked}/1`);
+  console.log(` - 外部图片：${renderedImageUrls.length}/112，右环绕 ${wrapRightCount}/33，块级居中 ${wrapBlockCount}/1；桌面浮动、块级清除浮动与移动端居中规则齐全`);
+  console.log(` - 全站 Callout：${calloutCounts.total} 个（definition ${calloutCounts.definition}、theorem ${calloutCounts.theorem}、默认 info ${calloutCounts.info}）；浅色/深色配色通过`);
   console.log(` - probability-statistics.html：definition ${probabilityCallouts.definition}、theorem ${probabilityCallouts.theorem}、默认 info ${probabilityCallouts.info}；「定理 7」含 B_n^2 的极限为 display，其余 ${theoremSevenInline.length} 处行内公式均为 \\displaystyle`);
   console.log(` - complex-analysis 10.2 节：${laplacePropertiesPassed}/6 条性质的 display 公式在各自的列表项内`);
   console.log(` - 表格：${tableStats.tables} 张 / ${tableStats.rows} 行 / ${tableStats.cells} 单元格结构完整；打包 CSS 水平与垂直居中，覆盖 ${tableStats.inlineAlignmentOverrides} 个非居中内联样式`);
-  console.log(' - ch5-optics 12.1 节：wrap-right 光路图 -> 3 项左侧无序列表 -> 下方居中公式结构完整');
+  console.log(' - ch5-optics 11.1 节：wrap-right 光路图 -> 3 项左侧无序列表 -> 下方居中公式结构完整');
 }
 
 runVerify();

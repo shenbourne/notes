@@ -13,139 +13,91 @@ export const NOTES = [
     dest: 'docs/complex-analysis.md',
     url: '/complex-analysis',
     title: '「复变函数」复习笔记',
-    searchDir: '',
-    markers: ['## 2 初等函数'],
   },
   {
     rel: '「概率统计」复习笔记.md',
     dest: 'docs/probability-statistics.md',
     url: '/probability-statistics',
     title: '「概率统计」复习笔记',
-    searchDir: '',
-    markers: ['## 1 概率论的基本概念'],
   },
   {
     rel: '「理论力学」复习笔记.md',
     dest: 'docs/theoretical-mechanics.md',
     url: '/theoretical-mechanics',
     title: '「理论力学」复习笔记',
-    searchDir: '',
-    markers: ['## 1 静力学'],
   },
   {
     rel: '「线性代数」复习笔记.md',
     dest: 'docs/linear-algebra.md',
     url: '/linear-algebra',
     title: '「线性代数」复习笔记',
-    searchDir: '',
-    markers: ['## 一、行列式常考题型'],
   },
   {
-    rel: '「基础物理学」复习笔记/「大学物理」Chapter 1 动力学.md',
-    altRels: ['「基础物理学」复习笔记/Chapter 1 动力学.md'],
+    rel: '「基础物理学」复习笔记/Chapter 1 动力学.md',
     dest: 'docs/physics/ch1-dynamics.md',
     url: '/physics/ch1-dynamics',
-    title: '「大学物理」Chapter 1 动力学',
-    searchDir: '「基础物理学」复习笔记',
-    markers: ['## 1 质点动力学'],
+    title: 'Chapter 1 动力学',
   },
   {
-    rel: '「基础物理学」复习笔记/「大学物理」Chapter 2 电磁学.md',
-    altRels: ['「基础物理学」复习笔记/Chapter 2 电磁学.md'],
+    rel: '「基础物理学」复习笔记/Chapter 2 电磁学.md',
     dest: 'docs/physics/ch2-electromagnetism.md',
     url: '/physics/ch2-electromagnetism',
-    title: '「大学物理」Chapter 2 电磁学',
-    searchDir: '「基础物理学」复习笔记',
-    markers: ['## 4 静电场'],
+    title: 'Chapter 2 电磁学',
   },
   {
-    rel: '「基础物理学」复习笔记/「大学物理」Chapter 3 热学.md',
-    altRels: ['「基础物理学」复习笔记/Chapter 3 热学.md'],
+    rel: '「基础物理学」复习笔记/Chapter 3 热学.md',
     dest: 'docs/physics/ch3-thermodynamics.md',
     url: '/physics/ch3-thermodynamics',
-    title: '「大学物理」Chapter 3 热学',
-    searchDir: '「基础物理学」复习笔记',
-    markers: ['## 7 气体动理论'],
+    title: 'Chapter 3 热学',
   },
   {
-    rel: '「基础物理学」复习笔记/「大学物理」Chapter 4 振动与波.md',
-    altRels: ['「基础物理学」复习笔记/Chapter 4 振动与波.md'],
+    rel: '「基础物理学」复习笔记/Chapter 4 振动与波.md',
     dest: 'docs/physics/ch4-waves.md',
     url: '/physics/ch4-waves',
-    title: '「大学物理」Chapter 4 振动与波',
-    searchDir: '「基础物理学」复习笔记',
-    markers: ['## 9 机械振动'],
+    title: 'Chapter 4 振动与波',
   },
   {
-    rel: '「基础物理学」复习笔记/「大学物理」Chapter 5 光学.md',
-    altRels: ['「基础物理学」复习笔记/Chapter 5 光学.md'],
+    rel: '「基础物理学」复习笔记/Chapter 5 光学.md',
     dest: 'docs/physics/ch5-optics.md',
     url: '/physics/ch5-optics',
-    title: '「大学物理」Chapter 5 光学',
-    searchDir: '「基础物理学」复习笔记',
-    markers: ['## 12 光的干涉'],
+    title: 'Chapter 5 光学',
   },
   {
-    rel: '「基础物理学」复习笔记/「大学物理」Chapter 6 近代物理.md',
-    altRels: ['「基础物理学」复习笔记/Chapter 6 近代物理.md'],
+    rel: '「基础物理学」复习笔记/Chapter 6 近代物理.md',
     dest: 'docs/physics/ch6-modern-physics.md',
     url: '/physics/ch6-modern-physics',
-    title: '「大学物理」Chapter 6 近代物理',
-    searchDir: '「基础物理学」复习笔记',
-    markers: ['## 3 相对论基础'],
+    title: 'Chapter 6 近代物理',
   },
   {
-    rel: '「数学分析」复习笔记/《数学分析+I》复习笔记.md',
-    altRels: ['「数学分析」复习笔记/《数学分析 I》复习笔记.md'],
+    rel: '「数学分析」复习笔记/Chapter 1 实数完备性与一元微分学.md',
     dest: 'docs/calculus/part-1.md',
     url: '/calculus/part-1',
-    title: '《数学分析 I》复习笔记',
-    searchDir: '「数学分析」复习笔记',
-    uuid: '019ee822-e9a2-710b-ba16-094d66c69dd3',
-    markers: ['## 1 数列的极限', '## 2 无穷小与无穷大'],
+    title: 'Chapter 1 实数完备性与一元微分学',
   },
   {
-    rel: '「数学分析」复习笔记/《数学分析+II》复习笔记.md',
-    altRels: ['「数学分析」复习笔记/《数学分析 II》复习笔记.md'],
+    rel: '「数学分析」复习笔记/Chapter 2 一元积分学与函数项级数.md',
     dest: 'docs/calculus/part-2.md',
     url: '/calculus/part-2',
-    title: '《数学分析 II》复习笔记',
-    searchDir: '「数学分析」复习笔记',
-    uuid: '019ee862-69ec-7388-9d1b-9abce81f7121',
-    markers: ['## 8 不定积分', '## 9 定积分'],
+    title: 'Chapter 2 一元积分学与函数项级数',
   },
   {
-    rel: '「数学分析」复习笔记/《数学分析+III》复习笔记.md',
-    altRels: ['「数学分析」复习笔记/《数学分析 III》复习笔记.md'],
+    rel: '「数学分析」复习笔记/Chapter 3 多元微积分与含参变量积分.md',
     dest: 'docs/calculus/part-3.md',
     url: '/calculus/part-3',
-    title: '《数学分析 III》复习笔记',
-    searchDir: '「数学分析」复习笔记',
-    uuid: '019ee876-c0ac-704d-85c3-46840b90fecf',
-    markers: ['## 15 多元函数的极限与连续', '## 16 多元函数微分学'],
+    title: 'Chapter 3 多元微积分与含参变量积分',
   },
   {
-    rel: '「数学分析」复习笔记/《数学分析进阶》复习笔记.md',
+    rel: '「数学分析」复习笔记/Chapter 4 微分方程与傅里叶分析初步.md',
     dest: 'docs/calculus/advanced.md',
     url: '/calculus/advanced',
-    title: '《数学分析进阶》复习笔记',
-    searchDir: '「数学分析」复习笔记',
-    markers: ['## 微分方程', '## Fourier 级数'],
+    title: 'Chapter 4 微分方程与傅里叶分析初步',
   },
 ];
 
-const LINK_TARGET_URLS = new Map();
-for (const note of NOTES) {
-  const base = path.posix.basename(note.rel, '.md');
-  LINK_TARGET_URLS.set(base, note.url);
-  LINK_TARGET_URLS.set(note.title, note.url);
-  for (const alt of note.altRels ?? []) {
-    LINK_TARGET_URLS.set(path.posix.basename(alt, '.md'), note.url);
-  }
-}
-LINK_TARGET_URLS.set('《数学分析+I》复习笔记', '/calculus/part-1');
-LINK_TARGET_URLS.set('《数学分析+II》复习笔记', '/calculus/part-2');
-LINK_TARGET_URLS.set('《数学分析+III》复习笔记', '/calculus/part-3');
+const LINK_TARGET_URLS = new Map(NOTES.flatMap(({ rel, url }) => [
+  [path.posix.basename(rel, '.md'), url],
+  [rel.slice(0, -'.md'.length), url],
+]));
 
 const CALLOUT_TYPES = {
   note: 'info',
@@ -185,33 +137,6 @@ function stripFrontmatter(markdown) {
   const after = text.slice(end + 4);
   if (!/^[ \t]*(?:\n|$)/.test(after)) return text;
   return after.replace(/^[ \t]*\n/, '');
-}
-
-function resolveSourcePath(entry, sourceDir) {
-  for (const rel of [entry.rel, ...(entry.altRels ?? [])]) {
-    const abs = path.resolve(sourceDir, rel);
-    if (fs.existsSync(abs) && fs.statSync(abs).isFile()) return abs;
-  }
-
-  const searchDir = path.resolve(sourceDir, entry.searchDir);
-  const candidates = fs
-    .readdirSync(searchDir)
-    .filter((name) => name.endsWith('.md') && name !== 'README.md')
-    .map((name) => path.join(searchDir, name));
-
-  const matches = [];
-  for (const file of candidates) {
-    const raw = fs.readFileSync(file, 'utf8');
-    if (entry.uuid && raw.includes(`id: ${entry.uuid}`)) {
-      matches.unshift(file);
-      continue;
-    }
-    const normalizeH2Numbers = (s) => s.replace(/^##\s+\d+\s+/gm, '## ');
-    const body = normalizeH2Numbers(stripFrontmatter(raw));
-    if (entry.markers.every((marker) => body.includes(normalizeH2Numbers(marker)))) matches.push(file);
-  }
-  if (matches.length === 1) return matches[0];
-  throw new Error(`无法唯一定位源笔记 ${entry.title}（候选数：${matches.length}）`);
 }
 
 function escapeHtml(value) {
@@ -479,8 +404,9 @@ function transformWikilinks(text, currentEntry, slugForHeading) {
     const filePart = hashIdx === -1 ? target : target.slice(0, hashIdx);
     const sub = hashIdx === -1 ? '' : target.slice(hashIdx + 1);
     const basePrefix = filePart
-      ? LINK_TARGET_URLS.get(filePart) ?? LINK_TARGET_URLS.get(filePart.replace(/\.md$/, '')) ?? ''
+      ? LINK_TARGET_URLS.get(filePart.replace(/\\/g, '/').replace(/\.md$/, ''))
       : '';
+    if (filePart && !basePrefix) throw new Error(`${currentEntry.title}：双链目标不在同步白名单中：${target}`);
 
     let href;
     if (!sub) {
@@ -601,7 +527,7 @@ export async function syncObsidian({ sourceDir, rootDir = ROOT_DIR, log = consol
   const summary = [];
   const pendingWrites = [];
   for (const entry of NOTES) {
-    const sourcePath = resolveSourcePath(entry, src);
+    const sourcePath = path.resolve(src, entry.rel);
     const raw = fs.readFileSync(sourcePath, 'utf8');
     const output = transformNote(raw, entry, slugForHeading);
     const destAbs = path.join(rootDir, entry.dest);

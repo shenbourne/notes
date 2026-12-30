@@ -13,9 +13,9 @@ title: "「线性代数」复习笔记"
 | 相似  | 特征值与特征向量、相似对角化、相似的性质、对称矩阵相似对角化                   |
 | 二次型 | 二次性的矩阵形式、二次型的秩、正交变换化为标准型、配方法化为标准型、惯性定理和规范形、正定二次型 |
 
-## 一、行列式常考题型
+## 1 行列式常考题型
 
-### 1. 一二三阶行列式的计算
+### 1.1 一二三阶行列式的计算
 
 ```math
 \begin{vmatrix}
@@ -27,7 +27,7 @@ title: "「线性代数」复习笔记"
 
 使用对角线法则
 
-### 2. 特殊行列式计算
+### 1.2 特殊行列式计算
 
 ```math
 \begin{vmatrix}
@@ -77,7 +77,7 @@ n &  &  &  & a_{n}
 
 爪型行列式：用每一行分别减去第一行，化成三角形行列式
 
-### 3. 范德蒙德行列式
+### 1.3 范德蒙德行列式
 
 ```math
 \begin{vmatrix}
@@ -109,7 +109,7 @@ a^2 & b^2 & c^2
 \end{vmatrix} = -(a+b+c)f(b-a)(c-a)(c-b)
 ```
 
-### 4. 分块行列式
+### 1.4 分块行列式
 
 ```math
 \begin{vmatrix}
@@ -180,7 +180,7 @@ O & |A|B^* \\
 \end{array} \right)
 ```
 
-### 5. 行列式展开定理
+### 1.5 行列式展开定理
 
 ```math
 A=\sum_{i=1}^{n}a_{1i}A_{1i}
@@ -200,9 +200,9 @@ a_{31} & a_{32} & a_{33}
 \end{vmatrix}
 ```
 
-## 二、矩阵常考题型
+## 2 矩阵常考题型
 
-### 1. 矩阵的乘法
+### 2.1 矩阵的乘法
 
 ```math
 (a_{ij})_{m\times r}\times(b_{ij})_{r\times n} = (c_{ij})_{m\times n}，其中\ 
@@ -211,7 +211,7 @@ c_{ij} = \sum_{k=1}^{n} a_{ik} b_{kj} = a_{i1} b_{1j} + a_{i2} b_{2j} + \cdots +
 
 注意：左边列数=右边行数；一般不具备交换律 $AB\neq BA$
 
-### 2. 逆矩阵与伴随矩阵
+### 2.2 逆矩阵与伴随矩阵
 
 逆矩阵求法：
 ```math
@@ -229,13 +229,13 @@ A_{1n} & A_{2n} & \cdots & A_{nn}
 \end{pmatrix}
 ```
 
-### 4. 矩阵的高次幂
+### 2.3 矩阵的高次幂
 
-使用[相似对角化](#%E4%BA%94%E3%80%81%E7%9F%A9%E9%98%B5%E7%9B%B8%E4%BC%BC%E5%B8%B8%E8%80%83%E9%A2%98%E5%9E%8B)，求得可逆矩阵 $P$ 使得 $P^{-1}AP=\Lambda$，此时$A^{n}=P\Lambda^{n}P^{-1}$
+使用[相似对角化](#_5-%E7%9F%A9%E9%98%B5%E7%9B%B8%E4%BC%BC%E5%B8%B8%E8%80%83%E9%A2%98%E5%9E%8B)，求得可逆矩阵 $P$ 使得 $P^{-1}AP=\Lambda$，此时$A^{n}=P\Lambda^{n}P^{-1}$
 
 秩1矩阵（如$r(A)=1$）可化为$A=\alpha \beta^{T}$，此时$A^{n}=\alpha \beta^{T} \alpha \dots\beta^{T}\alpha\beta^{T}=\alpha(\alpha,\beta)^{n-1}\beta^{T}=(\alpha,\beta)^{n-1}A$
 
-### 5. 矩阵的秩
+### 2.4 矩阵的秩
 
 ```math
 \begin{pmatrix} 
@@ -254,7 +254,7 @@ A_{1n} & A_{2n} & \cdots & A_{nn}
 若 $\beta_{1},\beta_{2},\dots,\beta_{s}$ 在基 $\alpha_{1},\alpha_{2},\dots,\alpha_{t}$ 下的表示为 $\gamma_{1},\gamma_{2},\dots,\gamma _s$，即$\beta_{i}=(\alpha_{1},\alpha_{2},\dots,\alpha_{t})\gamma_{i},\ i=1,2,\dots,s$，则$(\beta_{1},\beta_{2},\dots,\beta_{s})=(\alpha_{1},\alpha_{2},\dots,\alpha_{t})(\gamma_{1},\gamma_{2},\dots,\gamma_{s})$
 此时若 $(\gamma_{1},\gamma_{2},\dots,\gamma_{s})$ 列满秩，即 $\gamma_{1},\gamma_{2},\dots,\gamma_{s}$ 线性无关，则$r(\beta_{1},\beta_{2},\dots,\beta_{s})=r(\alpha_{1},\alpha_{2},\dots,\alpha_{t})$. <span id="block-77b832"></span>
 
-### 6. 矩阵方程
+### 2.5 矩阵方程
 
 ```math
 \begin{cases}
@@ -284,9 +284,9 @@ $AXB=C$ 问题：
 - $A$、$B$均可逆时，可化为$X=A^{-1}BC^{-1}$
 - $A$、$B$均不可逆时，先设$Y=XB$，通过上文方法求得$AY=C$的解，再将解代入$XB=Y$用上文方法求得$X$的解
 
-## 三、向量常考题型
+## 3 向量常考题型
 
-### 1. 判断向量组线性相关性
+### 3.1 判断向量组线性相关性
 
 通过行秩判断：一般用于具体向量
 - 线性相关：$r(\alpha_{1},\alpha_{2},\dots,\alpha_{m})<m$
@@ -297,19 +297,19 @@ $AXB=C$ 问题：
 - 线性相关：存在不全为零的数 $k_{1},k_{2},\dots,k_{m}$，使得 $k_{1}\alpha_{1}+k_{2}\alpha_{2}+\dots+k_{m}\alpha_{m}=0$.
 - 线性无关：$k_{1}\alpha_{1}+k_{2}\alpha_{2}+\dots+k_{m}\alpha_{m}=0$，当且仅当$k_{1}=k_{2}=\dots=k_{m}=0$.
 
-### 2. 向量的线性表示
+### 3.2 向量的线性表示
 
 求 $k_{1},k_{2},\dots ,k_{m}$ 使得 $k_{1}\alpha_{1}+k_{2}\alpha_{2}+\dots+k_{m}\alpha_{m}=\beta$. 也即求 $Ax=\beta$，其中$A=(\alpha_{1},\alpha_{2},\dots,\alpha_{m})$，$x=(x_{1},x_{2},\dots,x_{m})^{T}$
 
-### 3. 极大线性无关组
+### 3.3 极大线性无关组
 
 将向量拼成矩阵$A=(\alpha_{1},\alpha_{2},\dots,\alpha_{m})$，再通过初等行变换化为阶梯型。主元所在列对应原向量组成极大线性无关组 $(\alpha_{i_{1}},\alpha_{i_{2}},\dots,\alpha_{i_{r}})$
 
 之后对矩阵进行初等行变换 $(\alpha_{i_{1}},\alpha_{i_{2}},\dots,\alpha_{i_{r}}|\alpha_{j})\xrightarrow{r} (E_{r}|\gamma_{j}),\ 1\leq j\leq m$ 可以将 $a_{j}$ 在基 $(\alpha_{i_{1}},\alpha_{i_{2}},\dots,\alpha_{i_{r}})$ 下的坐标 $\gamma_{j}$.
 
-## 四、方程组常考题型
+## 4 方程组常考题型
 
-### 1. 线性方程组解的情况
+### 4.1 线性方程组解的情况
 
 ```math
 Carmer法则，对\ Ax=0： \begin{cases}
@@ -326,7 +326,7 @@ r(A) < r(A | b) & \text{无解}
 \end{cases}
 ```
 
-### 2. 方程组基础解系求法
+### 4.2 方程组基础解系求法
 
 对增广矩阵 $(A|b)$ 进行初等行变换化为阶梯型矩阵，此时每个非零行第一个非零元素所在列 $(i_{1},i_{2},\dots,i_{r})$ 对应的未知元 $(x_{i_{1}},x_{i_{2}},\dots,x_{i_{r}})$ 称为主元，除了主元之外的未知元称为自由变量。令自由变量为任意常数，即可写出通解。
 
@@ -340,7 +340,7 @@ r(A) < r(A | b) & \text{无解}
 - 故任意 $n-r(A)$ 个线性无关的解向量，都可以组成 $Ax=0$ 的基础解系，基础解系并不唯一。
 - 可以通过 [左乘列满秩矩阵不改变矩阵的秩](/linear-algebra#block-77b832) 快速判断一组基础解系的线性组合是否仍为其基础解系。
 
-### 3. 方程组通解求法
+### 4.3 方程组通解求法
 
 方程组 $Ax=0$ 的任意解的线性组合也为 $Ax=0$ 的解，如 $\xi_{1},\xi_{2},\dots,\xi_{s}$ 是 $Ax=0$ 的基础解系，则 $\displaystyle\left\{ \left.\sum_{i=1}^{s}k_{i}\xi_{i} \right| k_{i} \in \mathbb{F},\ i=1,2,\dots,s\right\}$ 为 $Ax=0$ 的解集.
 
@@ -382,9 +382,9 @@ endif
 @enduml
 ```
 
-## 五、矩阵相似常考题型
+## 5 矩阵相似常考题型
 
-### 1. 求特征值/特征向量、相似对角化梗概
+### 5.1 求特征值/特征向量、相似对角化梗概
 
 ```math
 A\xi=\lambda \xi
@@ -395,7 +395,7 @@ A\xi=\lambda \xi
 
 相似对角化：写出 $P = (\xi_{1},\xi_{2},\dots,\xi_{n})$，$\Lambda = \begin{pmatrix} \lambda_{1} \\ & \lambda_{2} \\ & & \ddots \\ & & & \lambda_{n} \end{pmatrix}$
 
-### 2. 特征值、特征向量性质
+### 5.2 特征值、特征向量性质
 
 ```math
 \begin{cases}
@@ -420,7 +420,7 @@ A可逆\Longleftrightarrow|A|\neq 0\Longleftrightarrow A不存在0特征值
 \end{array}
 ```
 
-### 3. 相似对角化
+### 5.3 相似对角化
 
 矩阵 $A$ 可以相似对角化的充要条件：$A$ 有 $n$ 个线性无关的特征向量
 
@@ -460,7 +460,7 @@ graph LR
     Ln --> Sn --> Xn
 ```
 
-### 4. 相似的性质
+### 5.4 相似的性质
 
 相似的定义：设 $A,\ B$ 都是 $n$ 阶矩阵，若存在可逆矩阵 $P$ 使得$P^{-1}AP=B$, 则称矩阵$A$与$B$相似.
 
@@ -476,7 +476,7 @@ r(A) = r(B) \\
 \end{cases}
 ```
 
-### 5. 对称矩阵的相似对角化
+### 5.5 对称矩阵的相似对角化
 
 对称矩阵 $A$ 必定可相似对角化
 
@@ -510,9 +510,9 @@ graph LR
 
 此时令 $Q=(e_{1},e_{2},\dots,e_{n})$ 即为正交矩阵，$\Lambda= \begin{pmatrix} \lambda_{1} \\ & \lambda_{2} \\ & & \ddots \\ & & & \lambda_{n} \end{pmatrix}$，则有 $Q^{-1}AQ=\Lambda$
 
-## 六、二次型常考题型
+## 6 二次型常考题型
 
-### 1. 二次型的矩阵形式
+### 6.1 二次型的矩阵形式
 
 ```math
 f(x_{1},x_{2},\dots,x_{n})=\sum_{1\leq i\leq j\leq n}^{}a_{ij}x_{i}x_{j}
@@ -529,7 +529,7 @@ x_n & \dfrac{a_{1n}}{2} & \dfrac{a_{2n}}{2} & \dots  & a_{nn}
 \end{array}
 ```
 
-### 2. 二次型的秩
+### 6.2 二次型的秩
 
 ```math
 \begin{pmatrix} 
@@ -541,15 +541,15 @@ x_n & \dfrac{a_{1n}}{2} & \dfrac{a_{2n}}{2} & \dots  & a_{nn}
 \end{pmatrix}
 ```
 
-### 3. 正交变换为标准型
+### 6.3 正交变换为标准型
 
 将 $A$ 正交相似对角化，之后令 $x=Qy$ 化为标准型 $f=\lambda_{1}y_{1}+\lambda_{2}y_{2}+\dots+\lambda_{n}y_{n}$
 
-### 4. 配方法化为标准型
+### 6.4 配方法化为标准型
 
 当 $f$ 为含有交叉项的二次型时，可化为标准型$f=k_{1}(x_{1}-?x_{2}-\dots-?x_{n})^{2}+k_{2}(x_{2}-?x_{3}-\dots-?x_{n})+\dots+k_{n}x_{n}^{2}$
 
-### 5. 惯性定理/规范形
+### 6.5 惯性定理/规范形
 
 规范型：将标准型前的系数全部化为1/-1/0
 
@@ -563,7 +563,7 @@ x_n & \dfrac{a_{1n}}{2} & \dfrac{a_{2n}}{2} & \dots  & a_{nn}
 - 负惯性指数 $q$ =标准形负平方项的个数=负特征值的个数=规范形“－1”的个数
 
 二次型矩阵的秩：$r(A)=p+q$
-### 6. 正定二次型
+### 6.6 正定二次型
 
 设二次型 $f=x^{T}Ax$ 为正定二次型，若 $f>0,\ \forall x\neq0$.
 

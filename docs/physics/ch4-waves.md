@@ -1,8 +1,8 @@
 ---
-title: "「大学物理」Chapter 4 振动与波"
+title: "Chapter 4 振动与波"
 ---
 
-# 「大学物理」Chapter 4 振动与波
+# Chapter 4 振动与波
 
 ## 8 机械振动
 

@@ -1,8 +1,8 @@
 ---
-title: "「大学物理」Chapter 3 热学"
+title: "Chapter 3 热学"
 ---
 
-# 「大学物理」Chapter 3 热学
+# Chapter 3 热学
 
 ## 6 气体动理论
 

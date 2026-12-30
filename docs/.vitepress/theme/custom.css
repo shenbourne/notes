@@ -64,10 +64,6 @@
   margin: 1.25rem 0;
 }
 
-.vp-doc .custom-block .katex-display {
-  clear: none;
-}
-
 .vp-doc :is(p, li, td, th, .custom-block-title):has(.katex:not(.katex-display .katex)) {
   line-height: 1.85;
 }

@@ -1,8 +1,8 @@
 ---
-title: "「大学物理」Chapter 2 电磁学"
+title: "Chapter 2 电磁学"
 ---
 
-# 「大学物理」Chapter 2 电磁学
+# Chapter 2 电磁学
 
 ---
 ## 3 静电场

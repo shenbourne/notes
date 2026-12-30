@@ -1,8 +1,8 @@
 ---
-title: "「大学物理」Chapter 6 近代物理"
+title: "Chapter 6 近代物理"
 ---
 
-# 「大学物理」Chapter 6 近代物理
+# Chapter 6 近代物理
 
 ## 14 相对论基础
 
