@@ -1,8 +1,10 @@
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import MarkdownIt from 'markdown-it';
 import { NOTES } from './sync-obsidian.mjs';
+import { tableSpans } from '../docs/.vitepress/table-spans.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST_DIR = path.join(ROOT_DIR, 'docs/.vitepress/dist');
@@ -27,6 +29,12 @@ const CORE_PAGES = [
 ];
 const NOTE_HTML_PAGES = CORE_PAGES.slice(1);
 const tableParser = new MarkdownIt({ html: true });
+const expectedSpans = [
+  'probability-statistics.html:6:2:1:2x1:均值',
+  'probability-statistics.html:7:2:1:2x1:均值差',
+  'physics/ch3-thermodynamics.html:2:1:1:1x2:热循环：',
+  'physics/ch3-thermodynamics.html:2:3:1:1x2:制冷循环：',
+].sort();
 
 function walkFiles(dir, suffix) {
   const out = [];
@@ -72,11 +80,15 @@ function cssRule(css, selector) {
 function mediaRules(css, condition) {
   const prefix = `@media(${condition}){`;
   const compact = css.replace(/\s/g, '');
-  const start = compact.indexOf(prefix);
-  if (start === -1) return '';
-  const inner = compact.slice(start + prefix.length);
-  const end = inner.indexOf('}}');
-  return end === -1 ? '' : inner.slice(0, end + 1);
+  const rules = [];
+  let start = compact.indexOf(prefix);
+  while (start !== -1) {
+    const end = compact.indexOf('}}', start + prefix.length);
+    if (end === -1) break;
+    rules.push(compact.slice(start + prefix.length, end + 1));
+    start = compact.indexOf(prefix, end + 2);
+  }
+  return rules.join('');
 }
 
 function collectIds(html) {
@@ -233,10 +245,17 @@ async function runVerify() {
   const headingCounts = new Map();
   const mathmlPattern = /<span class="katex-mathml"><math\b[^]*?<\/math><\/span>/g;
   const latexCommand = /\\+[A-Za-z]+/;
-  const tableStats = { tables: 0, rows: 0, cells: 0, displayMath: 0, inlineAlignmentOverrides: 0 };
+  const headingIds = [];
+  const actualSpans = [];
+  const tableStats = { tables: 0, rows: 0, cells: 0, slots: 0, rowspans: 0, colspans: 0, displayMath: 0, inlineAlignmentOverrides: 0 };
   for (const file of allHtmlFiles) {
     const rel = path.relative(DIST_DIR, file).replace(/\\/g, '/');
     const html = getHtml(rel);
+    if (NOTE_HTML_PAGES.includes(rel)) {
+      for (const [, id] of html.matchAll(/<h[1-6]\b[^>]*\sid="([^"]+)"/g)) {
+        headingIds.push(`/${rel.slice(0, -5)}#${id}`);
+      }
+    }
     katexErrorCount += (html.match(/class=(?:"[^"]*\bkatex-error\b|'[^']*\bkatex-error\b)/g) ?? []).length;
     const renderedCount = (html.match(/class="katex(?:\s|")/g) ?? []).length;
     const formulas = collectMath(html);
@@ -272,26 +291,56 @@ async function runVerify() {
       styledInlineCount === inlineFormulas.length,
       `${rel} 的行内公式仅有 ${styledInlineCount}/${inlineFormulas.length} 使用有效的 \\displaystyle`,
     );
-    for (const [table] of html.matchAll(/<table\b[^>]*>[\s\S]*?<\/table>/g)) {
+    for (const [tableIndex, [table]] of [...html.matchAll(/<table\b[^>]*>[\s\S]*?<\/table>/g)].entries()) {
       tableStats.tables += 1;
       let columnCount;
-      for (const [row] of table.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/g)) {
-        tableStats.rows += 1;
-        const cells = [...row.matchAll(/<t[dh]\b([^>]*)>([\s\S]*?)<\/t[dh]>/g)];
-        columnCount ??= cells.length;
-        assert(cells.length > 0 && cells.length === columnCount, `${rel} 存在表格行列结构异常`);
-        tableStats.cells += cells.length;
-        for (const [, attrs, body] of cells) {
-          tableStats.displayMath += collectMath(body).filter(({ display }) => display).length;
-          const alignment = attrs.match(/\bstyle="[^"]*?\btext-align\s*:\s*([^;"]+)/i)?.[1]?.trim();
-          if (alignment && !/^center\b/i.test(alignment)) {
-            assert(!/!\s*important/i.test(alignment), `${rel} 存在无法被样式表覆盖的表格内联对齐`);
-            tableStats.inlineAlignmentOverrides += 1;
+      let tableRow = 0;
+      const location = `${rel}:${tableIndex + 1}`;
+      for (const [, section] of table.matchAll(/<t(?:head|body)\b[^>]*>([\s\S]*?)<\/t(?:head|body)>/g)) {
+        const rows = [...section.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)];
+        const grid = rows.map(() => []);
+        for (const [rowIndex, [, row]] of rows.entries()) {
+          tableStats.rows += 1;
+          tableRow += 1;
+          let column = 0;
+          for (const [, attrs, body] of row.matchAll(/<t[dh]\b([^>]*)>([\s\S]*?)<\/t[dh]>/g)) {
+            while (grid[rowIndex][column]) column += 1;
+            const rowspan = Number(attrs.match(/\browspan="(\d+)"/)?.[1] ?? 1);
+            const colspan = Number(attrs.match(/\bcolspan="(\d+)"/)?.[1] ?? 1);
+            assert(!/^(?:\^{1,2}|<)$/.test(textContent(body)), `${location} 有未转换的合并标记`);
+            assert(rowspan > 0 && colspan > 0 && rowIndex + rowspan <= rows.length, `${location} 的跨度无效或跨表头/表身`);
+            for (const covered of grid.slice(rowIndex, rowIndex + rowspan)) {
+              for (let slot = column; slot < column + colspan; slot += 1) {
+                assert(!covered[slot], `${location} 有重叠的合并单元格`);
+                covered[slot] = true;
+              }
+            }
+            if (rowspan > 1 || colspan > 1) {
+              actualSpans.push(`${location}:${tableRow}:${column + 1}:${rowspan}x${colspan}:${textContent(body.split('<span class="katex')[0]).trim()}`);
+            }
+            if (rowspan > 1) tableStats.rowspans += 1;
+            if (colspan > 1) tableStats.colspans += 1;
+            column += colspan;
+            tableStats.cells += 1;
+            tableStats.displayMath += collectMath(body).filter(({ display }) => display).length;
+            const alignment = attrs.match(/\bstyle="[^"]*?\btext-align\s*:\s*([^;"]+)/i)?.[1]?.trim();
+            if (alignment && !/^center\b/i.test(alignment)) {
+              assert(!/!\s*important/i.test(alignment), `${location} 存在无法被样式表覆盖的表格内联对齐`);
+              tableStats.inlineAlignmentOverrides += 1;
+            }
           }
+        }
+        for (const slots of grid) {
+          columnCount ??= slots.length;
+          const filled = slots.filter(Boolean).length;
+          assert(filled > 0 && filled === columnCount && slots.length === columnCount, `${location} 展开合并后行列结构异常`);
+          tableStats.slots += filled;
         }
       }
     }
   }
+  assert(headingIds.length === 496 && createHash('sha256').update(JSON.stringify(headingIds.sort())).digest('hex') ===
+    '27c49a6d3c2b05879427d1cdde0a43a7374f1531880d2f4e0e10dac19a0f3717', '496 个标题 ID 与更新前的基线不一致');
   assert(katexSpanCount === 5442, `KaTeX 公式总数应为 5442，实际为 ${katexSpanCount}`);
   assert(katexErrorCount === 0, `katex-error 数量应为 0，实际为 ${katexErrorCount}`);
   assert(inlineMathCount === 4481, `单美元行内公式应为 4481 处，实际为 ${inlineMathCount}`);
@@ -326,15 +375,30 @@ async function runVerify() {
   }
   assert(tableStats.displayMath === 176, `表格 display 公式应为 176 处，实际为 ${tableStats.displayMath}`);
   assert(
-    tableStats.tables === 73 && tableStats.rows === 258 && tableStats.cells === 723,
-    `表格结构应为 73 张 / 258 行 / 723 单元格，实际为 ${tableStats.tables}/${tableStats.rows}/${tableStats.cells}`,
+    tableStats.tables === 73 && tableStats.rows === 258 && tableStats.cells === 719 && tableStats.slots === 723,
+    `表格结构应为 73 张 / 258 行 / 719 单元格（723 展开格位），实际为 ${tableStats.tables}/${tableStats.rows}/${tableStats.cells}/${tableStats.slots}`,
   );
+  assert(JSON.stringify(actualSpans.sort()) === JSON.stringify(expectedSpans),
+    `合并位置或内容与盘点不符：${actualSpans.join('；')}`);
+
+  const spanParser = new MarkdownIt().use(tableSpans);
+  const spanFixture = spanParser.render([
+    '| **标题** || 尾列 |', '| --- | --- | --- |',
+    '| ^ |   | 普通空格 |', '| **基点** || 值 |', '| ^^ | < | 值 |', '| ^ | ^ | 值 |',
+  ].join('\n'));
+  assert(/<th colspan="2"><strong>标题<\/strong><\/th>/.test(spanFixture) &&
+    /<td>\^<\/td>\n<td><\/td>/.test(spanFixture) &&
+    /<td colspan="2" rowspan="3"><strong>基点<\/strong><\/td>/.test(spanFixture) &&
+    !/rowspan=/.test(spanParser.render('| a | b |\n| - | - |\n| c ||\n| ^^ | d |')),
+  '表格规则未能保留空白、隔离表头/表身，或正确处理连续及矩形合并');
 
   const [, maxwellTable, maxwellParagraph] = getHtml('physics/ch2-electromagnetism.html').match(
     /<h4\b[^>]*>[^<]*真空中的麦克斯韦方程组[^]*?<\/h4>\s*(<table\b[^]*?<\/table>)\s*<p>([^]*?)<\/p>/,
   ) ?? [];
   const maxwellBody = maxwellTable?.match(/<tbody\b[^>]*>([^]*?)<\/tbody>/)?.[1] ?? '';
   const maxwellRows = (maxwellBody.match(/<tr\b/g) ?? []).length;
+  assert(/<thead\b[^>]*>\s*<tr\b[^>]*>\s*<th(?![^>]*\b(?:colspan|rowspan)=)[^>]*>\s*<\/th>/.test(maxwellTable ?? ''),
+    '麦克斯韦方程组表头首格必须保持原样为空，不能参与合并');
   assert(
     maxwellRows === 1 && !textContent(maxwellTable ?? '').includes('为电场强度') &&
     /^其中，.*为电场强度/.test(textContent(maxwellParagraph ?? '')),
@@ -357,10 +421,20 @@ async function runVerify() {
     );
   }
   const rootRule = cssRule(styleCss, ':root');
-  for (const [property, width] of [['--vp-layout-max-width', '1760px'], ['--vp-sidebar-width', '344px']]) {
+  for (const [property, width] of [['--vp-layout-max-width', '1880px'], ['--vp-sidebar-width', '344px'], ['--notes-aside-width', '344px']]) {
     const effective = [...rootRule.matchAll(new RegExp(`${property}:\\s*([^;]+)`, 'g'))].at(-1)?.[1]?.trim();
     assert(effective === width, `打包 CSS 的 ${property} 应为 ${width}，实际为 ${effective}`);
   }
+  const rightAside = cssRule(styleCss, '.VPDoc.has-sidebar .aside');
+  const outlineMath = cssRule(styleCss.replace(/,\s+/g, ','), ':is(.VPDocAsideOutline,.VPLocalNavOutlineDropdown) .outline-link .katex');
+  assert(/flex:0 0 var\(--notes-aside-width\)/.test(rightAside) && /max-width:var\(--notes-aside-width\)/.test(rightAside) &&
+    /width:calc\(var\(--notes-aside-width\)\s*-\s*16px\)/.test(cssRule(styleCss, '.VPDoc.has-sidebar .aside-container')) &&
+    /display:inline-block/.test(outlineMath) && /visibility:hidden/.test(cssRule(styleCss, '.outline-math-clipped')),
+  '打包 CSS 缺少 344px 右侧目录或目录公式截断保护');
+  const spanRule = cssRule(styleCss, '.vp-doc table :is(th,td):is([rowspan],[colspan])');
+  assert(/text-align:center!important/.test(spanRule) && /vertical-align:middle/.test(spanRule) &&
+    /border-color:var\(--vp-c-divider\)/.test(spanRule) && /background:var\(--vp-c-bg-soft\)/.test(spanRule),
+  '打包 CSS 缺少合并单元格居中、边框或主题背景');
   const desktopWrap = cssRule(mediaRules(styleCss, 'min-width:641px'), '.obsidian-image--wrap-right');
   const mobileWrap = cssRule(mediaRules(styleCss, 'max-width:640px'), '.obsidian-image--wrap-right');
   assert(
@@ -393,7 +467,7 @@ async function runVerify() {
     /text-align:\s*center\s*!important\b/.test(rule) && /vertical-align:\s*middle\b/.test(rule));
   assert(tableCentered, '打包 CSS 未将表格单元格水平与垂直居中，或无法覆盖原 Markdown 的对齐');
   assert(
-    /white-space:\s*nowrap\b/.test(headerRule) && /overflow-x:\s*auto\b/.test(tableRule) &&
+    /white-space:\s*nowrap\b/.test(headerRule) && /overflow-x:\s*auto\b/.test(tableRule) && /position:\s*relative\b/.test(tableRule) &&
     /width:\s*fit-content\b/.test(tableRule) && /margin:[^;]+auto\b/.test(tableRule),
     '打包 CSS 未保留表头不换行、窄表居中或宽表横向滚动',
   );
@@ -646,17 +720,19 @@ async function runVerify() {
   console.log(` - 规范标题与路由：${verifiedNotes}/14 篇；frontmatter、<title>、一级标题、顶部导航、侧栏和首页卡片一致`);
   console.log(` - KaTeX 公式渲染数：${katexSpanCount}，katex-error：${katexErrorCount}`);
   console.log(` - 行内 \\displaystyle：${displaystyleCount}/${inlineMathCount}（100%）；display 公式：${blockMathCount}/961（表格内 ${tableStats.displayMath}/176）`);
-  console.log(` - 公式标题：${mathHeadings.size}/16（概率统计 14、振动与波 1、光学 1）；本地搜索标题完整，零 LaTeX 源码泄露`);
+  console.log(` - 标题 ID：${headingIds.length}/496 与基线一致；公式标题：${mathHeadings.size}/16（概率统计 14、振动与波 1、光学 1）`);
+  console.log(` - 本地搜索：${path.basename(searchAssets[0])}，标题完整、零 LaTeX 源码泄露`);
   console.log(` - 本地 KaTeX CSS：assets/${summary.katexCssAsset}；本地 KaTeX_*.woff2 字体：${summary.woff2FontCount} 个；未引用外部样式表或字体`);
-  console.log(' - 正文最大宽度：900px；侧栏：344px；布局最大宽度：1760px');
+  console.log(' - 正文最大宽度：900px；左侧栏 / 右侧目录：344px / 344px；布局最大宽度：1880px');
   console.log(` - 语法残留：双链 ${residualSummary.wikilink}、Callout ${residualSummary.callout}、裸块 ID ${residualSummary.blockId}、图片修饰 ${residualSummary.imageModifier}、未渲染 $$ ${residualSummary.doubleDollar}、未渲染 ::: ${residualSummary.containerFence}`);
   console.log(` - 站内锚点：${hashLinksMatched}/${hashLinksChecked} 命中（100%）；块双链 ${blockLinksChecked}/9，线性代数第 5 节标题双链 ${headingWikilinkChecked}/1`);
   console.log(` - 外部图片：${renderedImageUrls.length}/112，右环绕 ${wrapRightCount}/33，块级居中 ${wrapBlockCount}/1；桌面浮动、块级清除浮动与移动端居中规则齐全`);
   console.log(` - 全站 Callout：${calloutCounts.total} 个（definition ${calloutCounts.definition}、theorem ${calloutCounts.theorem}、默认 info ${calloutCounts.info}）；浅色/深色配色通过`);
   console.log(` - probability-statistics.html：definition ${probabilityCallouts.definition}、theorem ${probabilityCallouts.theorem}、默认 info ${probabilityCallouts.info}；「定理 7」含 B_n^2 的极限为 display，其余 ${theoremSevenInline.length} 处行内公式均为 \\displaystyle`);
   console.log(` - complex-analysis 10.2 节：${laplacePropertiesPassed}/6 条性质的 display 公式在各自的列表项内`);
-  console.log(` - 表格：${tableStats.tables} 张 / ${tableStats.rows} 行 / ${tableStats.cells} 单元格，无非表格续行；水平与垂直居中，覆盖 ${tableStats.inlineAlignmentOverrides} 个非居中内联样式；表内公式无独立滚动`);
-  console.log(` - 真空麦克斯韦方程组：${maxwellRows} 行数据，电场强度说明为表后独立段落`);
+  console.log(` - 表格：${tableStats.tables} 张 / ${tableStats.rows} 行 / ${tableStats.cells} 单元格（${tableStats.slots} 展开格位）；水平与垂直居中，覆盖 ${tableStats.inlineAlignmentOverrides} 个内联样式；无吞段或表内公式独立滚动`);
+  console.log(` - 合并单元格：${tableStats.rowspans} 个 rowspan、${tableStats.colspans} 个 colspan；均值、均值差、热循环、制冷循环位置正确，无裸标记`);
+  console.log(` - 真空麦克斯韦方程组：首格保持为空、${maxwellRows} 行数据，电场强度说明为表后独立段落`);
   console.log(' - ch5-optics 11.1 节：wrap-right 光路图 -> 3 项左侧无序列表 -> 下方居中公式结构完整');
 }
 

@@ -1,6 +1,7 @@
 :root {
-  --vp-layout-max-width: 1760px;
+  --vp-layout-max-width: 1880px;
   --vp-sidebar-width: 344px;
+  --notes-aside-width: 344px;
   --notes-layout-gutter: max(0px, calc((100vw - var(--vp-layout-max-width)) / 2));
 }
 
@@ -14,19 +15,47 @@
 }
 
 :is(.VPDocAsideOutline, .VPLocalNavOutlineDropdown) .outline-link .katex {
+  display: inline-block;
   font-size: 0.92em;
   line-height: 1.1;
   vertical-align: baseline;
   color: inherit;
 }
 
+.outline-math-clipped {
+  visibility: hidden;
+}
+
 @media (min-width: 1280px) {
+  .VPDoc.has-sidebar.has-aside {
+    padding-inline: 24px;
+  }
+
   .VPDoc.has-sidebar .container .content {
     min-width: 0;
   }
 
+  .VPDoc.has-sidebar.has-aside .container > .content {
+    padding-inline: 16px;
+  }
+
   .VPDoc.has-sidebar .aside {
-    flex: 0 0 256px;
+    flex: 0 0 var(--notes-aside-width);
+    max-width: var(--notes-aside-width);
+    padding-inline: 16px 0;
+  }
+
+  .VPDoc.has-sidebar .aside.left-aside {
+    padding-inline: 0 16px;
+  }
+
+  .VPDoc.has-sidebar .aside-container,
+  .VPDoc.has-sidebar .aside-curtain {
+    width: calc(var(--notes-aside-width) - 16px);
+  }
+
+  .VPDoc.has-sidebar .aside-content {
+    width: 100%;
   }
 }
 
@@ -37,8 +66,9 @@
   }
 
   .Layout aside.VPSidebar {
-    width: calc(var(--vp-sidebar-width) + var(--notes-layout-gutter));
-    padding-left: calc(32px + var(--notes-layout-gutter));
+    left: var(--notes-layout-gutter);
+    width: var(--vp-sidebar-width);
+    padding-left: 32px;
   }
 }
 
@@ -82,6 +112,7 @@
 
 .vp-doc table {
   display: block;
+  position: relative;
   width: fit-content;
   max-width: 100%;
   overflow-x: auto;
@@ -97,6 +128,13 @@
 
 .vp-doc table th {
   white-space: nowrap;
+}
+
+.vp-doc table :is(th, td):is([rowspan], [colspan]) {
+  text-align: center !important;
+  vertical-align: middle;
+  border-color: var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
 }
 
 .vp-doc table .katex-display {
@@ -115,6 +153,15 @@
 
 .vp-doc .katex:not(.katex-display .katex) {
   line-height: 1.35;
+}
+
+@media (max-width: 640px) {
+  .vp-doc .katex:not(.katex-display .katex, table .katex):has(.mtable) {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    vertical-align: middle;
+  }
 }
 
 .vp-doc .custom-block.definition {

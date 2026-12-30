@@ -4,6 +4,15 @@ import { nextTick, onMounted, onUnmounted } from 'vue';
 const outline = ':is(.VPDocAsideOutline, .VPLocalNavOutlineDropdown)';
 const ignored = '.header-anchor, .VPBadge, .footnote-ref, .ignore-header';
 
+function clipOverflowingMath(link: HTMLAnchorElement) {
+  const truncated = link.clientWidth > 0 && link.scrollWidth > link.clientWidth;
+  const style = getComputedStyle(link);
+  const cutoff = link.getBoundingClientRect().right - parseFloat(style.paddingRight) - parseFloat(style.fontSize);
+  for (const math of link.querySelectorAll('.katex')) {
+    math.classList.toggle('outline-math-clipped', truncated && math.getBoundingClientRect().right > cutoff);
+  }
+}
+
 function mathText(node: Node): string {
   if (!(node instanceof Element)) return node.textContent ?? '';
   const children = [...node.childNodes].map(mathText);
@@ -23,9 +32,12 @@ export function useOutlineMath() {
 
   const synced = new WeakMap<HTMLAnchorElement, { heading: HTMLElement; firstChild: ChildNode | null }>();
   let observer: MutationObserver | undefined;
+  let resizeObserver: ResizeObserver | undefined;
+  let observedLinks = new Set<HTMLAnchorElement>();
   let scheduled = false;
 
   function sync() {
+    const currentLinks = new Set<HTMLAnchorElement>();
     for (const link of document.querySelectorAll<HTMLAnchorElement>(`${outline} a.outline-link[href^="#"]`)) {
       const hash = link.hash.slice(1);
       let heading = document.getElementById(hash);
@@ -44,7 +56,12 @@ export function useOutlineMath() {
         }
         continue;
       }
-      if (previous?.heading === heading && previous.firstChild === link.firstChild) continue;
+      currentLinks.add(link);
+      if (!observedLinks.has(link)) resizeObserver?.observe(link);
+      if (previous?.heading === heading && previous.firstChild === link.firstChild) {
+        clipOverflowingMath(link);
+        continue;
+      }
 
       const content = heading.cloneNode(true) as HTMLElement;
       content.querySelectorAll(ignored).forEach((element) => element.remove());
@@ -62,7 +79,12 @@ export function useOutlineMath() {
       link.title = text;
       link.setAttribute('aria-label', text);
       synced.set(link, { heading, firstChild: link.firstChild });
+      clipOverflowingMath(link);
     }
+    for (const link of observedLinks) {
+      if (!currentLinks.has(link)) resizeObserver?.unobserve(link);
+    }
+    observedLinks = currentLinks;
   }
 
   function schedule() {
@@ -76,6 +98,7 @@ export function useOutlineMath() {
 
   onContentUpdated(schedule);
   onMounted(() => {
+    resizeObserver = new ResizeObserver(schedule);
     observer = new MutationObserver((records) => {
       if (records.some(({ target, addedNodes }) =>
         (target instanceof Element && target.closest(outline)) ||
@@ -83,10 +106,14 @@ export function useOutlineMath() {
       )) schedule();
     });
     observer.observe(document.body, { childList: true, subtree: true });
+    document.fonts.addEventListener('loadingdone', schedule);
     schedule();
   });
   onUnmounted(() => {
     observer?.disconnect();
     observer = undefined;
+    resizeObserver?.disconnect();
+    observedLinks.clear();
+    document.fonts.removeEventListener('loadingdone', schedule);
   });
 }

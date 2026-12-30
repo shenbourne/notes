@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitepress';
 import { katex } from '@mdit/plugin-katex';
 import container from 'markdown-it-container';
+import { tableSpans } from './table-spans.mjs';
 
 const chineseSearchTranslations = {
   button: {
@@ -35,6 +36,7 @@ export default defineConfig({
   lastUpdated: true,
   markdown: {
     config(md) {
+      md.use(tableSpans);
       md.use(katex, {
         allowInlineWithSpace: true,
         mathFence: true,
