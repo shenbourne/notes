@@ -12,9 +12,9 @@ title: "「大学物理」Chapter 1 动力学"
 
 |                      | 位移                                       | 速度                                                     | 加速度                                                                                                  |
 | -------------------- | ---------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| **一般形式**             | $\vec{r}$                              | $\vec{v} =\frac{\mathrm{d} \vec{r} }{\mathrm{d} t}$ | $\vec{a} =\frac{\mathrm{d}\vec{v} }{\mathrm{d} t}$                                               |
-| **极坐标系**$(r,\theta)$ | $\vec{r}=r\hat{r}+\theta \hat{\theta}$ | $\vec{v} =\dot{r}\hat{r}+r \dot{\theta}\hat{\theta}$ | $\vec{a} =(\ddot{r}-r \dot{\theta}^{2})\hat{r}+(r \ddot{\theta}+2\dot{r}\dot{\theta})\hat{\theta}$ |
-| **自然坐标系**$(\tau,n)$  | $-$                                    | $\vec{v}=v \hat{\tau}$                               | $\vec{a} =\frac{\mathrm{d}v }{\mathrm{d} t}\hat{\tau}+\frac{v^{2}}{R}\hat{n}$                     |
+| **一般形式**             | $$\vec{r}$$                              | $$\vec{v} =\frac{\mathrm{d} \vec{r} }{\mathrm{d} t}$$ | $$\vec{a} =\frac{\mathrm{d}\vec{v}  }{\mathrm{d} t}$$                                               |
+| **极坐标系**$(r,\theta)$ | $$\vec{r}=r\hat{r}+\theta \hat{\theta}$$ | $$\vec{v} =\dot{r}\hat{r}+r \dot{\theta}\hat{\theta}$$ | $$\vec{a} =(\ddot{r}-r \dot{\theta}^{2})\hat{r}+(r \ddot{\theta}+2\dot{r}\dot{\theta})\hat{\theta}$$ |
+| **自然坐标系**$(\tau,n)$  | $$-$$                                    | $$\vec{v}=v \hat{\tau}$$                               | $$\vec{a} =\frac{\mathrm{d}v }{\mathrm{d} t}\hat{\tau}+\frac{v^{2}}{R}\hat{n}$$                     |
 
 #### （二）非惯性系与非惯性力
 
@@ -51,8 +51,8 @@ title: "「大学物理」Chapter 1 动力学"
 
 | **重力（势能）**    | **弹性（势能）**                  | **引力（势能）**                 |
 | ------------- | --------------------------- | -------------------------- |
-| $F=mg$      | $F=-kx$                   | $F=-G\frac{mm'}{r^{2}}$  |
-| $E_{p}=mgh$ | $E_{p}=\frac{1}{2}kx^{2}$ | $E_{p}=-G \frac{mm'}{r}$ |
+| $$F=mg$$      | $$F=-kx$$                   | $$F=-G\frac{mm'}{r^{2}}$$  |
+| $$E_{p}=mgh$$ | $$E_{p}=\frac{1}{2}kx^{2}$$ | $$E_{p}=-G \frac{mm'}{r}$$ |
 
 ### 1.3 质点系
 
@@ -64,9 +64,9 @@ title: "「大学物理」Chapter 1 动力学"
 
 | **质点系动量定理**                                                                                                                    | **质点系角动量定理**                                                                                                                                                                                                                                 | **柯尼希定理**                                                                                                                                           |
 | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| $\begin{aligned}\vec{p} &=M \vec{v}_{c}+\sum_{i}m_{i}\vec{v} _{i}'\\&=\vec{p} _{c}\end{aligned}$其中质心动量$\vec{p}_{c}=M\vec{v}_{c}$ | $\begin{aligned}\vec{L}&=M\left( \vec{r}_{c}\times \vec{v}_{c} \right)+\displaystyle\sum_{i}m_{i}\vec{r}_{i}'\times \vec{v}_{i}' \\&=\vec{L}_{c}+\sum_{i}m_{i}L_{i}'\end{aligned}$其中质心角动量$L_{c}=M\left( \vec{r}_{c}\times \vec{v}_{c} \right)$ | $E_{k}=E_{kc}+E_{k}'$其中质心动能$E_{kc}=\dfrac{1}{2}Mv_{c}^{2}$，资用能$E_{k}'=\displaystyle\sum_{i} \frac{1}{2}m_{i}v_{i}'^{2}$。<br>质点系动量守恒时，$E_{kc}$为常值。 |
+| $$\begin{align}\vec{p} &=M \vec{v}_{c}+\sum_{i}m_{i}\vec{v} _{i}'\\&=\vec{p} _{c}\end{align}$$其中质心动量$\vec{p}_{c}=M\vec{v}_{c}$ | $$\begin{align}\vec{L}&=M\left( \vec{r}_{c}\times \vec{v}_{c} \right)+\displaystyle\sum_{i}m_{i}\vec{r}_{i}'\times \vec{v}_{i}' \\&=\vec{L}_{c}+\sum_{i}m_{i}L_{i}'\end{align}$$其中质心角动量$L_{c}=M\left( \vec{r}_{c}\times \vec{v}_{c} \right)$ | $$E_{k}=E_{kc}+E_{k}'$$其中质心动能$E_{kc}=\dfrac{1}{2}Mv_{c}^{2}$，资用能$E_{k}'=\displaystyle\sum_{i} \frac{1}{2}m_{i}v_{i}'^{2}$。<br>质点系动量守恒时，$E_{kc}$为常值。 |
 | **质点系动量守恒**                                                                                                                    | **孤立体系角动量守恒**                                                                                                                                                                                                                                | **质点系功能关系**                                                                                                                                         |
-| 合外力$\displaystyle \sum_{i}\vec{F}_{i} =0$时，$\vec{p}=\displaystyle \sum_{i}m_{i}\vec{v}_{i}\equiv \mathbb{C}$                 | 合外力矩$\displaystyle \sum_{i}\vec{M}_{i} =0$时，$\vec{L}=\displaystyle \sum_{i}\vec{r}_{i}\times \vec{p}_{i}\equiv \mathbb{C}$                                                                                                                 | $A_{e}+A_{id}=\Delta E_{k}+\Delta E_{p}$其中外力$A_{e}$与非保守内力$A_{id}$。<br>保守内力做功化为势能损耗$A_{ic}=-\Delta E_{p}$                                          |
+| 合外力$\displaystyle \sum_{i}\vec{F}_{i} =0$时，$$\vec{p}=\displaystyle \sum_{i}m_{i}\vec{v}_{i}\equiv \mathbb{C}$$                 | 合外力矩$\displaystyle \sum_{i}\vec{M}_{i} =0$时，$$\vec{L}=\displaystyle \sum_{i}\vec{r}_{i}\times \vec{p}_{i}\equiv \mathbb{C}$$                                                                                                                 | $$A_{e}+A_{id}=\Delta E_{k}+\Delta E_{p}$$其中外力$A_{e}$与非保守内力$A_{id}$。<br>保守内力做功化为势能损耗$A_{ic}=-\Delta E_{p}$                                          |
 
 #### （二）碰撞问题
 
@@ -96,10 +96,10 @@ title: "「大学物理」Chapter 1 动力学"
 
 | **刚体的转动定律**                                                                                   | **功能关系**                                                                                                                      |
 | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| 沿轴向的合外力矩 $\vec{M}_{z}=\displaystyle\sum_{i}\vec{r}_{i}\times \vec{F}_{i}=I_{z} \vec{\beta}$ | 对有限角位移，外力做功$A$与功率$P$：$A=\int_{\theta_{0}}^{\theta}M_{z}\mathrm{d}\theta,\ P=M_{z}\omega$                                    |
+| 沿轴向的合外力矩 $$\vec{M}_{z}=\displaystyle\sum_{i}\vec{r}_{i}\times \vec{F}_{i}=I_{z} \vec{\beta}$$ | 对有限角位移，外力做功$A$与功率$P$：$$A=\int_{\theta_{0}}^{\theta}M_{z}\mathrm{d}\theta,\ P=M_{z}\omega$$                                    |
 | 转动惯量$I=\displaystyle\int r_{\perp}^{2}\mathrm{d}m$，$r_{\perp}$为$dm$与转动轴的距离。                   | 刚体转动动能$T=\dfrac{1}{2}I_{c}\omega^{2}$，$I_{c}$为刚体一个过质心的转轴。                                                                     |
 | **刚体角动量守恒**                                                                                   | **刚体动能**（柯尼希定理）                                                                                                               |
-| 合外力矩$\vec{M}_{z}=0$时，$I_{z}\vec{\omega}\equiv \mathbb{C}$                                   | 平动动能$\frac{1}{2}Mv_{c}^{2}$，转动动能$\frac{1}{2}I_{c}\omega^{2}$，则刚体总动能$E_{k}=\frac{1}{2}Mv_{c}^{2}+\frac{1}{2}I_{c}\omega^{2}$ |
+| 合外力矩$\vec{M}_{z}=0$时，$$I_{z}\vec{\omega}\equiv \mathbb{C}$$                                   | 平动动能$\frac{1}{2}Mv_{c}^{2}$，转动动能$\frac{1}{2}I_{c}\omega^{2}$，则刚体总动能$$E_{k}=\frac{1}{2}Mv_{c}^{2}+\frac{1}{2}I_{c}\omega^{2}$$ |
 
 刚体沿定轴$I_{z}$转动时，其总动能为$E_{k}=\dfrac{1}{2}I_{z}\omega^{2}$。
 
@@ -122,14 +122,17 @@ title: "「大学物理」Chapter 1 动力学"
 ```math
 \vec{r} _{O'}=\vec{r} _{A}+\frac{1}{\omega^{2}}\vec{\omega}\times \vec{v} _{A}, \quad 有\vec{v} _{O'}=0
 ```
-对于该瞬轴，$E_{k}=\frac{1}{2}Mv_{c}^{2}+\frac{1}{2}I_{c}\omega^{2}=\frac{1}{2}I_{O'}\omega^{2}$
+对于该瞬轴，
+```math
+E_{k}=\frac{1}{2}Mv_{c}^{2}+\frac{1}{2}I_{c}\omega^{2}=\frac{1}{2}I_{O'}\omega^{2}
+```
 
 #### （二）动能定理
 
 | 质心运动定理                                                                                                           | 质心系角动量定理                                                                                                                          |
 | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| $\vec{F}^{ext} =m\vec{a} _{c}$                                                                                 | $\vec{M} _{z}=I_{z}\vec{\beta}$                                                                                                |
-| $\frac{1}{2}mv_{c}^{2}(t)-\frac{1}{2}mv_{v}^{2}(t_{0})=\int_{\vec{r} _{0}}^{\vec{r} }\vec{F}^{ext}\mathrm{d}r$ | $\frac{1}{2}I_{z}\omega^{2}(t)-\frac{1}{2}I_{z}\omega^{2}(t_{0})=\int_{\vec{\theta} _{0}}^{\vec{\theta} }M_{z}\mathrm{d}\theta$ |
+| $$\vec{F}^{ext} =m\vec{a} _{c}$$                                                                                 | $$\vec{M} _{z}=I_{z}\vec{\beta}$$                                                                                                |
+| $$\frac{1}{2}mv_{c}^{2}(t)-\frac{1}{2}mv_{v}^{2}(t_{0})=\int_{\vec{r} _{0}}^{\vec{r} }\vec{F}^{ext}\mathrm{d}r$$ | $$\frac{1}{2}I_{z}\omega^{2}(t)-\frac{1}{2}I_{z}\omega^{2}(t_{0})=\int_{\vec{\theta} _{0}}^{\vec{\theta} }M_{z}\mathrm{d}\theta$$ |
 
 ```math
 E_{k}(t)-E_{k}(t_{0})=W=\int_{\vec{r} _{0}}^{\vec{r} }\vec{F}^{ext}\mathrm{d}t-\int_{\vec{\theta} _{0}}^{\vec{\theta} }M_{z}\mathrm{d}\theta

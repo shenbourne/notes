@@ -13,7 +13,7 @@ title: "「大学物理」Chapter 2 电磁学"
 
 | 真空中的库仑定律                                                                                                                   | 电介质中的库仑定律                                                                                                                                                      |
 | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| $\vec{F}=k \dfrac{q_{1}q_{2}}{r^{2}}\hat{e_{r}}=\frac{1}{4\pi \varepsilon_{0}} \frac{q_{1}q_{2}}{r^{2}}\hat{e_{r}}$      | $\vec{F} =\frac{1}{4\pi \varepsilon} \frac{q_{1}q_{2}}{r^{2}}\hat{e_{r}}=\frac{1}{4\pi \varepsilon_{0} \varepsilon_{r}} \frac{q_{1}q_{2}}{r^{2}}\hat{e_{r}}$ |
+| $$\vec{F}=k \dfrac{q_{1}q_{2}}{r^{2}}\hat{e_{r}}=\frac{1}{4\pi \varepsilon_{0}} \frac{q_{1}q_{2}}{r^{2}}\hat{e_{r}}$$      | $$\vec{F} =\frac{1}{4\pi \varepsilon} \frac{q_{1}q_{2}}{r^{2}}\hat{e_{r}}=\frac{1}{4\pi \varepsilon_{0} \varepsilon_{r}} \frac{q_{1}q_{2}}{r^{2}}\hat{e_{r}}$$ |
 | 静电力常量 $k=9.0×109N⋅m^{2}⋅C^{−2}$<br>真空介电常数 $\varepsilon_0=\dfrac 1 {4\pi k}=8.85\times 10^{-12}C^2\cdot N^{-1}\cdot m^{-2}$ | 电介质的相对介电常数 $\varepsilon_{r}(\geq1)$<br>电介质的介电常数 $\varepsilon=\varepsilon_{0}\varepsilon_{r}$                                                                   |
 
 ### 3.2 电场与电势
@@ -22,7 +22,10 @@ title: "「大学物理」Chapter 2 电磁学"
 
 电势与场强的关系： $V_{a}=\displaystyle \int_{a}^{^{"}0^{"}}\vec{E}\cdot \mathrm{d}\vec{l}$，微分形式为 $\vec{E}=-\nabla V$。
 
-电荷元 $\mathrm{d}q$ 在空间距离 $\vec{r}$ 某点处场强为$\mathrm{d}\vec{E} =\dfrac{1}{4\pi \varepsilon_{0}} \dfrac{\mathrm{d}q}{r^{3}}\vec{r}$，则**带电体产生的场强**为$\vec{E} =\int\mathrm{d}\vec{E} =\int\frac{1}{4\pi \varepsilon_{0}} \frac{\mathrm{d}q}{r^{3}}\vec{r}$
+电荷元 $\mathrm{d}q$ 在空间距离 $\vec{r}$ 某点处场强为$\mathrm{d}\vec{E} =\dfrac{1}{4\pi \varepsilon_{0}} \dfrac{\mathrm{d}q}{r^{3}}\vec{r}$，则**带电体产生的场强**为
+```math
+\vec{E} =\int\mathrm{d}\vec{E} =\int\frac{1}{4\pi \varepsilon_{0}} \frac{\mathrm{d}q}{r^{3}}\vec{r}
+```
 
 #### （一）常见带电体电场与电势
 
@@ -51,7 +54,10 @@ title: "「大学物理」Chapter 2 电磁学"
 ```math
 \vec{E} =\frac{3(\vec{p} \cdot \vec{r} )\vec{r} }{4\pi\varepsilon_{0}r^{5}}-\frac{\vec{p}}{4\pi \varepsilon_{0}r^{3}}, \quad V=\frac{\vec{p} \cdot \vec{r} }{4\pi\varepsilon_{0}r^{3}}
 ```
-点偶极子在均匀电场$\vec{E}$中受到的力矩为$\vec{M} =\vec{p} \times \vec{E}$
+点偶极子在均匀电场$\vec{E}$中受到的力矩为
+```math
+\vec{M} =\vec{p} \times \vec{E}
+```
 
 ### 3.3 静电场基本定理
 
@@ -63,21 +69,21 @@ title: "「大学物理」Chapter 2 电磁学"
 
 | 真空中的静电场高斯定律                                                                                                                                       | 有电介质时的高斯定律                                                                                                        |
 | ------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| $\nabla \cdot \vec{E} =\dfrac{\rho}{\varepsilon_{0}}$，反应电场为有源场$\oint_{S} \vec{E} \cdot \mathrm{d}\vec{S} =\frac{1}{\varepsilon_{0}}\sum_{Vin}q$ | $\nabla \cdot \vec{D} =\rho_{0}$，其中$\rho_{0}$为自由电荷密度$\oint_{S}\vec{D} \cdot \mathrm{d}\vec{S} =\sum_{Vin}q_{0}$ |
+| $\nabla \cdot \vec{E} =\dfrac{\rho}{\varepsilon_{0}}$，反应电场为有源场$$\oint_{S} \vec{E} \cdot \mathrm{d}\vec{S} =\frac{1}{\varepsilon_{0}}\sum_{Vin}q$$ | $\nabla \cdot \vec{D} =\rho_{0}$，其中$\rho_{0}$为自由电荷密度$$\oint_{S}\vec{D} \cdot \mathrm{d}\vec{S} =\sum_{Vin}q_{0}$$ |
 
 对于电介质，定义**电极化强度**：$\vec{P}=\dfrac{\sum \vec{p}}{\Delta V}$ 为单位体积电解质中电偶极距的矢量和。
 
 | 电极化强度                                                                                     | 电位移矢量                                                                                                                                  |
 | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| **电极化率** $\chi_{e}=\varepsilon_{r}-1$，则对各向同性电介质$\vec{P}=\chi_{e}\varepsilon_{0}\vec{E}$ | **电位移矢量** $\vec{D} =\varepsilon_{0}\vec{E} +\vec{P}$，则对各向同性电介质$\vec{D} =\varepsilon_{0}\varepsilon_{r}\vec{E} =\varepsilon \vec{E}$ |
+| **电极化率** $\chi_{e}=\varepsilon_{r}-1$，则对各向同性电介质$$\vec{P}=\chi_{e}\varepsilon_{0}\vec{E}$$ | **电位移矢量** $\vec{D} =\varepsilon_{0}\vec{E} +\vec{P}$，则对各向同性电介质$$\vec{D} =\varepsilon_{0}\varepsilon_{r}\vec{E} =\varepsilon \vec{E}$$ |
 
 总结：
 
 |          | 总电荷                                                                                                 | 自由电荷                                                                           | 极化电荷                                                                         |
 | -------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| 积分形式     | $\oint_{S}\vec{E} \cdot \mathrm{d}\vec{S} =\frac{1}{\varepsilon_{0}}\iiint_{V}\rho \ \mathrm{d}V$ | $\oint_{S}\vec{D} \cdot \mathrm{d}\vec{S} =\iiint_{V}\rho_{0} \ \mathrm{d}V$ | $-\oint_{S}\vec{P} \cdot \mathrm{d}\vec{S} =\iiint_{V}\rho' \ \mathrm{d}V$ |
-| 微分形式     | $\nabla \cdot \vec{E} =\frac{\rho}{\varepsilon_{0}}$                                              | $\nabla \cdot \vec{D} =\rho_{0}$                                             | $-\nabla \cdot \vec{P} =\rho'$                                             |
-| 对各向同性电介质 | $\sigma=\varepsilon_{0}(E_{2n}-E_{1n})$                                                           | $\sigma_{0}=D_{2n}-D_{1n}$                                                   | $\sigma'=-(P_{2n}-P_{1n})$                                                 |
+| 积分形式     | $$\oint_{S}\vec{E} \cdot \mathrm{d}\vec{S} =\frac{1}{\varepsilon_{0}}\iiint_{V}\rho \ \mathrm{d}V$$ | $$\oint_{S}\vec{D} \cdot \mathrm{d}\vec{S} =\iiint_{V}\rho_{0} \ \mathrm{d}V$$ | $$-\oint_{S}\vec{P} \cdot \mathrm{d}\vec{S} =\iiint_{V}\rho' \ \mathrm{d}V$$ |
+| 微分形式     | $$\nabla \cdot \vec{E} =\frac{\rho}{\varepsilon_{0}}$$                                              | $$\nabla \cdot \vec{D} =\rho_{0}$$                                             | $$-\nabla \cdot \vec{P} =\rho'$$                                             |
+| 对各向同性电介质 | $$\sigma=\varepsilon_{0}(E_{2n}-E_{1n})$$                                                           | $$\sigma_{0}=D_{2n}-D_{1n}$$                                                   | $$\sigma'=-(P_{2n}-P_{1n})$$                                                 |
 | 相关概念     | 电场强度$\vec{E}$（$\chi_{e}=\varepsilon_{r}-1$）                                                         | 电位移矢量$\vec{D}=\varepsilon_{0}\varepsilon_{r}\vec{E}$                           | 极化强度$\vec{P}=\chi_{e}\varepsilon_{0}\vec{E}$                                 |
 
 #### （二）静电场环路定理
@@ -109,7 +115,10 @@ title: "「大学物理」Chapter 2 电磁学"
 
 磁感应强度$B=\dfrac{{F}_{max}}{qv}$，满足$\vec{F}=q \vec{v}\times \vec{B}$
 
-**毕奥-萨法尔定律**：电流元 $I\mathrm{d}\vec{l}$  产生的磁感应强度为 $\displaystyle\mathrm{d}\vec{B} =\frac{\mu_{0}I\mathrm{d}\vec{l} \times \vec{r} }{4\pi r^{3}}$，则载流导线$L$产生的磁感应强度为$\vec{B}=\displaystyle\int_{l}\mathrm{d}\vec{B}=\int_{L}\frac{\mu_{0}I\mathrm{d}\vec{l} \times \vec{r} }{4\pi r^{3}}$
+**毕奥-萨法尔定律**：电流元 $I\mathrm{d}\vec{l}$  产生的磁感应强度为 $\displaystyle\mathrm{d}\vec{B} =\frac{\mu_{0}I\mathrm{d}\vec{l} \times \vec{r} }{4\pi r^{3}}$，则载流导线$L$产生的磁感应强度为
+```math
+\vec{B}=\displaystyle\int_{l}\mathrm{d}\vec{B}=\int_{L}\frac{\mu_{0}I\mathrm{d}\vec{l} \times \vec{r} }{4\pi r^{3}}
+```
 - 真空磁导率$\mu_0=4\pi\times 10^{-7}T\cdot m\cdot A^{-1}$
 
 ```math
@@ -130,7 +139,7 @@ title: "「大学物理」Chapter 2 电磁学"
 
 |                                       长直螺线管内的磁场                                       |                                                                    环形螺线管内的磁场                                                                     |                                                                                     无限长载流圆柱导体内外的磁场                                                                                     |
 | :-----------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| $\begin{matrix}\\ \\ \\\end{matrix}\begin{matrix}H=nI\\ \quad B=\mu nI\end{matrix}$ | $\begin{matrix}\\ \\ \\\end{matrix}\begin{matrix}H=\dfrac{NI}{2\pi r} \\ B=\dfrac{\mu NI}{2\pi r}\approx \dfrac{\mu NI}{l}=\mu nI\end{matrix}$ | $H=\begin{cases}\dfrac{Ir}{2\pi R^{2}},(r<R)\\ \dfrac{I}{2\pi r},(r>R) \end{cases}, \quad B=\begin{cases}\dfrac{\mu Ir}{2\pi R^{2}},(r<R)\\ \dfrac{\mu I}{2\pi r},(r>R) \end{cases}$ |
+| $$\begin{matrix}\\ \\ \\\end{matrix}\begin{matrix}H=nI\\ \quad B=\mu nI\end{matrix}$$ | $$\begin{matrix}\\ \\ \\\end{matrix}\begin{matrix}H=\dfrac{NI}{2\pi r} \\ B=\dfrac{\mu NI}{2\pi r}\approx \dfrac{\mu NI}{l}=\mu nI\end{matrix}$$ | $$H=\begin{cases}\dfrac{Ir}{2\pi R^{2}},(r<R)\\ \dfrac{I}{2\pi r},(r>R) \end{cases}, \quad B=\begin{cases}\dfrac{\mu Ir}{2\pi R^{2}},(r<R)\\ \dfrac{\mu I}{2\pi r},(r>R) \end{cases}$$ |
 
 #### （二）磁场中的作用力
 
@@ -155,12 +164,18 @@ title: "「大学物理」Chapter 2 电磁学"
 ```
 - 在轴线上$\vec{B}=\dfrac{\mu_{0}}{2\pi}\dfrac{\vec{m}}{r^{3}}$，极远处$\vec{B}\approx \dfrac{\mu_{0}}{2\pi} \dfrac{\vec{m}}{x^{3}}$. 
 
-点偶极子在均匀电场$\vec{B}$中受到的磁力矩$\vec{M}=\vec{m}\times \vec{B}$
+点偶极子在均匀电场$\vec{B}$中受到的磁力矩
+```math
+\vec{M}=\vec{m}\times \vec{B}
+```
 ### 4.3 静磁场基本定理
 
 #### （一）磁场高斯定理
 
-**磁通量** $\displaystyle\Phi_{m}=\int_{S} \vec{B}\cdot \mathrm{d}\vec{S}$，**磁场的高斯定理**$\nabla \cdot \vec{B}=0$：反应磁场的无源性$\oint_{S}\vec{B} \cdot \mathrm{d}\vec{S} =0$
+**磁通量** $\displaystyle\Phi_{m}=\int_{S} \vec{B}\cdot \mathrm{d}\vec{S}$，**磁场的高斯定理**$\nabla \cdot \vec{B}=0$：反应磁场的无源性
+```math
+\oint_{S}\vec{B} \cdot \mathrm{d}\vec{S} =0
+```
 
 #### （二）安培环路定理
 
@@ -168,7 +183,7 @@ title: "「大学物理」Chapter 2 电磁学"
 
 | 真空中的安培环路定理                                                                                                      | 有磁介质时的安培环路定理                                                                                              |
 | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| $\nabla \times \vec{B} =\mu_{0}\vec{j}$，反应磁场为有旋场$\oint_{L}\vec{B}\cdot \mathrm{d}\vec{l} =\mu_{0}\sum_{Sin}I$ | $\nabla \times \vec{H} =j_{0}$，其中$j_{0}$为电流密度$\oint_{L}\vec{H}\cdot \mathrm{d}\vec{l} =\sum_{Sin}I_{传}$ |
+| $\nabla \times \vec{B} =\mu_{0}\vec{j}$，反应磁场为有旋场$$\oint_{L}\vec{B}\cdot \mathrm{d}\vec{l} =\mu_{0}\sum_{Sin}I$$ | $\nabla \times \vec{H} =j_{0}$，其中$j_{0}$为电流密度$$\oint_{L}\vec{H}\cdot \mathrm{d}\vec{l} =\sum_{Sin}I_{传}$$ |
 
 对于磁介质，定义**磁化强度**：$\vec{M}=\dfrac{\sum \vec{m}}{\Delta V}$ 为单位体积分子磁距的矢量和。
 
@@ -176,7 +191,7 @@ title: "「大学物理」Chapter 2 电磁学"
 
 | 电极化强度磁化率                                                            | 磁场强度                                                                                                           |
 | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **磁化率** $\chi_{m}=\mu_{r}-1$ 则对各向同性磁介质$\vec{M} =\chi_{m}\vec{H}$ | **磁场强度** $\vec{H}=\dfrac{\vec{B}}{\mu_{0}}-\vec{M}$，则对各向同性磁介质$\vec{B} =\mu_{0}\mu_{r}\vec{H} =\mu \vec{H}$ |
+| **磁化率** $\chi_{m}=\mu_{r}-1$ 则对各向同性磁介质$$\vec{M} =\chi_{m}\vec{H}$$ | **磁场强度** $\vec{H}=\dfrac{\vec{B}}{\mu_{0}}-\vec{M}$，则对各向同性磁介质$$\vec{B} =\mu_{0}\mu_{r}\vec{H} =\mu \vec{H}$$ |
 
 ### 4.4 磁场能量
 
@@ -247,7 +262,7 @@ title: "「大学物理」Chapter 2 电磁学"
 
 | 平行板电容器                         | 球形电容器                                                 | 柱形电容器                                                   |
 | ------------------------------ | ----------------------------------------------------- | ------------------------------------------------------- |
-| $C=\dfrac{\varepsilon S}{d}$ | $C=4\pi\varepsilon\dfrac{ R_{1}R_{2}}{R_{1}-R_{2}}$ | $C=\dfrac{2\pi\varepsilon L}{\ln ({R_{1}} /{R_{2}})}$ |
+| $$C=\dfrac{\varepsilon S}{d}$$ | $$C=4\pi\varepsilon\dfrac{ R_{1}R_{2}}{R_{1}-R_{2}}$$ | $$C=\dfrac{2\pi\varepsilon L}{\ln ({R_{1}} /{R_{2}})}$$ |
 
 电容器串联 $C=\dfrac{1}{\displaystyle\sum_{i} \frac{1}{C_{i}}}$，电容器并联 $C=\sum_{i}C_{i}$
 #### （三）电感（L）
@@ -291,14 +306,14 @@ title: "「大学物理」Chapter 2 电磁学"
 
 |                                                                           |                                                                                                                                                                                                                                                                    积分形式                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                  微分形式                                                                                                                                                                                                                                   |
 | :-----------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| <br>**电场的高斯定理**<br><br>**法拉第电磁感应定律**<br><br>**磁场的高斯定理**<br><br>**安培环路定理** | $\begin{cases}\displaystyle\oint_{S}\vec{E} \cdot d\vec{S} =\frac{1}{\varepsilon_{0}}\sum_{Sin}q_{0}=\frac{1}{\varepsilon_{0}}\iiint_{V} \rho _{0} dV \\\displaystyle\oint_{L}\vec{E} \cdot d\vec{l} =-\frac{\mathrm{d} \Phi }{\mathrm{d} t}=-\iint_{S}\frac{ \partial \vec{B} }{ \partial t }\cdot d\vec{S} \\\displaystyle\oint_{S}\vec{B} \cdot d\vec{S} =0 \\\displaystyle\oint_{L}\vec{B} \cdot d\vec{l} =\mu_{0}I_{0}+\varepsilon_{0}\mu_{0}\iint_{S}\frac{ \partial \vec{E} }{ \partial t }\cdot \mathrm{d}\vec{S} \end{cases}$ | $\begin{cases}\begin{matrix}\\\ \end{matrix}\displaystyle\nabla \cdot \vec{E} =\frac{\rho_{0}}{\varepsilon_{0}} \\\begin{matrix}\\\ \end{matrix}\displaystyle\nabla \times \vec{E} =-\frac{ \partial \vec{B} }{ \partial t } \\\begin{matrix}\\\ \end{matrix}\displaystyle\nabla \cdot \vec{B} =0 \\\begin{matrix}\\\ \end{matrix}\displaystyle\nabla \times \vec{B} =\varepsilon_{0}\mu_{0}\frac{ \partial \vec{E} }{ \partial t }+\mu_{0}\vec{j} _{0}\end{cases}$ |
+| <br>**电场的高斯定理**<br><br>**法拉第电磁感应定律**<br><br>**磁场的高斯定理**<br><br>**安培环路定理** | $$\begin{cases}\displaystyle\oint_{S}\vec{E} \cdot d\vec{S} =\frac{1}{\varepsilon_{0}}\sum_{Sin}q_{0}=\frac{1}{\varepsilon_{0}}\iiint_{V} \rho _{0} dV \\\displaystyle\oint_{L}\vec{E} \cdot d\vec{l} =-\frac{\mathrm{d} \Phi }{\mathrm{d} t}=-\iint_{S}\frac{ \partial \vec{B}  }{ \partial t }\cdot d\vec{S} \\\displaystyle\oint_{S}\vec{B} \cdot d\vec{S} =0 \\\displaystyle\oint_{L}\vec{B} \cdot d\vec{l} =\mu_{0}I_{0}+\varepsilon_{0}\mu_{0}\iint_{S}\frac{ \partial \vec{E}  }{ \partial t }\cdot \mathrm{d}\vec{S} \end{cases}$$ | $$\begin{cases}\begin{matrix}\\\ \end{matrix}\displaystyle\nabla \cdot \vec{E} =\frac{\rho_{0}}{\varepsilon_{0}} \\\begin{matrix}\\\ \end{matrix}\displaystyle\nabla \times \vec{E} =-\frac{ \partial \vec{B}  }{ \partial t } \\\begin{matrix}\\\ \end{matrix}\displaystyle\nabla \cdot \vec{B} =0 \\\begin{matrix}\\\ \end{matrix}\displaystyle\nabla \times \vec{B} =\varepsilon_{0}\mu_{0}\frac{ \partial \vec{E}  }{ \partial t }+\mu_{0}\vec{j} _{0}\end{cases}$$ |
 其中，$\vec{E}$ 为电场强度，$\vec{H}$ 为磁场强度，$\vec{j}_{0}$ 为传导电流密度，$\varepsilon_{0}$ 为真空磁导率，$\mu_{0}$ 为真空磁导率
 
 #### （二）电介质中的麦克斯韦方程组
 
 |                                                                               |                                                                                                                                                                                                                                         积分形式                                                                                                                                                                                                                                         |                                                                                                                                                                                                        微分形式                                                                                                                                                                                                        |
 | :---------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| <br>**电场的高斯定理**<br><br>**法拉第电磁感应定律**<br><br>**磁场的高斯定理**<br><br>**修正后的安培环路定理** | $\begin{cases}\displaystyle\oint_{S}\vec{D} \cdot d\vec{S} =\sum_{Sin}q_{0}=\iiint_{V} \rho _{0} dV \\\displaystyle\oint_{L}\vec{E} \cdot d\vec{l} =-\frac{\mathrm{d} \Phi }{\mathrm{d} t}=-\iint_{S}\frac{ \partial \vec{B} }{ \partial t }\cdot d\vec{S} \\\displaystyle\oint_{S}\vec{B} \cdot d\vec{S} =0 \\\displaystyle\oint_{L}\vec{H} \cdot d\vec{l} =I_{0}+I_{d}=\iint_{S}\left( \vec{j}_{0}+\frac{ \partial \vec{D} }{ \partial t } \right) \cdot d\vec{S}\end{cases}$ | $\begin{cases}\begin{matrix}\\\ \end{matrix}\displaystyle\nabla \cdot \vec{D} =\rho_{0} \\\begin{matrix}\\\ \end{matrix}\displaystyle\nabla \times \vec{E} =-\frac{ \partial \vec{B} }{ \partial t } \\\begin{matrix}\\\ \end{matrix}\displaystyle\nabla \cdot \vec{B} =0 \\\begin{matrix}\\\ \end{matrix}\displaystyle\nabla \times \vec{H} =\frac{ \partial \vec{D} }{ \partial t }+\vec{j} _{0}\end{cases}$ |
+| <br>**电场的高斯定理**<br><br>**法拉第电磁感应定律**<br><br>**磁场的高斯定理**<br><br>**修正后的安培环路定理** | $$\begin{cases}\displaystyle\oint_{S}\vec{D} \cdot d\vec{S} =\sum_{Sin}q_{0}=\iiint_{V} \rho _{0} dV \\\displaystyle\oint_{L}\vec{E} \cdot d\vec{l} =-\frac{\mathrm{d} \Phi }{\mathrm{d} t}=-\iint_{S}\frac{ \partial \vec{B}  }{ \partial t }\cdot d\vec{S} \\\displaystyle\oint_{S}\vec{B} \cdot d\vec{S} =0 \\\displaystyle\oint_{L}\vec{H} \cdot d\vec{l} =I_{0}+I_{d}=\iint_{S}\left( \vec{j}_{0}+\frac{ \partial \vec{D}  }{ \partial t } \right)  \cdot d\vec{S}\end{cases}$$ | $$\begin{cases}\begin{matrix}\\\ \end{matrix}\displaystyle\nabla \cdot \vec{D} =\rho_{0} \\\begin{matrix}\\\ \end{matrix}\displaystyle\nabla \times \vec{E} =-\frac{ \partial \vec{B}  }{ \partial t } \\\begin{matrix}\\\ \end{matrix}\displaystyle\nabla \cdot \vec{B} =0 \\\begin{matrix}\\\ \end{matrix}\displaystyle\nabla \times \vec{H} =\frac{ \partial \vec{D}  }{ \partial t }+\vec{j} _{0}\end{cases}$$ |
 
 #### （三）电磁介质的本构方程
 
@@ -314,7 +329,10 @@ title: "「大学物理」Chapter 2 电磁学"
 
 ### 5.5 电磁场的物质性
 
-电场能量密度 $w_{e}=\dfrac{1}{2}\vec{D}\cdot \vec{E}$，磁场能量密度 $w_{m}=\dfrac{1}{2}\vec{B}\cdot \vec{H}$，则电磁场能量密度为$w=w_{e}+w_{m}=\frac{1}{2}(\vec{D} \cdot \vec{E} +\vec{B} \cdot \vec{H} )=\frac{1}{2}(\varepsilon \vec{E} ^{2}+\mu \vec{H} ^{2})$
+电场能量密度 $w_{e}=\dfrac{1}{2}\vec{D}\cdot \vec{E}$，磁场能量密度 $w_{m}=\dfrac{1}{2}\vec{B}\cdot \vec{H}$，则电磁场能量密度为
+```math
+w=w_{e}+w_{m}=\frac{1}{2}(\vec{D} \cdot \vec{E} +\vec{B} \cdot  \vec{H} )=\frac{1}{2}(\varepsilon \vec{E} ^{2}+\mu \vec{H} ^{2})
+```
 
 依据相对论，电磁场由其具有能量，也具有相对论质量。电磁场的质量密度
 

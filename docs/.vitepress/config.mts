@@ -44,9 +44,28 @@ export default defineConfig({
             (_, open, tex, close) => `${open}${escapeVueBraces(tex)}${close}`,
           ),
       });
+      md.inline.ruler.before('math_inline', 'math_display_in_text', (state, silent) => {
+        if (!state.src.startsWith('$$', state.pos)) return false;
+        const closing = /(?<!\\)\$\$/g;
+        closing.lastIndex = state.pos + 2;
+        const end = closing.exec(state.src)?.index;
+        if (end === undefined || end + 2 > state.posMax) return false;
+        if (!silent) {
+          const token = state.push('math_inline', 'math', 0);
+          token.content = state.src.slice(state.pos + 2, end);
+          token.markup = '$$';
+        }
+        state.pos = end + 2;
+        return true;
+      });
+      const renderMathBlock = md.renderer.rules.math_block!;
       const renderMathInline = md.renderer.rules.math_inline!;
       md.renderer.rules.math_inline = (tokens, index, options, env, renderer) => {
         const token = tokens[index];
+        if (token.markup === '$$') {
+          return renderMathBlock(tokens, index, options, env, renderer)
+            .trim().replace(/^<p class='katex-block'>|<\/p>$/g, '');
+        }
         const original = token.content;
         const tex = original.trim();
         if (/^\\displaystyle(?![A-Za-z])/.test(tex)) {

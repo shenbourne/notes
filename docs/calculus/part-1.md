@@ -65,7 +65,9 @@ title: "《数学分析 I》复习笔记"
 
 - 常见数列极限
 
-  - $\begin{array}{lll}\displaystyle\lim_{ n \to \infty } \dfrac{n^{\alpha}}{a^{n}} = 1(\alpha>0, a>1) & \displaystyle\lim_{ n \to \infty } q^{n}=0(|q|<1) & \displaystyle\lim_{ n \to \infty } \frac{1}{n^{\alpha}} = 0(\alpha>0) \\\displaystyle\lim_{ n \to \infty } \dfrac{a^{n}}{n!}=0(a>0) & \displaystyle\lim_{ n \to \infty } \sqrt[n]{ n } = 1 & \displaystyle\lim_{ n \to \infty } \frac{1}{\sqrt[n]{ n! }} = 0\\\displaystyle \lim_{ n \to \infty } \dfrac{n!}{n^{n}} = 0 & \lim_{ n \to \infty } \sqrt[n]{ a } = 1(a>0)\end{array}$
+  - ```math
+    \begin{array}{lll}\displaystyle\lim_{ n \to \infty } \dfrac{n^{\alpha}}{a^{n}} = 1(\alpha>0, a>1)  & \displaystyle\lim_{ n \to \infty } q^{n}=0(|q|<1) & \displaystyle\lim_{ n \to \infty } \frac{1}{n^{\alpha}} = 0(\alpha>0) \\\displaystyle\lim_{ n \to \infty } \dfrac{a^{n}}{n!}=0(a>0) & \displaystyle\lim_{ n \to \infty }  \sqrt[n]{ n } = 1 & \displaystyle\lim_{ n \to \infty } \frac{1}{\sqrt[n]{ n! }} = 0\\\displaystyle \lim_{ n \to \infty } \dfrac{n!}{n^{n}} = 0  & \lim_{ n \to \infty } \sqrt[n]{ a } = 1(a>0)\end{array}
+    ```
 - 常用不等式
 
   - 1. 绝对值不等式
@@ -93,13 +95,19 @@ title: "《数学分析 I》复习笔记"
 
 - 无穷小定义
 
-  - $数列\{a_{n}\}是无穷小数列\Leftrightarrow\lim_{ n \to \infty } a_{n}=0$
+  - ```math
+    数列\{a_{n}\}是无穷小数列\Leftrightarrow\lim_{ n \to \infty } a_{n}=0
+    ```
 - 无穷大定义
 
-  - $对于数列\{a_{n}\},\forall M>0,\exists N\in \mathbb{Z}^{+},使得\ n >N\ 时,有|a_{n}|>M,则记\lim_{ n \to \infty } a_{n}=\infty$
+  - ```math
+    对于数列\{a_{n}\},\forall M>0,\exists N\in \mathbb{Z}^{+},使得\ n >N\ 时,有|a_{n}|>M,则记\lim_{ n \to \infty } a_{n}=\infty
+    ```
 - 无穷小和无穷大的关系
 
-  - $数列\left\{ a_{n} \right\}为无穷小数列\Leftrightarrow\left\{ \frac{1}{a_{n}} \right\} 是无穷大数列.$
+  - ```math
+    数列\left\{ a_{n} \right\}为无穷小数列\Leftrightarrow\left\{ \frac{1}{a_{n}} \right\} 是无穷大数列.
+    ```
 - 无穷小的运算性质
 
   - 有限个无穷小量的和、差、积仍为无穷小量
@@ -124,7 +132,9 @@ title: "《数学分析 I》复习笔记"
 
 - 无穷小定义
 
-  - $若f(x)\xrightarrow{\displaystyle x\to x_{0}(或x\to \infty)}0,\ 则称 f(x) 为 x\to x_0( 或 x\to\infty)时的无穷小量.$
+  - ```math
+    若f(x)\xrightarrow{\displaystyle x\to x_{0}(或x\to \infty)}0,\ 则称 f(x) 为 x\to x_0( 或 x\to\infty)时的无穷小量.
+    ```
 - 无穷小的比较
 
   - 设 $f(x), g(x)$ 是同一过程中的两个无穷小且 $g(x) \neq 0$ .
@@ -146,7 +156,9 @@ title: "《数学分析 I》复习笔记"
 
 - 无穷大定义
 
-  - $若f(x)\xrightarrow{\displaystyle x\to x_{0}(或x\to \infty)}\infty,\ 则称 f(x) 为 x\to x_0( 或 x\to\infty)时的无穷大量.$
+  - ```math
+    若f(x)\xrightarrow{\displaystyle x\to x_{0}(或x\to \infty)}\infty,\ 则称 f(x) 为 x\to x_0( 或 x\to\infty)时的无穷大量.
+    ```
 - 无穷大的比较
 
   - 设 $f(x), g(x)$ 是同一过程中的两个无穷大且 $g(x) \neq 0$ .
@@ -172,10 +184,18 @@ title: "《数学分析 I》复习笔记"
   - 注 该定理提供了求极限的另一种方法, 但注意一般$\displaystyle\lim_{x \to x_0} [f(x)\pm h(x)] \neq \lim_{x \to x_0} [g(x)\pm h(x)]$.
 - 常用等阶无穷小
 
-  - $x \sim\sin x\sim\tan x\sim \arcsin x\sim \arctan x\sim e^{x}-1 \sim \ln (x+1)$
-  - $1-\cos x\sim \dfrac{1}{2}x^{2}, \quad\quad a^{x}-1\sim x\ln a, \quad\quad (1+x)^{\alpha}-1\sim \alpha x$
-  - $x - \sin x \sim \arcsin x - x \sim\frac {1}{6} x ^ {3} , \quad \tan x - x \sim x - \arctan x \sim\frac {1}{3} x ^ {3}$
-  - $x - \ln (1 + x) \sim \frac {1}{2} x ^ {2}$
+  - ```math
+    x \sim\sin x\sim\tan x\sim \arcsin x\sim \arctan x\sim e^{x}-1 \sim \ln (x+1)
+    ```
+  - ```math
+    1-\cos x\sim \dfrac{1}{2}x^{2},  \quad\quad a^{x}-1\sim x\ln a, \quad\quad (1+x)^{\alpha}-1\sim \alpha x
+    ```
+  - ```math
+    x - \sin x \sim \arcsin x - x \sim\frac {1}{6} x ^ {3} ,  \quad   \tan x - x \sim x - \arctan x \sim\frac {1}{3} x ^ {3}
+    ```
+  - ```math
+    x - \ln (1 + x) \sim \frac {1}{2} x ^ {2}
+    ```
 
 ---
 
@@ -188,11 +208,17 @@ title: "《数学分析 I》复习笔记"
 ### 函数极限的定义
 
 - 函数趋近于定点时的极限
-  - ${\lim_{x\to x_0}f(x)=A} \Leftrightarrow \forall\varepsilon>0,\exists\delta>0\text{,当 }0<|x-x_0|<\delta\text{ 时,恒有 }|f(x)-A|<\varepsilon.$
+  - ```math
+    {\lim_{x\to x_0}f(x)=A} \Leftrightarrow \forall\varepsilon>0,\exists\delta>0\text{,当 }0<|x-x_0|<\delta\text{ 时,恒有 }|f(x)-A|<\varepsilon.
+    ```
 - 函数极限与单侧极限的关系
-  - $\lim_{x\to x_0}f(x)=A\Leftrightarrow\lim_{x\to x_0^-}f(x)=\lim_{x\to x_0^+}f(x)=A$
+  - ```math
+    \lim_{x\to x_0}f(x)=A\Leftrightarrow\lim_{x\to x_0^-}f(x)=\lim_{x\to x_0^+}f(x)=A
+    ```
 - 函数趋近于无穷时的极限
-  - $\lim_{x \to \infty}f(x) = A \Leftrightarrow \forall \epsilon >0,\exists X>0,\lvert x \rvert >X \ {时,有}\lvert f(x) - A\rvert < \epsilon.$
+  - ```math
+    \lim_{x \to \infty}f(x) = A \Leftrightarrow \forall \epsilon >0,\exists X>0,\lvert x \rvert >X \ {时,有}\lvert f(x) - A\rvert < \epsilon.
+    ```
 
 ### 函数极限的性质
 
@@ -232,11 +258,17 @@ title: "《数学分析 I》复习笔记"
   - 若$\exists M> 0, \forall |x|>M$, 函数数列$f(x),g(x),h(x)$满足以下条件, 则称$\displaystyle\lim_{ x \to \infty }f(x)$存在, 且等于$A.$
     - $g(x)<f(x)<h(x)$; 且$\displaystyle\lim_{ x \to \infty }g(x)=\displaystyle\lim_{ x \to \infty }h(x)=A$
 - Heine定理
-  - $\lim_{ x \to x_{0} }f(x)=A \Leftrightarrow 对于任意数列\left\{ x_{n} \right\} (x_{n}\neq x_{0}) 满足\lim_{ n \to \infty }x_{n} = x_{0}，都有\lim_{ n \to \infty }f(x_{n})=A$
+  - ```math
+    \lim_{ x \to x_{0} }f(x)=A \Leftrightarrow 对于任意数列\left\{ x_{n} \right\} (x_{n}\neq x_{0}) 满足\lim_{ n \to \infty }x_{n} = x_{0}，都有\lim_{ n \to \infty }f(x_{n})=A
+    ```
   - 注记：定理提供了一种证明函数不存在的方法，即若能找到两个数列$\left\{ x_{n} \right\},\left\{ y_{_{n}} \right\}(x_{n},y_{n}\neq x_{0})$满足$\displaystyle\lim_{ n \to \infty }x_{n}=\lim_{ n \to \infty }y_{n}=x_{0}$，但$\displaystyle\lim_{ n \to \infty }f(x_{n})\neq \lim_{ n \to \infty }f(y_{n})$，则函数在$x_{0}$处不收敛.
 - Cauchy收敛定理
-  - $\lim_{x\to x_0}f(x) = A\Leftrightarrow\forall \varepsilon >0,\exists \delta>0,使得 \forall x_{1},x_{2}\in \dot{U}(x_{0},\delta) , 都有 \left|f(x_1) - f(x_2)\right| < \varepsilon .$
-  - $\lim_{ x \to \infty } f(x)=A \Leftrightarrow \forall \epsilon>0, \exists X>0,使得\forall x_{1},x_{2}>X, 都有|f(x_{1})-f(x_{2})|<\epsilon.$
+  - ```math
+    \lim_{x\to x_0}f(x) = A\Leftrightarrow\forall \varepsilon >0,\exists \delta>0,使得 \forall x_{1},x_{2}\in \dot{U}(x_{0},\delta)  , 都有 \left|f(x_1) - f(x_2)\right| < \varepsilon .
+    ```
+  - ```math
+    \lim_{ x \to \infty } f(x)=A \Leftrightarrow \forall \epsilon>0, \exists X>0,使得\forall x_{1},x_{2}>X, 都有|f(x_{1})-f(x_{2})|<\epsilon.
+    ```
 
 ### 两个重要极限
 
@@ -255,22 +287,19 @@ title: "《数学分析 I》复习笔记"
 > 证明：$\displaystyle\lim_{ x \to \infty } \left( 1+\frac{1}{x} \right)^{x}=e$等式两边取对数得 $\displaystyle\ln y=\ln \left[ \left( 1+\frac{1}{x} \right)^{x} \right] =x\ln \left( 1+\frac{1}{x} \right)$，则
 >
 > ```math
-> > \lim_{ x \to \infty } \ln y=\lim_{ x \to \infty } x\ln \left( 1+\frac{1}{x} \right)=\lim_{ x \to \infty }  \ln \dfrac{\left( 1+ 1/x \right)}{1/x}
-> >
+> \lim_{ x \to \infty } \ln y=\lim_{ x \to \infty } x\ln \left( 1+\frac{1}{x} \right)=\lim_{ x \to \infty }  \ln \dfrac{\left( 1+ 1/x \right)}{1/x}
 > ```
 >
 > 使用 L'hospital 法则，可以得到
 >
 > ```math
-> > \lim_{ x \to \infty }  \ln \dfrac{\left( 1+  \dfrac{1}{x} \right)}{\dfrac{1}{x}}=\lim_{ x \to \infty } \frac{-\dfrac{1}{x^{2}}\cdot \dfrac{1}{1+1 / x}}{-\dfrac{1}{x^{2}}}=\lim_{ x \to \infty } \frac{1}{1+\dfrac{1}{x}}=1
-> >
+> \lim_{ x \to \infty }  \ln \dfrac{\left( 1+  \dfrac{1}{x} \right)}{\dfrac{1}{x}}=\lim_{ x \to \infty } \frac{-\dfrac{1}{x^{2}}\cdot \dfrac{1}{1+1 / x}}{-\dfrac{1}{x^{2}}}=\lim_{ x \to \infty } \frac{1}{1+\dfrac{1}{x}}=1
 > ```
 >
 > 因此 $\lim_{ x \to \infty } \ln y=1$，即
 >
 > ```math
-> >> \lim_{ x \to \infty } y=\lim_{ x \to \infty } e^{\ln y}=e^{\displaystyle\lim_{ x \to \infty } \ln y}=e
-> >
+> > \lim_{ x \to \infty } y=\lim_{ x \to \infty } e^{\ln y}=e^{\displaystyle\lim_{ x \to \infty } \ln y}=e
 > ```
 
 ---
@@ -309,7 +338,9 @@ title: "《数学分析 I》复习笔记"
 ### 幂指函数求极限
 
 - 幂指函数定义
-  - $y=u(x)^{v(x)}$
+  - ```math
+    y=u(x)^{v(x)}
+    ```
 - 通用求解方法
   - 先求得$\lim v(x)\ln u(x)=\lambda$,
   - 即有$\displaystyle y=u(x)^{v(x)}\to e^{\lim v(x)\ln u(x)}=e^{\lambda}.$
@@ -320,16 +351,26 @@ title: "《数学分析 I》复习笔记"
 ### 有限闭区间上连续函数性质
 
 - 有界性定理
-  - $若f(x)\in C[a,b],则f(x)在[a,b]上有界.$
+  - ```math
+    若f(x)\in C[a,b],则f(x)在[a,b]上有界.
+    ```
 - 最大值和最小值定理
-  - $若f(x)\in C[a,b],则\exists \xi_{1},\xi_{2}\in[a,b],使得\forall x\in [a,b],有f(\xi_{1})\leq f(x)\leq f(\xi_{2}).$
+  - ```math
+    若f(x)\in C[a,b],则\exists \xi_{1},\xi_{2}\in[a,b],使得\forall x\in [a,b],有f(\xi_{1})\leq  f(x)\leq f(\xi_{2}).
+    ```
   - 此时$\displaystyle f(\xi_{1})=\sup_{x \in [a,b]}f(x), \quad f(\xi_{2})=\inf_{x \in [a,b]}f(x).$
 - 零点定理
-  - $若f(x)\in C[a,b],且f(a)f(b)<0,则\exists \xi \in (a,b),使得f(\xi)=0.$
+  - ```math
+    若f(x)\in C[a,b],且f(a)f(b)<0,则\exists \xi \in (a,b),使得f(\xi)=0.
+    ```
 - 介值定理
-  - $若f(x)\in C[a,b],且f(a)=A\neq f(b)=B,则对介于A,B之间的任何数C,\exists \xi \in (a,b),f(\xi)=C.$
+  - ```math
+    若f(x)\in C[a,b],且f(a)=A\neq f(b)=B,则对介于A,B之间的任何数C,\exists \xi \in (a,b),f(\xi)=C.
+    ```
   - 推论：广义介值定理
-  - $若f(x)\in C[a,b],x_{1},x_{2},\dots ,x_{n}\in[a,b],\ \forall \lambda_{1},\lambda_{2},\dots,\lambda_{n}\geq 0满足\sum_{i=1}^{n}\lambda_{i}=1,\exists \eta\in [a,b],使得$
+  - ```math
+    若f(x)\in C[a,b],x_{1},x_{2},\dots ,x_{n}\in[a,b],\ \forall \lambda_{1},\lambda_{2},\dots,\lambda_{n}\geq 0满足\sum_{i=1}^{n}\lambda_{i}=1,\exists \eta\in [a,b],使得
+    ```
 
     ```math
     f(\eta)=\lambda_{1}f(x_{1})+\lambda_{2}f(x_{2})+\dots+\lambda_{n}f(x_{n}).
@@ -338,13 +379,21 @@ title: "《数学分析 I》复习笔记"
 ### 函数的一致连续
 
 - 函数的逐点连续
-  - $设f:I\to \mathbb{R},\forall x_{0}\in I,\epsilon\in \mathbb{R}^{+},\exists \delta(\epsilon,x_{0})>0,\forall x\in I ,|x-x_{0}| <\delta :|f(x)-f(x_{0})|<\epsilon.$
+  - ```math
+    设f:I\to \mathbb{R},\forall x_{0}\in I,\epsilon\in \mathbb{R}^{+},\exists \delta(\epsilon,x_{0})>0,\forall x\in I ,|x-x_{0}| <\delta :|f(x)-f(x_{0})|<\epsilon.
+    ```
 - 函数的一致连续
-  - $设f:I\to \mathbb{R},\forall\epsilon\in \mathbb{R}^{+},\exists \delta(x_{0})>0,\forall x_{1},x_{2}\in I |x_{1}-x_{2}|<\delta:|f(x_{1})-f(x_{2})|<\epsilon.$
+  - ```math
+    设f:I\to \mathbb{R},\forall\epsilon\in \mathbb{R}^{+},\exists \delta(x_{0})>0,\forall x_{1},x_{2}\in I |x_{1}-x_{2}|<\delta:|f(x_{1})-f(x_{2})|<\epsilon.
+    ```
   - 函数不一致连续的判定：
-  - $f:I\to \mathbb{R}不一致连续\Leftrightarrow \exists s_{m},t_{n}\in I,且\lim_{ n \to \infty }|s_{n}-t_{n}|=0 ,但\lim_{ n \to \infty }|f(s_{n})-f(t_{n})|\neq0$
+  - ```math
+    f:I\to \mathbb{R}不一致连续\Leftrightarrow \exists s_{m},t_{n}\in I,且\lim_{ n \to \infty }|s_{n}-t_{n}|=0 ,但\lim_{ n \to \infty }|f(s_{n})-f(t_{n})|\neq0
+    ```
 - Cantor 定理
-  - $若f(x)\in C[a,b],则f(x)在[a,b]上一致连续.$
+  - ```math
+    若f(x)\in C[a,b],则f(x)在[a,b]上一致连续.
+    ```
   - 推论1：$f(x)$在$[a,b]$一致连续$\Leftrightarrow f(x)$在$(a,b)$内连续, 且$f(a^{+}),f(b^{-})$存在.
   - 推论2：$f(x)$在$[a,+\infty)$一致连续$\Leftrightarrow f(x)\in C[a,+\infty)$, 且$f(+\infty)$存在.
   - 推论3：$f(x)$在$\mathbb{R}$上一致连续$\Leftrightarrow f(x)\in C\left( -\infty,+\infty \right)$内连续, 且$f(-\infty),f(+\infty)$存在.
@@ -361,7 +410,9 @@ title: "《数学分析 I》复习笔记"
 
 - 在一点导数定义
 
-  - $\displaystyle若 \lim_{\Delta x\to0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}存在,则称 f(x) 在x_0点可导.将该值记为f'(x_{0})$
+  - ```math
+    \displaystyle若 \lim_{\Delta x\to0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}存在,则称 f(x) 在x_0点可导.将该值记为f'(x_{0})
+    ```
 - 单侧导数
 
   - 左导数：$\displaystyle f'_{-}(x_{0})=\lim_{ x \to x_{0}^{-} } \frac{f(x)-f(x_{0})}{x-x_{0}}=\lim_{\Delta x\to0^{-}}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}$
@@ -370,7 +421,9 @@ title: "《数学分析 I》复习笔记"
   - 函数$f(x)$在$[a,b]$可导$\Leftrightarrow f(x)$在$(a,b)$可导，且$f'_{+}(a),f'_{-}(b)$均存在.
 - 基本导数公式
 
-  - $\begin{array}{lll} (C)'=0 & (e^{x})'=e^{x} & (\ln x)'=\dfrac{1}{x} \\ (x^{\mu})'=\mu x^{\mu-1} & (a^{x})'=a^{x}\ln a & (\log_{a}x)'=\dfrac{1}{x\ln a} \\ \\ (\sin x)^{\prime}=\cos x & (\cos x)^{\prime}=-\sin x & (\tan x)^{\prime}=\sec^2x \\ (\csc x)^{\prime}=-\csc x\cot x & (\sec x)^{\prime}=\sec x\tan x & (\cot x)^{\prime}=-\csc^2x \\ \\ (\arcsin x)^{\prime}=\frac1{\sqrt{1-x^2}}& (\arccos x)^{\prime}=-\frac1{\sqrt{1-x^2}}&(\arctan x)^{\prime}=\frac1{1+x^2} \\ (arc \cot x)^{\prime}=-\frac1{1+x^2} \end{array}$
+  - ```math
+    \begin{array}{lll} (C)'=0 & (e^{x})'=e^{x} & (\ln x)'=\dfrac{1}{x} \\ (x^{\mu})'=\mu x^{\mu-1} & (a^{x})'=a^{x}\ln a & (\log_{a}x)'=\dfrac{1}{x\ln a} \\ \\ (\sin x)^{\prime}=\cos x & (\cos x)^{\prime}=-\sin x & (\tan x)^{\prime}=\sec^2x \\ (\csc x)^{\prime}=-\csc x\cot x &  (\sec x)^{\prime}=\sec x\tan x & (\cot x)^{\prime}=-\csc^2x \\ \\ (\arcsin x)^{\prime}=\frac1{\sqrt{1-x^2}}& (\arccos x)^{\prime}=-\frac1{\sqrt{1-x^2}}&(\arctan x)^{\prime}=\frac1{1+x^2} \\ (arc \cot x)^{\prime}=-\frac1{1+x^2}  \end{array}
+    ```
 - 可导与连续的关系
 
   - 可导一定联系，连续不一定可导
@@ -402,7 +455,9 @@ title: "《数学分析 I》复习笔记"
 
 - 高阶导数定义
 
-  - $f^{(n)}(x)=(f^{(n-1)})'(x), 或 \frac{d^{n}f}{dx^{n}}=\frac{d}{dx}\left( \frac{d^{n-1}f}{dx^{n-1}} \right).$
+  - ```math
+    f^{(n)}(x)=(f^{(n-1)})'(x), 或 \frac{d^{n}f}{dx^{n}}=\frac{d}{dx}\left( \frac{d^{n-1}f}{dx^{n-1}} \right).
+    ```
 - 高阶导数的运算法则
 
   - 设函数$u,v$具有$n$阶导数，则
@@ -412,7 +467,9 @@ title: "《数学分析 I》复习笔记"
   3. $\displaystyle(u\cdot v)^{(n)}=\sum_{k=0}^{n}C_{n}^{k}u^{(n-k)}v^{(k)}$.
 - 常见高阶导数公式
 
-  - $\begin{array}{l} (e^{\lambda x})^{(n)}=\lambda^{n}e^{\lambda x} & (a^{\lambda x})^{(n)}=(\lambda \ln a)^{n}a^{\lambda x} (a>0,a\neq1)\\ \\ \displaystyle(\sin \lambda x)^{(n)}=\lambda^{n}\sin \left( \lambda x+\frac{n\pi}{2} \right) & \displaystyle(\cos \lambda x)^{(n)}=\lambda^{n}\cos \left( \lambda x+\frac{n\pi}{2} \right) \\ \\ (\ln (1+x))^{(n)}=(-1)^{n-1}\dfrac{(n-1)!}{(1+x)^{n}} & \left( \dfrac{1}{x\pm 1} \right)^{(n)}=(-1)^{n} \dfrac{n!}{(x\pm 1)^{n+1}} \\ \\ (x^\mu)^{(n)}=\mu(\mu-1)\dots(\mu-n+1)x^{\mu-n}\end{array}$
+  - ```math
+    \begin{array}{l} (e^{\lambda x})^{(n)}=\lambda^{n}e^{\lambda x} & (a^{\lambda x})^{(n)}=(\lambda \ln a)^{n}a^{\lambda x} (a>0,a\neq1)\\ \\ \displaystyle(\sin \lambda x)^{(n)}=\lambda^{n}\sin \left( \lambda x+\frac{n\pi}{2} \right)  &  \displaystyle(\cos  \lambda x)^{(n)}=\lambda^{n}\cos \left( \lambda x+\frac{n\pi}{2} \right)  \\ \\ (\ln (1+x))^{(n)}=(-1)^{n-1}\dfrac{(n-1)!}{(1+x)^{n}}  & \left( \dfrac{1}{x\pm 1} \right)^{(n)}=(-1)^{n} \dfrac{n!}{(x\pm 1)^{n+1}} \\ \\ (x^\mu)^{(n)}=\mu(\mu-1)\dots(\mu-n+1)x^{\mu-n}\end{array}
+    ```
 
 ### 隐函数与参数方程
 
@@ -530,10 +587,14 @@ title: "《数学分析 I》复习笔记"
 ### Cauchy 收敛定理
 
 - 基本列的定义
-  - $\forall \epsilon>0,\exists N\in \mathbb{N}^{*},\forall n ,m>N:|a_{n}-a_{m}|<\epsilon,则称数列\left\{ a_{n} \right\} 为基础列$
+  - ```math
+    \forall \epsilon>0,\exists N\in \mathbb{N}^{*},\forall n ,m>N:|a_{n}-a_{m}|<\epsilon,则称数列\left\{ a_{n} \right\} 为基础列
+    ```
   - 等价叙述为$\forall \epsilon>0,\exists N\in \mathbb{N}^{*},\forall n>N:|a_{n+p}-a_{n}|<\epsilon$<br>
 - Cauchy 收敛准则
-  - $数列\left\{ a_{n} \right\}为收敛列\Leftrightarrow 数列\left\{ a_{n} \right\}为基本列$
+  - ```math
+    数列\left\{ a_{n} \right\}为收敛列\Leftrightarrow 数列\left\{ a_{n} \right\}为基本列
+    ```
 
 ### 确界定理、单调有界定理
 
@@ -559,7 +620,9 @@ title: "《数学分析 I》复习笔记"
   2. $b_{n} - a_{n}\rightarrow 0(n\rightarrow \infty)$
 - 闭区间套定理
 
-  - $设\{[a_n,b_n]\}是一个闭区间套列, 则\exists\big|\xi \in \left\lbrack {{a}_{n},{b}_{n}}\right\rbrack ,n = 1,2,\cdots,且\xi = \mathop{\lim }\limits_{{n \rightarrow \infty }}{a}_{n} = \mathop{\lim }\limits_{{n \rightarrow \infty }}{b}_{n}$
+  - ```math
+    设\{[a_n,b_n]\}是一个闭区间套列, 则\exists\big|\xi \in \left\lbrack {{a}_{n},{b}_{n}}\right\rbrack ,n = 1,2,\cdots,且\xi = \mathop{\lim }\limits_{{n \rightarrow \infty }}{a}_{n} = \mathop{\lim }\limits_{{n \rightarrow \infty }}{b}_{n}
+    ```
 - 列紧性定理
 
   - 有界数列必有收敛子列

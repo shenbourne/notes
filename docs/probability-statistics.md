@@ -51,7 +51,10 @@ title: "「概率统计」复习笔记"
 
 3. 分配律：$(A \cup B)C = (AC) \cup (BC)$，$A \cup (BC) = (A \cup B)(A \cup C)$
 
-4. 对偶律：$\overline{A \cup B} = \overline{A}\,\overline{B}$，$\overline{AB} = \overline{A} \cup \overline{B}$ $\overline{\bigcup_{i=1}^{n} A_i} = \bigcap_{i=1}^{n} \overline{A_i} \qquad \overline{\bigcap_{i=1}^{n} A_i} = \bigcup_{i=1}^{n} \overline{A_i}$
+4. 对偶律：$\overline{A \cup B} = \overline{A}\,\overline{B}$，$\overline{AB} = \overline{A} \cup \overline{B}$
+   ```math
+   \overline{\bigcup_{i=1}^{n} A_i} = \bigcap_{i=1}^{n} \overline{A_i} \qquad \overline{\bigcap_{i=1}^{n} A_i} = \bigcup_{i=1}^{n} \overline{A_i}
+   ```
 5. 吸收律：若 $A \subset B$，则 $A \cup B = B$，$AB = A$.
 
 6. 逆：$\overline{\overline{A}} = A$
@@ -73,7 +76,10 @@ f_{n}(A)=\frac{n_{A}}{n}
 
 2. **规范性**：对于每一个必然事件 $\Omega$，有 $f_{n}(\Omega)=1$
 
-3. **有限可加性**：设 $A_{1},A_{2},\dots,A_{K}$  是 $\Omega$ 中两两互斥的时间，即 $A_{i} \cap A_{j}=\varnothing\ (i\neq j)$，有 $f_{n}(A_{1}\cup A_{2}\cup\dots\cup A_{k})=f_{A_{1}}+f_{n}(A_{2})+\dots+f_{n}(A_{k})$
+3. **有限可加性**：设 $A_{1},A_{2},\dots,A_{K}$  是 $\Omega$ 中两两互斥的时间，即 $A_{i} \cap A_{j}=\varnothing\ (i\neq j)$，有
+   ```math
+   f_{n}(A_{1}\cup A_{2}\cup\dots\cup A_{k})=f_{A_{1}}+f_{n}(A_{2})+\dots+f_{n}(A_{k})
+   ```
 
 ::: definition 定义（概率）
 
@@ -94,26 +100,37 @@ P \left( \bigcup_{i=1}^{\infty} A_i \right) = \sum_{i=1}^{\infty} P(A_i)
 
 - **性质 1：** 对于不可能事件 $\varnothing$，有 $P(\varnothing) = 0$.
 
-- **性质 2（有限可加性）：** 对于两两互不相容的事件 $A_1, A_2, \cdots, A_n$，有 $P \left( \bigcup_{i=1}^{n} A_i \right) = \sum_{i=1}^{n} P(A_i)$
+- **性质 2（有限可加性）：** 对于两两互不相容的事件 $A_1, A_2, \cdots, A_n$，有
+  ```math
+  P \left( \bigcup_{i=1}^{n} A_i \right) = \sum_{i=1}^{n} P(A_i)
+  ```
 
 - **性质 3（逆事件的概率）：** 对于任一事件 $A$，有 $P(\overline{A}) = 1 - P(A)$.
 
-- **性质 4：** 如果 $A \subseteq B$，则有 $P(B - A) = P(B) - P(A), \qquad P(A) \leq P(B)$
+- **性质 4：** 如果 $A \subseteq B$，则有
+  ```math
+  P(B - A) = P(B) - P(A), \qquad P(A) \leq P(B)
+  ```
 
 - **性质 5：** 对于任一事件 $A$，有 $P(A) \leq 1$.
 
-- **性质 6（减法公式）：** 对于任意两个事件 $A$ 与 $B$，有，$P(B - A) = P(B) - P(AB)$
+- **性质 6（减法公式）：** 对于任意两个事件 $A$ 与 $B$，有，
+  ```math
+  P(B - A) = P(B) - P(AB)
+  ```
 
-- **性质 7（加法公式）：** 对于任意两个事件 $A$ 与 $B$，有 $P(A \cup B) = P(A) + P(B) - P(AB), \qquad P(A \cup B) \leq P(A) + P(B)$
+- **性质 7（加法公式）：** 对于任意两个事件 $A$ 与 $B$，有
+  ```math
+  P(A \cup B) = P(A) + P(B) - P(AB), \qquad P(A \cup B) \leq P(A) + P(B)
+  ```
 
 > 推广：概率的一般加法公式为
 > 
 > ```math
-> > \begin{aligned}
-> > P \left( \bigcup_{i=1}^{n} A_i \right) &= \sum_{i=1}^{n} P(A_i) - \sum_{1 \leq i < j \leq n} P(A_i A_j) + \sum_{1 \leq i < j < k \leq n} P(A_i A_j A_k) \\
-> > &\quad + \cdots + (-1)^{n-1} P(A_1 A_2 \cdots A_n)
-> > \end{aligned}
-> >
+> \begin{aligned}
+> P \left( \bigcup_{i=1}^{n} A_i \right) &= \sum_{i=1}^{n} P(A_i) - \sum_{1 \leq i < j \leq n} P(A_i A_j) + \sum_{1 \leq i < j < k \leq n} P(A_i A_j A_k) \\
+> &\quad + \cdots + (-1)^{n-1} P(A_1 A_2 \cdots A_n)
+> \end{aligned}
 > ```
 
 ### 1.2 等可能模型
@@ -173,7 +190,10 @@ P(AB) = P(A) P(B \mid A)
 
  - **性质 2（规范性）：** $P(\Omega \mid B) = 1$ ;
 
-- **性质 3（可列可加性）：** 对两两互斥的事件列 $A_{1}, A_{2}, \cdots, A_{n}, \cdots$ , 有 $P \left(\bigcup_ {i = 1} ^ {\infty} A _ {i} \mid B\right) = \sum_ {i = 1} ^ {\infty} P (A _ {i} \mid B);$
+- **性质 3（可列可加性）：** 对两两互斥的事件列 $A_{1}, A_{2}, \cdots, A_{n}, \cdots$ , 有
+  ```math
+  P \left(\bigcup_ {i = 1} ^ {\infty} A _ {i} \mid B\right) = \sum_ {i = 1} ^ {\infty} P (A _ {i} \mid B);
+  ```
 
 ::: definition 定义（完备事件组）
 
@@ -270,13 +290,22 @@ F(x) = P\{ X \leq x \}, \qquad x \in \mathbb{R},
 
 - **性质 1：** 对于任意实数 $x$，有 $0 \leq F(x) \leq 1$.
 
-- **性质 2：** 对于任意实数 $x_1, x_2\ (x_1 < x_2)$，有 $P\{ x_1 < X \leq x_2 \} = F(x_2) - F(x_1).$
+- **性质 2：** 对于任意实数 $x_1, x_2\ (x_1 < x_2)$，有
+  ```math
+  P\{ x_1 < X \leq x_2 \} = F(x_2) - F(x_1).
+  ```
 
-- **性质 3：** $F(-\infty) = \lim_{x \to -\infty} F(x) = 0, \qquad F(+\infty) = \lim_{x \to +\infty} F(x) = 1$
+- **性质 3：**
+  ```math
+  F(-\infty) = \lim_{x \to -\infty} F(x) = 0, \qquad F(+\infty) = \lim_{x \to +\infty} F(x) = 1
+  ```
 
 - **性质 4：** $F(x)$ 处处右连续，即 $F(x^+) = F(x)$.
 
-- **性质 5：** $F(x)$ 是一个单调不减函数，因为对于任意实数 $x_1, x_2\ (x_1 < x_2)$，都有 $F(x_2) - F(x_1) = P\{ x_1 < X \leq x_2 \} \geq 0,$
+- **性质 5：** $F(x)$ 是一个单调不减函数，因为对于任意实数 $x_1, x_2\ (x_1 < x_2)$，都有
+  ```math
+  F(x_2) - F(x_1) = P\{ x_1 < X \leq x_2 \} \geq 0,
+  ```
 
 #### （一）随机变量的函数分布
 
@@ -393,8 +422,7 @@ k_0 = \begin{cases}
 > 对于任意 $j$，若 $P\{ X = k \} \geq P\{ X = j \}$，则称 $k$ 为最可能出现的次数。记 $p_k = P\{ X = k \} = C_n^k p^k (1 - p)^{n - k}$，考虑
 > 
 > ```math
-> > \delta = \frac{p_k}{p_{k-1}} = \frac{(n - k + 1)p}{k(1 - p)} = 1 + \frac{(n + 1)p - k}{k(1 - p)} \geq 1
-> >
+> \delta = \frac{p_k}{p_{k-1}} = \frac{(n - k + 1)p}{k(1 - p)} = 1 + \frac{(n + 1)p - k}{k(1 - p)} \geq 1
 > ```
 > 
 > 则 $k \leq (n + 1)p$.
@@ -592,7 +620,11 @@ f (x) = \frac {1}{\sqrt {2 \pi} \sigma} e ^ {\displaystyle- \frac {(x - \mu) ^ {
 
 ::: definition 定义（标准正态分布）
 
-当 $\mu = 0, \sigma = 1$ 时, 称 $X$ 服从标准正态分布, 记为 $X \sim N(0,1)$ , 其概率密度为 $\varphi(x) = \frac{1}{\sqrt{2\pi}} e^{-\frac{x^ 2}{2}}, -\infty < x < +\infty$ 分布函数用 $\Phi(x)$ 表示.
+当 $\mu = 0, \sigma = 1$ 时, 称 $X$ 服从标准正态分布, 记为 $X \sim N(0,1)$ , 其概率密度为
+```math
+\varphi(x) = \frac{1}{\sqrt{2\pi}} e^{-\frac{x^ 2}{2}}, -\infty < x < +\infty
+```
+分布函数用 $\Phi(x)$ 表示.
 :::
 
 <figure class="obsidian-image obsidian-image--center"><img src="https://cdn.jsdelivr.net/gh/shenbourne/Image-Hosting-Service@main/note/20261104-203552.png" alt="image.png" loading="lazy" /></figure>
@@ -663,13 +695,19 @@ F (x, y) = P \{X \leq x, Y \leq y \}
 
 联合分布函数 $F(x,y)$ 的性质：
 
-- 性质 1：$0 \leq F(x,y) \leq 1$，且$\begin{matrix}F(-\infty, -\infty) = \displaystyle\lim_{\substack{x \to -\infty \\ y \to -\infty}} F(x, y) = 0, & F(x,-\infty)=\displaystyle\lim_{ y \to -\infty }(x,y)=0\ (\forall x\in \mathbb{R}), \\F(+\infty, +\infty) = \displaystyle\lim_{\substack{x \to +\infty \\ y \to +\infty}} F(x, y) = 1, & F(-\infty,y)=\displaystyle\lim_{ x \to -\infty }(x,y)=0\ (\forall y\in \mathbb{R}) .\end{matrix}$
+- 性质 1：$0 \leq F(x,y) \leq 1$，且
+  ```math
+  \begin{matrix}F(-\infty, -\infty) = \displaystyle\lim_{\substack{x \to -\infty \\ y \to -\infty}} F(x, y) = 0, & F(x,-\infty)=\displaystyle\lim_{ y \to -\infty }(x,y)=0\ (\forall x\in \mathbb{R}), \\F(+\infty, +\infty) = \displaystyle\lim_{\substack{x \to +\infty \\ y \to +\infty}} F(x, y) = 1, &  F(-\infty,y)=\displaystyle\lim_{ x \to -\infty }(x,y)=0\ (\forall y\in \mathbb{R}) .\end{matrix}
+  ```
 
 - 性质 2：$F(x,y)$ 对于每个变量是单不减函数.
 
 - 性质 3：$F(x,y)$ 关于 $x,\ y$ 右连续，即 $F(x^{+},y)=F(x,y^{+})=F(x,y)$
 
-- 性质 4：随机点 $(X,Y)$ 落在矩形区域 $D = \{(x,y) | x_1 < X \leq x_2, y_1 < Y \leq y_2\}$ 内的概率为 $P\{x_1 < X \leq x_2, y_1 < Y \leq y_2\} = F(x_2, y_2) - F(x_1, y_2) - F(x_2, y_1) + F(x_1, y_1)$
+- 性质 4：随机点 $(X,Y)$ 落在矩形区域 $D = \{(x,y) | x_1 < X \leq x_2, y_1 < Y \leq y_2\}$ 内的概率为
+  ```math
+  P\{x_1 < X \leq x_2, y_1 < Y \leq y_2\} = F(x_2, y_2) - F(x_1, y_2) - F(x_2, y_1) + F(x_1, y_1)
+  ```
 
 #### （一）边缘分布
 
@@ -730,7 +768,7 @@ F (x _ {1}, x _ {2}, \dots , x _ {n}) = F _ {X _ {1}} (x _ {1}) F _ {X _ {2}} (x
 对于上述随机变量 $(X,Y)$ ，称下式为二维随机变量 $(X,Y)$ 的分布律或 $X$ 和 $Y$ 的联合分布律. 
 ```math
 P(X=x_{i},Y=y_{j})=p_{ij}, i,j=1,2,\cdots
-``` 
+```
 
 由概率定义有： $p_{ij} \geq 0$ ， $\displaystyle\sum_{i=1}^{+\infty}\sum_{j=1}^{+\infty}p_{ij}=1$ .
 :::
@@ -832,11 +870,20 @@ F (x, y) = P \left\{X \leq x, Y \leq y \right\} = \int_ {- \infty} ^ {x} \int_ {
 
 - **性质 1：** $f(x, y) \geq 0$。
 
-- **性质 2：** $\int_{-\infty}^{+\infty} \int_{-\infty}^{+\infty} f(x, y)\,\mathrm{d}x\,\mathrm{d}y = 1.$
+- **性质 2：**
+  ```math
+  \int_{-\infty}^{+\infty} \int_{-\infty}^{+\infty} f(x, y)\,\mathrm{d}x\,\mathrm{d}y = 1.
+  ```
 
-- **性质 3：** 如果 $f(x, y)$ 在点 $(x, y)$ 处连续，则$f(x, y) = \frac{\partial^2 F(x, y)}{\partial x\,\partial y}.$
+- **性质 3：** 如果 $f(x, y)$ 在点 $(x, y)$ 处连续，则
+  ```math
+  f(x, y) = \frac{\partial^2 F(x, y)}{\partial x\,\partial y}.
+  ```
 
-- **性质 4：** 设 $G$ 是 $xOy$ 平面上的一个区域，则点 $(X, Y)$ 落在 $G$ 内的概率为 $P\{(X, Y) \in G\} = \iint_G f(x, y)\,\mathrm{d}x\,\mathrm{d}y.$
+- **性质 4：** 设 $G$ 是 $xOy$ 平面上的一个区域，则点 $(X, Y)$ 落在 $G$ 内的概率为
+  ```math
+  P\{(X, Y) \in G\} = \iint_G f(x, y)\,\mathrm{d}x\,\mathrm{d}y.
+  ```
 
 > 几何意义： $z = f(x, y)$ 表示空间 $Oxyz$ 中的一张曲面，随机点 $(X, Y)$ 落在区域 $G$ 内的概率 $P\{(X, Y) \in G\}$ 等于以 $G$ 为底、以曲面 $z = f(x, y)$ 为顶的曲顶柱体的体积。
 
@@ -852,7 +899,11 @@ F (x, y) = P \left\{X \leq x, Y \leq y \right\} = \int_ {- \infty} ^ {x} \int_ {
 f _ {X} (x) = F _ {X} ^ {\prime} (x) = \int_ {- \infty} ^ {+ \infty} f (x, y) d y
 ```
 
-同理， $Y$ 的边缘分布函数为 $\displaystyle F_{Y}(y) = F(+\infty ,y) = \int_{-\infty}^{y}\left[\int_{-\infty}^{+\infty}f(x,y)dx\right]dy$ ，其密度函数为 $f_{Y}(y) = F_{Y}^{\prime}(y) = \int_{-\infty}^{+\infty}f(x,y)dx$ 分别称 $f_{X}(x)$ 和 $f_{Y}(y)$ 为 $(X,Y)$ 关于 $X$ 和 $Y$ 的边缘概率密度.
+同理， $Y$ 的边缘分布函数为 $\displaystyle F_{Y}(y) = F(+\infty ,y) = \int_{-\infty}^{y}\left[\int_{-\infty}^{+\infty}f(x,y)dx\right]dy$ ，其密度函数为
+```math
+f_{Y}(y) = F_{Y}^{\prime}(y) = \int_{-\infty}^{+\infty}f(x,y)dx
+```
+分别称 $f_{X}(x)$ 和 $f_{Y}(y)$ 为 $(X,Y)$ 关于 $X$ 和 $Y$ 的边缘概率密度.
 :::
 
 #### （二）条件分布
@@ -900,7 +951,11 @@ f(x, y) = \begin{cases} \dfrac{1}{A}, & (x, y) \in D, \\ 0, & else, \end{cases}
 则称 $(X, Y)$ 在区域 $D$ 上服从**均匀分布**。
 :::
 
- 若 $(X, Y)$ 在 $D$ 上服从二维均匀分布，则对 $D$ 内的任意子区域 $G$ ，有$P \left\{(X, Y) \in G \right\} = \frac {S _ {G}}{S _ {D}}$其中， $S_{G}, S_{D}$ 分别表示区域 G 和 D 的面积（几何概型背景）.
+ 若 $(X, Y)$ 在 $D$ 上服从二维均匀分布，则对 $D$ 内的任意子区域 $G$ ，有
+```math
+P \left\{(X, Y) \in G \right\} = \frac {S _ {G}}{S _ {D}}
+```
+其中， $S_{G}, S_{D}$ 分别表示区域 G 和 D 的面积（几何概型背景）.
 
 #### （二）二维正态分布
 
@@ -924,24 +979,26 @@ $(x, y) \in R^{2}$ , 其中参数 $\mu_{1}, \mu_{2}, \sigma_{1}, \sigma_{2}, \rh
 - **性质 1：** 二维正态分布的边缘分布是一维正态分布，即 $X \sim N(\mu_{1}, \sigma_{1}^{2}), Y \sim N(\mu_{2}, \sigma_{2}^{2})$ ;
 
 - **性质 2：** 相关系数 $\displaystyle \rho=\frac{Cov(X,Y)}{\sigma_{1}\sigma_{2}}=\frac{E[(X-\mu_{1})(Y-\mu_{2})]}{\sigma_{1}\sigma_{2}}.$ 当且仅当 $\rho=0$ 时，$X$ 与 $Y$ 相互独立，且
-```math
-\begin{align}
-f(x,y)=&\frac{1}{2\pi \sigma_{1}\sigma_{2}}\exp \left[ \frac{(x-\mu_{1})^{2}}{2\sigma_{1}^{2}}+ \frac{(y-\mu_{2})^{2}}{2\sigma_{2}^{2}}\right]  \\
-=&\frac{1}{\sqrt{ 2\pi } \sigma_{1}}\exp \left[ \frac{(x-\mu_{1})^{2}}{2\sigma_{1}^{2}}\right]\cdot\frac{1}{\sqrt{ 2\pi } \sigma_{2}}\exp \left[\frac{(y-\mu_{2})^{2}}{2\sigma_{2}^{2}}\right]=f_{X}(x)\cdot f_{Y}(y)
-\end{align}
-```
+  ```math
+  \begin{align}
+  f(x,y)=&\frac{1}{2\pi \sigma_{1}\sigma_{2}}\exp \left[ \frac{(x-\mu_{1})^{2}}{2\sigma_{1}^{2}}+ \frac{(y-\mu_{2})^{2}}{2\sigma_{2}^{2}}\right]  \\
+  =&\frac{1}{\sqrt{ 2\pi } \sigma_{1}}\exp \left[ \frac{(x-\mu_{1})^{2}}{2\sigma_{1}^{2}}\right]\cdot\frac{1}{\sqrt{ 2\pi } \sigma_{2}}\exp \left[\frac{(y-\mu_{2})^{2}}{2\sigma_{2}^{2}}\right]=f_{X}(x)\cdot f_{Y}(y)
+  \end{align}
+  ```
 
 > $\rho=\pm 1$ 则代表 $X$ 和 $Y$ 之间存在完全的线性函数关系（即 $Y\equiv aX+b$）此时二维正态分布会“退化”并坍缩到一条直线上。
 
-- **性质 3：** $X$ 与 $Y$ 的非零线性组合 $aX + bY$ 仍服从正态分布，且 $a X + b Y \sim N \big(a \mu_ {1} + b \mu_ {2},\ (a \sigma_ {1}) ^ {2} + (b \sigma_ {2} )^ {2} + 2\rho (a\sigma_{1})(b \sigma_{2})\big).$
+- **性质 3：** $X$ 与 $Y$ 的非零线性组合 $aX + bY$ 仍服从正态分布，且
+  ```math
+  a X + b Y \sim N \big(a \mu_ {1} + b \mu_ {2},\ (a \sigma_ {1}) ^ {2} + (b  \sigma_ {2} )^ {2} + 2\rho (a\sigma_{1})(b \sigma_{2})\big).
+  ```
 
 - **性质 4：** $(aX+bY,cX+dY)$ 也服从二维正态分布，只要 $\begin{vmatrix}a & b \\ c & d\end{vmatrix}\neq 0$ （否则 $\dfrac{aX+bY}{cX+dY}\equiv \mathbb{C}$）.
 
 > 扩展：有限个相互独立且均服从正态分布的随机变量, 其任何非零线性组合均服从正态分布. 即如果随机变量 $X_{i} \sim N(\mu_{i}, \sigma_{i}^{2}) (i = 1, 2 \cdots n)$ , 且 $X_{1}, X_{2}, \cdots X_{n}$ 相互独立, 常数 $a_{1}, a_{2}, \cdots a_{n}$ 不全为零, 则有
 > 
 > ```math
-> > \sum_ {i = 1} ^ {n} a _ {i} X _ {i} \sim N \left(\sum_ {i = 1} ^ {n} a _ {i} \mu_ {i}, \sum_ {i = 1} ^ {n} a _ {i} ^ {2} \sigma_ {i} ^ {2}\right)
-> >
+> \sum_ {i = 1} ^ {n} a _ {i} X _ {i} \sim N \left(\sum_ {i = 1} ^ {n} a _ {i} \mu_ {i}, \sum_ {i = 1} ^ {n} a _ {i} ^ {2} \sigma_ {i} ^ {2}\right)
 > ```
 
 **条件期望**：设二维正态分布  $(X,Y)\sim N_{2}(\mu_{1},\mu_{2},\sigma_{1}^{2},\sigma_{2}^{2},\rho)$，对于给定的 $X=x$，有
@@ -949,7 +1006,10 @@ f(x,y)=&\frac{1}{2\pi \sigma_{1}\sigma_{2}}\exp \left[ \frac{(x-\mu_{1})^{2}}{2\
 ```math
 \big(Y\mid X=x\big)\sim N\left(\mu_{2}+\rho{\frac{\sigma_{2}}{\sigma_{1}}}(x-\mu_{1}),\,\sigma_{2}^{2}(1-\rho^{2})\right)
 ```
-> 二维正态分布的矩阵表示：$\boldsymbol{x} \sim N _ { 2 } ( { \boldsymbol { \mu } } , \Sigma ).$
+> 二维正态分布的矩阵表示：
+> ```math
+> \boldsymbol{x} \sim N _ { 2 } ( { \boldsymbol { \mu } } , \Sigma ).
+> ```
 > 其中随机变量 $\displaystyle \boldsymbol{x}=\left( \begin{matrix} X\\ Y\end{matrix} \right)$，均值向量 $\displaystyle{\boldsymbol{\mu}}={\binom{\mu_{1}}{\mu_{2}}}$，协方差矩阵 $\Sigma=\left[ \begin{matrix}\sigma_{1}^{2}&\rho \sigma_{1}\sigma_{2}\\ \rho \sigma_{1}\sigma_{2}&\sigma_{2}^{2}\end{matrix} \right]$. 概率密度为
 > 
 > ```math
@@ -962,27 +1022,75 @@ f(x,y)=&\frac{1}{2\pi \sigma_{1}\sigma_{2}}\exp \left[ \frac{(x-\mu_{1})^{2}}{2\
 
 **常见具有可加性的分布**
 
-1. 二项分布：设 $X_{1}, X_{2}, \cdots, X_{k}$ 是相互独立的随机变量，且 $X_{i} \sim B(n_{i}, p) (i = 1, 2, \ldots, k)$ ，则 $X_{1} + X_{2} + \cdots + X_{k} \sim B(n_{1} + n_{2} + \cdots + n_{k}, p)$
+1. 二项分布：设 $X_{1}, X_{2}, \cdots, X_{k}$ 是相互独立的随机变量，且 $X_{i} \sim B(n_{i}, p) (i = 1, 2, \ldots, k)$ ，则
+   ```math
+   X_{1} + X_{2} + \cdots + X_{k} \sim B(n_{1} + n_{2} + \cdots + n_{k}, p)
+   ```
 
-2. 泊松分布: 设 $X_{1}, X_{2}, \cdots, X_{k}$ 是相互独立的随机变量, 且 $X_{i} \sim P(\lambda_{i}) (i = 1, 2, \ldots, k)$ , 则 $X_{1} + X_{2} + \cdots + X_{k} \sim P(\lambda_{1} + \lambda_{2} + \cdots + \lambda_{k})$
+2. 泊松分布: 设 $X_{1}, X_{2}, \cdots, X_{k}$ 是相互独立的随机变量, 且 $X_{i} \sim P(\lambda_{i}) (i = 1, 2, \ldots, k)$ , 则
+   ```math
+   X_{1} + X_{2} + \cdots + X_{k} \sim P(\lambda_{1} + \lambda_{2} + \cdots + \lambda_{k})
+   ```
 
-3. 正态分布：设 $X_{1}, X_{2}, \cdots, X_{k}$ 是相互独立的随机变量，且 $X _ {i} \sim N (\mu_ {i}, \sigma_ {i} ^ {2}) (i = 1, 2, \dots , k)$ , 则$a _ {1} X _ {1} + a _ {2} X _ {2} + \dots + a _ {k} X _ {k} \sim N (\sum_ {i = 1} ^ {k} a _ {i} \mu_ {i}, \sum_ {i = 1} ^ {k} a _ {i} ^ {2} \sigma_ {i} ^ {2})$
+3. 正态分布：设 $X_{1}, X_{2}, \cdots, X_{k}$ 是相互独立的随机变量，且 $X _ {i} \sim N (\mu_ {i}, \sigma_ {i} ^ {2}) (i = 1, 2, \dots , k)$ , 则
+   ```math
+   a _ {1} X _ {1} + a _ {2} X _ {2} + \dots + a _ {k} X _ {k} \sim N (\sum_ {i = 1} ^ {k} a _ {i} \mu_ {i}, \sum_ {i = 1} ^ {k} a _ {i} ^ {2} \sigma_ {i} ^ {2})
+   ```
 
-4. 卡方分布：设 $X_{1}, X_{2}, \cdots, X_{k}$ 是相互独立的随机变量，且 $X_{i} \sim \chi^{2}(n_{i}) (i = 1, 2, \ldots, k)$ ，则 $X_{1} + X_{2} + \cdots + X_{k} \sim \chi^{2}(n_{1} + n_{2} + \cdots + n_{k})$
+4. 卡方分布：设 $X_{1}, X_{2}, \cdots, X_{k}$ 是相互独立的随机变量，且 $X_{i} \sim \chi^{2}(n_{i}) (i = 1, 2, \ldots, k)$ ，则
+   ```math
+   X_{1} + X_{2} + \cdots + X_{k} \sim \chi^{2}(n_{1} + n_{2} + \cdots + n_{k})
+   ```
 
-5. 相互独立的指数分布的最小值函数仍服从指数分布: 设 $X_{1}, X_{2}, \cdots, X_{k}$ 是相互独立的随机变量, 且 $X_{i} \sim E(\lambda_{i})(i=1,2,\cdots,k)$ , 则 $\min \{X_{1}, X_{2}, \ldots, X_{k}\} \sim E(\lambda_{1} + \lambda_{2} + \cdots + \lambda_{k})$ .
+5. 相互独立的指数分布的最小值函数仍服从指数分布: 设 $X_{1}, X_{2}, \cdots, X_{k}$ 是相互独立的随机变量, 且 $X_{i} \sim E(\lambda_{i})(i=1,2,\cdots,k)$ , 则
+   ```math
+   \min \{X_{1}, X_{2}, \ldots, X_{k}\} \sim E(\lambda_{1} + \lambda_{2} + \cdots + \lambda_{k})
+   ```
+   .
 
 **二维连续型随机变量的函数的分布**
 
-1. 分布函数法：分布函数 $F_{Z}(z) = P\{Z \leq z\} = P\{g(X, Y) \leq z\} = \iint_{g(x, y) \leq z} f(x, y) dx dy$ 求导得 $Z$ 的概率密度 $f_{Z}(z)=\frac{\mathrm{d} }{\mathrm{d} z}F_{Z}(z)$
+1. 分布函数法：分布函数
+   ```math
+   F_{Z}(z) = P\{Z \leq z\} = P\{g(X, Y) \leq z\} = \iint_{g(x, y) \leq z} f(x, y) dx dy
+   ```
+   求导得 $Z$ 的概率密度
+   ```math
+   f_{Z}(z)=\frac{\mathrm{d} }{\mathrm{d} z}F_{Z}(z)
+   ```
 
-2. $Z = X + Y$ 【卷积公式】：设 $(X,Y)$ 的概率密度为 $f(x,y)$ ，则 $Z = X + Y$ 的概率密度为 $f _ {z} (z) = \int_ {- \infty} ^ {+ \infty} f (z - y, y) d y \text {或} f _ {z} (z) = \int_ {- \infty} ^ {+ \infty} f (x, z - x) d x.$ 当 $X$ 与 $Y$ 相互独立时，且边缘概率密度分别为 $f_{X}(x)$ 和 $f_{Y}(y)$ ，则有 $f _ {z} (z) = \int_ {- \infty} ^ {+ \infty} f _ {X} (z - y) f _ {Y} (y) d y \quad \text {或} \quad f _ {z} (z) = \int_ {- \infty} ^ {+ \infty} f _ {X} (x) f _ {Y} (z - x) d x.$ 以上两个公式称为卷积公式.
+2. $Z = X + Y$ 【卷积公式】：设 $(X,Y)$ 的概率密度为 $f(x,y)$ ，则 $Z = X + Y$ 的概率密度为
+   ```math
+   f _ {z} (z) = \int_ {- \infty} ^ {+ \infty} f (z - y, y) d y   \text {或}   f _ {z} (z) = \int_ {- \infty} ^ {+ \infty} f (x, z - x) d x.
+   ```
+   当 $X$ 与 $Y$ 相互独立时，且边缘概率密度分别为 $f_{X}(x)$ 和 $f_{Y}(y)$ ，则有
+   ```math
+   f _ {z} (z) = \int_ {- \infty} ^ {+ \infty} f _ {X} (z - y) f _ {Y} (y) d y   \quad  \text {或}  \quad   f _ {z} (z) = \int_ {- \infty} ^ {+ \infty} f _ {X} (x) f _ {Y} (z - x) d x.
+   ```
+   以上两个公式称为卷积公式.
 
-3. $Z = aX + bY$：设 $(X, Y)$ 的概率密度为 $f(x, y)$ ，则 $Z = aX + bY (ab \neq 0)$ 的概率密度为 $f _ {z} (z) = \frac {1}{| a |} \int_ {- \infty} ^ {+ \infty} f (\frac {z - b y}{a}, y) d y \quad \text {或} \quad f _ {z} (z) = \frac {1}{| b |} \int_ {- \infty} ^ {+ \infty} f (x, \frac {z - a x}{b}) d x$
+3. $Z = aX + bY$：设 $(X, Y)$ 的概率密度为 $f(x, y)$ ，则 $Z = aX + bY (ab \neq 0)$ 的概率密度为
+   ```math
+   f _ {z} (z) = \frac {1}{| a |} \int_ {- \infty} ^ {+ \infty} f (\frac {z - b y}{a}, y) d y  \quad   \text {或}  \quad   f _ {z} (z) = \frac {1}{| b |} \int_ {- \infty} ^ {+ \infty} f (x, \frac {z - a x}{b}) d x
+   ```
 
-4.  $Z = \dfrac{Y}{X}$ ：设 $(X,Y)$ 的概率密度为 $f(x,y)$ ，则 $Z = \dfrac{Y}{X}$ 的概率密度为 $f _ {Z} (z) = \int_ {- \infty} ^ {+ \infty} | x | f (x, x z) d x,$ 当 $X$ 与 $Y$ 相互独立时，有 $f_{Z}(z) = \int_{-\infty}^{+\infty}\left|x\right|f_{X}(x)f_{Y}(xz)dx$
+4.  $Z = \dfrac{Y}{X}$ ：设 $(X,Y)$ 的概率密度为 $f(x,y)$ ，则 $Z = \dfrac{Y}{X}$ 的概率密度为
+    ```math
+    f _ {Z} (z) = \int_ {- \infty} ^ {+ \infty} | x | f (x, x z) d x,
+    ```
+    当 $X$ 与 $Y$ 相互独立时，有
+    ```math
+    f_{Z}(z) = \int_{-\infty}^{+\infty}\left|x\right|f_{X}(x)f_{Y}(xz)dx
+    ```
 
-5. $Z = XY$ ：设 $(X,Y)$ 的概率密度为 $f(x,y)$ ，则 $Z = XY$ 的概率密度为 $f _ {z} (z) = \int_ {- \infty} ^ {+ \infty} {\frac {1}{| x |}} f (x, {\frac {z}{x}}) d x \quad \text {或} \quad f _ {z} (z) = \int_ {- \infty} ^ {+ \infty} {\frac {1}{| y |}} f ({\frac {z}{y}}, y) d y$ 当 $X$ 与 $Y$ 相互独立时，有 $f _ {Z} (z) = \int_ {- \infty} ^ {+ \infty} {\frac {1}{| x |}} f _ {X} (x) f _ {Y} ({\frac {z}{x}}) d x \quad \text {或} \quad f _ {Z} (z) = \int_ {- \infty} ^ {+ \infty} {\frac {1}{| y |}} f _ {X} ({\frac {z}{y}}) f _ {Y} (y) d y$
+5. $Z = XY$ ：设 $(X,Y)$ 的概率密度为 $f(x,y)$ ，则 $Z = XY$ 的概率密度为
+   ```math
+   f _ {z} (z) = \int_ {- \infty} ^ {+ \infty} {\frac {1}{| x |}} f (x, {\frac {z}{x}}) d x    \quad \text {或}  \quad   f _ {z} (z) = \int_ {- \infty} ^ {+ \infty} {\frac {1}{| y |}} f ({\frac {z}{y}}, y) d y
+   ```
+   当 $X$ 与 $Y$ 相互独立时，有
+   ```math
+   f _ {Z} (z) = \int_ {- \infty} ^ {+ \infty} {\frac {1}{| x |}} f _ {X} (x) f _ {Y} ({\frac {z}{x}}) d x  \quad \text {或}   \quad  f _ {Z} (z) = \int_ {- \infty} ^ {+ \infty} {\frac {1}{| y |}} f _ {X} ({\frac {z}{y}}) f _ {Y} (y) d y
+   ```
 
 **最值分布**
 
@@ -1046,7 +1154,10 @@ E (X) = \int_ {- \infty} ^ {+ \infty} x f (x) d x
 
 - **性质 4：** 若 $X, Y$ 相互独立，则 $E(XY) = E(X)E(Y)$。
 
-- **性质 5（柯西-施瓦茨不等式）：** 设随机变量 $X, Y$ 的 $E(X^2)$ 和 $E(Y^2)$ 都存在，则$[E(XY)]^2 \leq E(X ^2)E(Y^ 2).$
+- **性质 5（柯西-施瓦茨不等式）：** 设随机变量 $X, Y$ 的 $E(X^2)$ 和 $E(Y^2)$ 都存在，则
+  ```math
+  [E(XY)]^2 \leq E(X ^2)E(Y^ 2).
+  ```
 
 ::: definition 定义（方差）
 
@@ -1087,17 +1198,35 @@ D (X) = \int_ {- \infty} ^ {\infty} [x - E (X)] ^ {2} f (x) d x. \quad  (\text {
 
 设随机变量 $Y$ 是随机变量 $X$ 的函数：$Y = g(X)$，其中 $g$ 是一元连续函数。利用公式 $D(Y) = E(Y^2) - [E(Y)]^2$ 可以从通过 $Y$ 的期望计算得到 $Y$ 的方差。
 
-1. 若 $X$ 是离散型随机变量，其概率分布为 $P\{X = x_k\} = p_k$，$k = 1, 2, \cdots$，且无穷级数 $\displaystyle\sum_{k=1}^{\infty} g(x_k)p_k$ 绝对收敛，则随机变量 $Y$ 的数学期望 $E(Y)$ 与方差 $D(Y)$ 为 $E(Y) = E[g(X)] = \sum_{k=1}^{\infty} g(x_k)p_k,$ $D(Y)=\sum_{i}[g(x_{i})]^{2}p_{i}-{\Biggl[ } \sum _ { i } g ( x _ { i } ) p _ { i } { \Biggr ] } ^ { 2 }$
+1. 若 $X$ 是离散型随机变量，其概率分布为 $P\{X = x_k\} = p_k$，$k = 1, 2, \cdots$，且无穷级数 $\displaystyle\sum_{k=1}^{\infty} g(x_k)p_k$ 绝对收敛，则随机变量 $Y$ 的数学期望 $E(Y)$ 与方差 $D(Y)$ 为
+   ```math
+   E(Y) = E[g(X)] = \sum_{k=1}^{\infty} g(x_k)p_k,
+   ```
+   ```math
+   D(Y)=\sum_{i}[g(x_{i})]^{2}p_{i}-{\Biggl[ } \sum _ { i } g ( x _ { i } ) p _ { i } { \Biggr ] } ^ { 2 }
+   ```
 
-2. 若 $X$ 是连续型随机变量，其概率密度为 $f(x)$，且反常积分 $\displaystyle\int_{-\infty}^{+\infty} g(x)f(x)\,\mathrm{d}x$ 绝对收敛，则随机变量 $Y$ 的数学期望 $E(Y)$ 与方差 $D(Y)$ 为 $E(Y) = E[g(X)] = \int_{-\infty}^{+\infty} g(x)f(x)\,\mathrm{d}x.$ $D(Y)=\int_{-\infty}^{+\infty}[g(x)]^{2}f_{X}(x)\,dx-{\left[\int_{-\infty}^{+\infty}g(x)f_{X}(x)\,dx\right]}^{2}$
+2. 若 $X$ 是连续型随机变量，其概率密度为 $f(x)$，且反常积分 $\displaystyle\int_{-\infty}^{+\infty} g(x)f(x)\,\mathrm{d}x$ 绝对收敛，则随机变量 $Y$ 的数学期望 $E(Y)$ 与方差 $D(Y)$ 为
+   ```math
+   E(Y) = E[g(X)] = \int_{-\infty}^{+\infty} g(x)f(x)\,\mathrm{d}x.
+   ```
+   ```math
+   D(Y)=\int_{-\infty}^{+\infty}[g(x)]^{2}f_{X}(x)\,dx-{\left[\int_{-\infty}^{+\infty}g(x)f_{X}(x)\,dx\right]}^{2}
+   ```
 
 3. 根据这一定理求随机变量 $Y = g(X)$ 的数学期望时，只需知道 $X$ 的分布，无需求出 $Y$ 的分布。
 
 设 $Z$ 是随机变量 $X$ 和 $Y$ 的函数：$Z = g(X, Y)$，其中 $g$ 是二元连续函数。
 
-1. 设 $X, Y$ 的联合分布律为 $P\{X = x_i, Y = y_j\} = p_{ij}$，$i, j = 1, 2, \cdots$。如果级数 $\displaystyle\sum_{i=1}^{\infty}\sum_{j=1}^{\infty} g(x_i, y_j)p_{ij}$ 绝对收敛，则$E(Z) = E[g(X, Y)] = \sum_{i=1}^{\infty}\sum_{j=1}^{\infty} g(x_i, y_j)p_{ij}.$
+1. 设 $X, Y$ 的联合分布律为 $P\{X = x_i, Y = y_j\} = p_{ij}$，$i, j = 1, 2, \cdots$。如果级数 $\displaystyle\sum_{i=1}^{\infty}\sum_{j=1}^{\infty} g(x_i, y_j)p_{ij}$ 绝对收敛，则
+   ```math
+   E(Z) = E[g(X, Y)] = \sum_{i=1}^{\infty}\sum_{j=1}^{\infty} g(x_i, y_j)p_{ij}.
+   ```
 
-2. 设 $X, Y$ 的联合概率密度为 $f(x, y)$。如果广义积分 $\displaystyle\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} g(x, y)f(x, y)\,\mathrm{d}x\,\mathrm{d}y$ 绝对收敛，则$E(Z) = E[g(X, Y)] = \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} g(x, y)f(x, y)\,\mathrm{d}x\,\mathrm{d}y.$
+2. 设 $X, Y$ 的联合概率密度为 $f(x, y)$。如果广义积分 $\displaystyle\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} g(x, y)f(x, y)\,\mathrm{d}x\,\mathrm{d}y$ 绝对收敛，则
+   ```math
+   E(Z) = E[g(X, Y)] = \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} g(x, y)f(x, y)\,\mathrm{d}x\,\mathrm{d}y.
+   ```
 
 #### （二）常见分布的数学期望与方差
 
@@ -1122,7 +1251,10 @@ X^* = \frac{X - \mu}{\sigma}
 
 为 $X$ 的**标准化随机变量**。显然，$E(X^*) = 0$，$D(X^*) = 1$。
 
-同样可以将正态分布标准化。若 $X \sim N(\mu, \sigma^2)$（$\sigma > 0$），则 $X^* = \frac{X - \mu}{\sigma} \sim N(0, 1).$
+同样可以将正态分布标准化。若 $X \sim N(\mu, \sigma^2)$（$\sigma > 0$），则
+```math
+X^* = \frac{X - \mu}{\sigma} \sim N(0, 1).
+```
 
 ### 4.2 协方差与相关系数
 
@@ -1148,7 +1280,10 @@ C o v (X, Y) = E (X - E Y) (Y - E Y).
 
 - **性质 6：** 设 $X, Y$ 相互独立，则 $\operatorname{Cov}(X, Y) = 0$ ；
 
-- **性质 7：** $D(X \pm Y) = D(X) + D(Y) \pm 2 Cov(X, Y)$ . 这是因为 $\begin{aligned} D (X \pm Y) &= E [ (X \pm Y) - E (X \pm Y) ] ^ {2} = E [ (X - E X) \pm (Y - E Y) ] ^ {2} \\ &= E (X - E X) ^ {2} + E (Y - E Y) ^ {2} \pm 2 E (X - E X) (Y - E Y) \\ &= D( X) + D (Y) \pm 2 C o v (X, Y) \end{aligned}$
+- **性质 7：** $D(X \pm Y) = D(X) + D(Y) \pm 2 Cov(X, Y)$ . 这是因为
+  ```math
+  \begin{align} D (X \pm Y) &= E [ (X \pm Y) - E (X \pm Y) ] ^ {2} = E [ (X - E X) \pm (Y - E Y) ] ^ {2} \\ &= E (X - E X) ^ {2} + E (Y - E Y) ^ {2} \pm 2 E (X - E X) (Y - E Y) \\ &= D( X) + D (Y) \pm 2 C o v (X, Y) \end{align}
+  ```
 
 ::: definition 定义（相关系数）
 
@@ -1165,7 +1300,10 @@ C o v (X, Y) = E (X - E Y) (Y - E Y).
 
 - **性质 1：** $|\rho_{XY}| \leq 1, \rho_{XY} = \rho_{YX}, \rho_{XX} = 1;$
 
-- **性质 2：** $\left|\rho_{XY}\right|=1$ 当且仅当 $X$ 与 $Y$ 以概率 1 线性相关，即存在常数 $a\neq 0$ 和 b,有 $P \{Y = a X + b \} = 1$
+- **性质 2：** $\left|\rho_{XY}\right|=1$ 当且仅当 $X$ 与 $Y$ 以概率 1 线性相关，即存在常数 $a\neq 0$ 和 b,有
+  ```math
+  P \{Y = a X + b \} = 1
+  ```
 - **性质 3：**  $X$ 与 $Y$ 相互独立时，有 $\rho_{XY}=0$ .
 
 #### （一）相关系数的含义
@@ -1290,7 +1428,11 @@ f(x, y) = \frac{1}{2\pi \sqrt{ \boldsymbol{C} }} \exp\left\{ -\frac{1}{2} (\bold
 
 #### （二） $n$ 维正态随机变量的性质
 
-1. $n$ 维随机变量 $(X_1, X_2, \cdots, X_n)$ 服从 $n$ 维正态分布的充分必要条件是：$X_1, X_2, \cdots, X_n$ 的任意线性组合$k_1 X_1 + k_2 X_2 + \cdots + k_n X_n$都服从一维正态分布，其中 $k_1, k_2, \cdots, k_n$ 是不全为零的常数。
+1. $n$ 维随机变量 $(X_1, X_2, \cdots, X_n)$ 服从 $n$ 维正态分布的充分必要条件是：$X_1, X_2, \cdots, X_n$ 的任意线性组合
+   ```math
+   k_1 X_1 + k_2 X_2 + \cdots + k_n X_n
+   ```
+   都服从一维正态分布，其中 $k_1, k_2, \cdots, k_n$ 是不全为零的常数。
 
 2. 设 $(X_1, X_2, \cdots, X_n)$ 服从 $n$ 维正态分布，如果 $Y_1, Y_2, \cdots, Y_m$ 是 $X_i\ (i = 1, 2, \cdots, n)$ 的线性函数，则 $Y_1, Y_2, \cdots, Y_m$ 也服从多维正态分布。
 
@@ -1306,24 +1448,39 @@ f(x, y) = \frac{1}{2\pi \sqrt{ \boldsymbol{C} }} \exp\left\{ -\frac{1}{2} (\bold
 
 设随机变量 $X$ 的分布函数 $F_{X}(x)$，则 $X$ 的特征函数 $\varphi_X(t)$ 定义为复数 $t$ 的数学期望：
 
- ```math
- \displaystyle\varphi(t)=E(e^{itX})=\int_{-\infty}^{\infty}e^{itx}dF_{X}(x), \ t\in \mathbb{R}.
- ```
+```math
+\displaystyle\varphi(t)=E(e^{itX})=\int_{-\infty}^{\infty}e^{itx}dF_{X}(x), \ t\in \mathbb{R}.
+```
 
-若 $X$ 具有概率密度函数 $f_{X}(x)$，则特征函数是概率密度函数的**傅立叶变换**： $\varphi_{X}(t)=\int_{-\infty}^{\infty}e^{itx}f_{X}(x)dx$
+若 $X$ 具有概率密度函数 $f_{X}(x)$，则特征函数是概率密度函数的**傅立叶变换**：
+```math
+\varphi_{X}(t)=\int_{-\infty}^{\infty}e^{itx}f_{X}(x)dx
+```
 :::
 
 特征函数的性质：
 
 - **始终存在**：对任意随机变量，其特征函数恒存在，且绝对值 $\vert{}\varphi_X(t)\vert{} \le 1$ （当 $t=0$ 时 $\varphi_X(0)=1$）。这比矩母函数的适用范围更广（许多分布如柯西分布、对数正态分布没有矩母函数，但一定有特征函数）。 
 
-- **唯一性定理**：概率分布与特征函数之间是一一对应的。即对于任意随机变量 $X,\ Y$，分别有分布函数 $F_{X},\ F_{Y}$ 和特征函数 $\varphi_{X},\ \varphi_{Y}$，则 $F_{X}=F_{Y}\Longleftrightarrow \varphi_{X}=\varphi_{Y}$
+- **唯一性定理**：概率分布与特征函数之间是一一对应的。即对于任意随机变量 $X,\ Y$，分别有分布函数 $F_{X},\ F_{Y}$ 和特征函数 $\varphi_{X},\ \varphi_{Y}$，则
+  ```math
+  F_{X}=F_{Y}\Longleftrightarrow \varphi_{X}=\varphi_{Y}
+  ```
 
-- **线性变换**：若 $Y = aX + b$ （$a, b$ 为常数），则其特征函数为：  $\varphi _{Y}(t)=E\left(e^{it(aX+b)}\right)=e^{itb}\varphi _{X}(at)$
+- **线性变换**：若 $Y = aX + b$ （$a, b$ 为常数），则其特征函数为：
+  ```math
+  \varphi _{Y}(t)=E\left(e^{it(aX+b)}\right)=e^{itb}\varphi _{X}(at)
+  ```
 
-- **独立变量之和**：若 $X_1, X_2, \dots, X_n$ 是相互独立的随机变量，则它们的和 $S_n = \sum X_k$ 的特征函数等于各变量特征函数的**乘积**：  $\varphi _{S_{n}}(t)=\prod _{k=1}^{n}\varphi _{X_{k}}(t)$  
+- **独立变量之和**：若 $X_1, X_2, \dots, X_n$ 是相互独立的随机变量，则它们的和 $S_n = \sum X_k$ 的特征函数等于各变量特征函数的**乘积**：
+  ```math
+  \varphi _{S_{n}}(t)=\prod _{k=1}^{n}\varphi _{X_{k}}(t)
+  ```
 
-- **求矩（Moment）**：如果随机变量 $X$ 的 $k$ 阶矩 $E(X^k)$ 存在，则特征函数在 $t=0$ 处 $k$ 次可导，且有：  $E(X^{k})=\frac{1}{i^{k}}\varphi _{X}^{(k)}(0)$
+- **求矩（Moment）**：如果随机变量 $X$ 的 $k$ 阶矩 $E(X^k)$ 存在，则特征函数在 $t=0$ 处 $k$ 次可导，且有：
+  ```math
+  E(X^{k})=\frac{1}{i^{k}}\varphi _{X}^{(k)}(0)
+  ```
 
 ::: definition 定义（分位点）
 
@@ -1459,7 +1616,10 @@ P \left\{\left| X - E (X) \right| \geq \varepsilon \right\} \leq {\frac {D (X)}{
 
 ::: definition 定义（依分布收敛）
 
-设随机变量 $X_{n}$ 和 $X$ 的分布函数分别为 $F_{n}(x)$ 和 $F(x)$，若对于 $F(x)$ 的任一连续点 $x$，有 $\lim_{ n \to \infty } F_{n}(x)=F(x)$
+设随机变量 $X_{n}$ 和 $X$ 的分布函数分别为 $F_{n}(x)$ 和 $F(x)$，若对于 $F(x)$ 的任一连续点 $x$，有
+```math
+\lim_{ n \to \infty } F_{n}(x)=F(x)
+```
 则称随机变量列  $\{X_{n}\}$ 依分布收敛于随机变量 $X$ ，并记作 $X_{n}\xrightarrow{d}X$
 :::
 
@@ -1489,7 +1649,11 @@ b_{n}\bigl(g(X_{n})-g(a)\bigr)\xrightarrow{d}g'(a)X.
 
 ::: theorem 定理 4（列维-林德贝格（Lindeberg–Lévy）中心极限定理）
 
-设 $\{X_{n}\}$ 为一列独立同分布的随机变量序列，且具有公共的数学期望 $E(X_{i})=\mu$ 和方差 $D(X_{i})=\sigma^{2}>0, \ \forall i$. 则 $\displaystyle \sum_{i=1}^{n}X_{i}$ 的标准化形式  $\displaystyle\eta_n = \sum_{i=1}^{n} \dfrac{X_i - \mu}{\sigma\sqrt{n}}$ 满足中心极限定理。即对任意 $x \in \mathbb{R}$，有 $\lim_{n\to\infty} F_n(x) = \Phi(x),$ 其中 $F_n(x)$ 为  $\displaystyle\eta_n = \sum_{i=1}^{n} \dfrac{X_i - \mu}{\sigma\sqrt{n}}$ 的分布函数，而 $\displaystyle\Phi(x)=\int_{-\infty}^{x} \frac{1}{\sqrt{ 2\pi }}e^{-t^2/2}dt$ 为标准正态分布 $N(0,1)$ 的分布函数。记为
+设 $\{X_{n}\}$ 为一列独立同分布的随机变量序列，且具有公共的数学期望 $E(X_{i})=\mu$ 和方差 $D(X_{i})=\sigma^{2}>0, \ \forall i$. 则 $\displaystyle \sum_{i=1}^{n}X_{i}$ 的标准化形式  $\displaystyle\eta_n = \sum_{i=1}^{n} \dfrac{X_i - \mu}{\sigma\sqrt{n}}$ 满足中心极限定理。即对任意 $x \in \mathbb{R}$，有
+```math
+\lim_{n\to\infty} F_n(x) = \Phi(x),
+```
+其中 $F_n(x)$ 为  $\displaystyle\eta_n = \sum_{i=1}^{n} \dfrac{X_i - \mu}{\sigma\sqrt{n}}$ 的分布函数，而 $\displaystyle\Phi(x)=\int_{-\infty}^{x} \frac{1}{\sqrt{ 2\pi }}e^{-t^2/2}dt$ 为标准正态分布 $N(0,1)$ 的分布函数。记为
 
 ```math
 \sum_{i=1}^{n} \dfrac{X_i - \mu}{\sigma\sqrt{n}}  \xrightarrow{d} N(0,1).
@@ -1506,16 +1670,21 @@ b_{n}\bigl(g(X_{n})-g(a)\bigr)\xrightarrow{d}g'(a)X.
 
 > **[定理 4](/probability-statistics#block-not-87c108) 的证明：** 想要证明两个分布等价，只需要证明 $\displaystyle\eta_n = \sum_{i=1}^{n} \dfrac{X_i - \mu}{\sigma\sqrt{n}}$ 的特征函数的极限和标准正态分布特征函数相等即可。
 > 
-> 对于标准正态分布 $\displaystyle f_{X}(x)=\frac{1}{\sqrt{ 2\pi }}e^{-x^{2}/2}$ ，其特征函数为 $\displaystyle\varphi_{X}(t)=\int_{-\infty}^{+\infty}e^{itx}f_X(x)\,dx=\frac{1}{\sqrt{ 2\pi }}\int_{-\infty}^{+\infty}e^{-\frac{x^{2}}{2} +itx}\,dx=e^{-\frac{t^2}{2}}\frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty}e^{-\frac{(x-it)^2}{2}}\,dx =e^{-t^{2}/2}$
+> 对于标准正态分布 $\displaystyle f_{X}(x)=\frac{1}{\sqrt{ 2\pi }}e^{-x^{2}/2}$ ，其特征函数为
+> ```math
+> \displaystyle\varphi_{X}(t)=\int_{-\infty}^{+\infty}e^{itx}f_X(x)\,dx=\frac{1}{\sqrt{ 2\pi }}\int_{-\infty}^{+\infty}e^{-\frac{x^{2}}{2}  +itx}\,dx=e^{-\frac{t^2}{2}}\frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty}e^{-\frac{(x-it)^2}{2}}\,dx =e^{-t^{2}/2}
+> ```
 > 接下来我们证明  $\displaystyle\eta_n = \sum_{i=1}^{n} \dfrac{X_i - \mu}{\sigma\sqrt{n}}$ 的特征函数的极限是 $e^{-t^{2}/2}$：
 > 
-> 记 $\{X_i - \mu\}$ 的共同特征函数为 $\varphi_{Y}(t)$，将其在 $t=0$ 处做二阶泰勒展开，有 $\begin{aligned}\varphi_{Y}(s)&=\varphi_{Y}(0)+\varphi_{Y}'(0)s+\frac{\varphi_{Y}''(0)}{2}s^{2}+o(s^{2})\\&=E(1)+iE(X_{i}-\mu)s-\frac{E\left[ (X_{i}-\mu)^{2} \right]}{2}s^{2}+o(s^{2})\\&=1-\frac{\sigma^{2}}{2}s^{2}+o(s^{2})\end{aligned}$
+> 记 $\{X_i - \mu\}$ 的共同特征函数为 $\varphi_{Y}(t)$，将其在 $t=0$ 处做二阶泰勒展开，有
+> ```math
+> \begin{align}\varphi_{Y}(s)&=\varphi_{Y}(0)+\varphi_{Y}'(0)s+\frac{\varphi_{Y}''(0)}{2}s^{2}+o(s^{2})\\&=E(1)+iE(X_{i}-\mu)s-\frac{E\left[  (X_{i}-\mu)^{2} \right]}{2}s^{2}+o(s^{2})\\&=1-\frac{\sigma^{2}}{2}s^{2}+o(s^{2})\end{align}
+> ```
 > 
 > 将 $s=\dfrac{t}{\sigma \sqrt{ n }}$ 代入上式，有
 > 
 > ```math
-> > \varphi_{Y}\left(\frac{t}{\sigma\sqrt{n}}\right) = 1 - \frac{t^2}{2n} + o\left(\frac{t^2}{n}\right),
-> >
+> \varphi_{Y}\left(\frac{t}{\sigma\sqrt{n}}\right) = 1 - \frac{t^2}{2n} + o\left(\frac{t^2}{n}\right),
 > ```
 > 
 > 而 $\eta_n$ 的特征函数 $\varphi_{\mu}(t)=\varphi_{Y}^n\left(\dfrac{t}{\sigma\sqrt{n}}\right)$。由于 $\left| \varphi_{Y}\left(\dfrac{t}{\sigma\sqrt{n}}\right) \right|\leq1$，有
@@ -1524,9 +1693,15 @@ b_{n}\bigl(g(X_{n})-g(a)\bigr)\xrightarrow{d}g'(a)X.
 > \left| \varphi_{Y}^n\left(\frac{t}{\sigma\sqrt{n}}\right) - \left(1 - \frac{t^2}{2n}\right)^n \right| \le n\left| \varphi_{Y}\left(\frac{t}{\sigma\sqrt{n}}\right) - \left(1 - \frac{t^2}{2n}\right) \right| = n \cdot o\left(\frac{1}{n}\right) \to 0,
 > ```
 > 
-> 所以$\lim_{n\to\infty} g^n\left(\frac{t}{\sigma\sqrt{n}}\right) = e^{-t^2/2},$
+> 所以
+> ```math
+> \lim_{n\to\infty} g^n\left(\frac{t}{\sigma\sqrt{n}}\right) = e^{-t^2/2},
+> ```
 > 
-> 即$\lim_{n\to\infty} P(\eta_n \le x) = \Phi(x).$
+> 即
+> ```math
+> \lim_{n\to\infty} P(\eta_n \le x) = \Phi(x).
+> ```
 
 #### （二）De Moivre–Laplace 定理
 
@@ -1534,8 +1709,14 @@ b_{n}\bigl(g(X_{n})-g(a)\bigr)\xrightarrow{d}g'(a)X.
 
 ::: theorem 定理 5（棣莫弗–拉普拉斯（De Moivre–Laplace）定理）
 
-设 $\eta_{n}\sim B(n,p)$，$0 < p < 1$，则有 $\lim_{ n \to \infty }P\left\{ \frac{\eta_{n}-np}{\sqrt{ np(1-p) }}\leq x \right\} =\int_{-\infty}^{x} \frac{1}{\sqrt{ 2\pi }}e^{-t^{2}/2}dt=\Phi(x), \quad \forall x\in \mathbb{R}$
-即 $\frac{\eta_{n}-np}{\sqrt{ np(1-p) }}\xrightarrow{d} N(0,1)$
+设 $\eta_{n}\sim B(n,p)$，$0 < p < 1$，则有
+```math
+\lim_{ n \to \infty }P\left\{ \frac{\eta_{n}-np}{\sqrt{ np(1-p) }}\leq x \right\} =\int_{-\infty}^{x} \frac{1}{\sqrt{ 2\pi }}e^{-t^{2}/2}dt=\Phi(x), \quad  \forall x\in \mathbb{R}
+```
+即
+```math
+\frac{\eta_{n}-np}{\sqrt{ np(1-p) }}\xrightarrow{d} N(0,1)
+```
 <span id="block-not-ae72f7"></span>
 :::
 
@@ -1553,20 +1734,24 @@ P\left(t_1 \le X_1 + \cdots + X_n \le t_2\right) \approx \Phi(y_2) - \Phi(y_1), 
 y_1 = \frac{t_1 - 1/2 - np}{\sqrt{np(1-p)}}, \quad y_2 = \frac{t_2 + 1/2 - np}{\sqrt{np(1-p)}}.
 ```
 
-> **[定理 5](/probability-statistics#block-not-ae72f7) 的证明**：将 $\eta_{n}$ 分解成 $n$ 个相互独立、服从参数为 $p$ 的 $(0,1)$ 分布的随机分布列 $\left\{ X_{n} \right\}$ 之和，即 $\eta_{n}=\sum_{i=1}^{n}X_{i},$
-> 其中 $X_{i}$ 的分布律为 $P(X_{i}=k)=p^{k}(1-p)^{1-k},i=0,1.$
+> **[定理 5](/probability-statistics#block-not-ae72f7) 的证明**：将 $\eta_{n}$ 分解成 $n$ 个相互独立、服从参数为 $p$ 的 $(0,1)$ 分布的随机分布列 $\left\{ X_{n} \right\}$ 之和，即
+> ```math
+> \eta_{n}=\sum_{i=1}^{n}X_{i},
+> ```
+> 其中 $X_{i}$ 的分布律为
+> ```math
+> P(X_{i}=k)=p^{k}(1-p)^{1-k},i=0,1.
+> ```
 > 由 $E(X_{i})=p,\ D(X_{i})=p(1-p)$，由[定理 4](/probability-statistics#block-not-87c108)，我们有
 > 
 > ```math
-> > \frac{\eta_{n}-np}{\sqrt{ np(1-p) }}=\frac{\left(\displaystyle \sum_{i=1}^{n}X_{i} \right) - np}{\sqrt{np(1-p)}} \xrightarrow{d} N(0,1),
-> >
+> \frac{\eta_{n}-np}{\sqrt{ np(1-p) }}=\frac{\left(\displaystyle \sum_{i=1}^{n}X_{i} \right) - np}{\sqrt{np(1-p)}} \xrightarrow{d} N(0,1),
 > ```
 > 
 > 即
 > 
 > ```math
-> > \lim_{n\to\infty} P\left( \frac{\eta_{n}- np}{\sqrt{np(1-p)}} \le x \right) = \Phi(x), \quad \forall\, x \in \mathbb{R}.
-> >
+> \lim_{n\to\infty} P\left( \frac{\eta_{n}- np}{\sqrt{np(1-p)}} \le x \right) = \Phi(x), \quad \forall\, x \in \mathbb{R}.
 > ```
 > 
 
@@ -1612,7 +1797,10 @@ B_n^2 = \sum_{k=1}^{n} \sigma_k^2.
 ::: theorem 定理 7
 
 设随机变量序列 $\{X_n\}$ 满足 Lindeberg 条件，即
-$\lim_{n\to\infty} \frac{1}{B_n^2} \sum_{k=1}^{n} E\bigg[ (X_k - \mu_k)^2 \, \mathbf{1}\big( \Big|X_k - \mu_k\Big| \ge \tau B_n \big) \bigg] = 0,$ 则 $\{X_n\}$ 满足中心极限定理，即下式成立。
+```math
+\lim_{n\to\infty} \frac{1}{B_n^2} \sum_{k=1}^{n} E\bigg[ (X_k - \mu_k)^2 \, \mathbf{1}\big( \Big|X_k - \mu_k\Big| \ge \tau B_n \big) \bigg] = 0,
+```
+则 $\{X_n\}$ 满足中心极限定理，即下式成立。
 
 ```math
 \lim_{n\to\infty} P\left\{ \frac{1}{B_{n}}\sum_{k=1}^{n} (X_k - \mu_k) \le x \right\} =\int_{-\infty}^{x} \frac{1}{\sqrt{ 2\pi }}e^{-t^{2}/2}dt= \Phi(x), \quad \forall\, x \in \mathbb{R}.
@@ -1685,10 +1873,15 @@ P\left\{  \lim_{ n \to \infty } \sup_{-\infty<x<\infty}|F_{n}(x)-F(x)|=0\right\}
 
 - $\displaystyle E(S^{2})=D(X)=\sigma^{2}$.
 
- >  ```math
- >  \begin{array}{r l}  S ^ {2} &  = \frac {1}{n - 1} \sum_ {i = 1} ^ {n} (X _ {i} - \overline {{{X}}}) ^ {2} = \frac {1}{n - 1} \sum_ {i = 1} ^ {n} \left(X _ {i} ^ {2} - 2 X _ {i} \overline {{{X}}} + \overline {{{X}}} ^ {2}\right) \\ & = \frac {1}{n - 1} \left(\sum_ {i = 1} ^ {n} X _ {i} ^ {2} - 2 \overline {{{X}}} \sum_ {i = 1} ^ {n} X _ {i} + n \overline {{{X}}} ^ {2}\right) \\  &  = \frac {1}{n - 1} \left(\sum_ {i = 1} ^ {n} X _ {i} ^ {2} - 2 n \overline {{{X}}} ^ {2} + n \overline {{{X}}} ^ {2}\right) = \frac {1}{n - 1} \left(\sum_ {i = 1} ^ {n} X _ {i} ^ {2} - n \overline {{{X}}} ^ {2}\right) \end{array}
- >  ```
-  >  $\begin{array}{r l} E(S)^{2}&=E\left[ \frac{1}{n-1}\left( \sum_{i=1}^{n}X_{i}^{2}-n\overline{X}^{2} \right) \right]=\frac{1}{n-1}\left[ \sum_{i=1}^{n}E(X_{i}^{2})-nE(\overline{X}^{2}) \right] \\ &=\frac{1}{n-1}\left[ \sum_{i=1}^{n}(\sigma^{2}+\mu^{2})-n\left( \frac{\sigma^{2}}{\mu}+\mu^{2} \right) \right]=\frac{1}{n+1}\cdot(n+1)\sigma^{2}=\sigma^{2}\end{array}$ $\text{其中，}\begin{cases}E(X_{i}^{2})=D(X_{i})+E^{2}(X_{i})=\sigma^{2}+\mu^{2}, \\ E(\overline{X}^{2})=D(\overline{X})+E^{2}(\overline{X})=\frac{\sigma^{2}}{n}+\mu^{2}.\end{cases}$
+ > ```math
+ > \begin{array}{r l}  S ^ {2} &  = \frac {1}{n - 1} \sum_ {i = 1} ^ {n} (X _ {i} - \overline {{{X}}}) ^ {2} = \frac {1}{n - 1} \sum_ {i = 1} ^ {n} \left(X _ {i} ^ {2} - 2 X _ {i} \overline {{{X}}} + \overline {{{X}}} ^ {2}\right) \\ & = \frac {1}{n - 1} \left(\sum_ {i = 1} ^ {n} X _ {i} ^ {2} - 2 \overline {{{X}}} \sum_ {i = 1} ^ {n} X _ {i} + n \overline {{{X}}} ^ {2}\right) \\  &  = \frac {1}{n - 1} \left(\sum_ {i = 1} ^ {n} X _ {i} ^ {2} - 2 n \overline {{{X}}} ^ {2} + n \overline {{{X}}} ^ {2}\right) = \frac {1}{n - 1} \left(\sum_ {i = 1} ^ {n} X _ {i} ^ {2} - n \overline {{{X}}} ^ {2}\right) \end{array}
+ > ```
+  > ```math
+ > \begin{array}{r l} E(S)^{2}&=E\left[ \frac{1}{n-1}\left( \sum_{i=1}^{n}X_{i}^{2}-n\overline{X}^{2} \right) \right]=\frac{1}{n-1}\left[ \sum_{i=1}^{n}E(X_{i}^{2})-nE(\overline{X}^{2}) \right] \\ &=\frac{1}{n-1}\left[ \sum_{i=1}^{n}(\sigma^{2}+\mu^{2})-n\left( \frac{\sigma^{2}}{\mu}+\mu^{2} \right) \right]=\frac{1}{n+1}\cdot(n+1)\sigma^{2}=\sigma^{2}\end{array}
+ > ```
+ > ```math
+ > \text{其中，}\begin{cases}E(X_{i}^{2})=D(X_{i})+E^{2}(X_{i})=\sigma^{2}+\mu^{2}, \\ E(\overline{X}^{2})=D(\overline{X})+E^{2}(\overline{X})=\frac{\sigma^{2}}{n}+\mu^{2}.\end{cases}
+ > ```
 
 样本标准差 $\displaystyle S=\sqrt{ S^{2} }=\sqrt{ \frac{1}{n-1}\sum_{i=1}^{n}(X_{i}-\overline{X})^{2} }$.
 
@@ -1825,27 +2018,30 @@ $F$ 分布的性质
 设 $X_{1},\cdots,X_{n_{1}}$ 是取自总体 $X\sim(\mu_{1},\sigma_{1}^{2})$ 的一个样本， $Y_{1},\cdots,Y_{n_{2}}$ 是取自总体 $Y\sim(\mu_{2},\sigma_{2}^{2})$ 的一个样本，且这两个样本相互独立，即假定 $X_{1},\cdots,X_{n_{1}}$ ， $Y_{1},\cdots,Y_{n_{2}}$ 是 $n_{1}+n_{2}$ 个相互独立的随机变量，则
 
 - $\displaystyle\frac{(\overline{X}-\overline{Y})-(\mu_{1}-\mu_{2})}{\sqrt{\frac{\sigma_{1}^{2}}{n_{1}}+\frac{\sigma_{2}^{2}}{n_{2}}}}\sim N(0,1)$，$\displaystyle\frac{S_{1}^{2}/\sigma_{1}^{2}}{S_{2}^{2}/\sigma_{2}^{2}}\sim F(n_{1}-1,n_{2}-1)$
-- 当 $\sigma_{1}^{2} = \sigma_{2}^{2} = \sigma^{2}$ 时，有 $\dfrac {(\overline {{{X}}} - \overline {{{Y}}}) - (\mu_ {1} - \mu_ {2})}{S _ {w} \cdot \sqrt {\frac {1}{n _ {1}} + \frac {1}{n _ {2}}}} \sim t (n _ {1} + n _ {2} - 2)$，其中$S _ {1} ^ {2} = \frac {1}{n _ {1} - 1} \sum_ {i = 1} ^ {n _ {1}} (X _ {i} - \overline {{{X}}}) ^ {2}, S _ {2} ^ {2} = \frac {1}{n _ {2} - 1} \sum_ {i = 1} ^ {n _ {2}} (Y _ {i} - \overline {{{Y}}}) ^ {2}, S _ {W} ^ {2} = \frac {(n _ {1} - 1) S _ {1} ^ {2} + (n _ {2} - 1) S _ {2} ^ {2}}{n _ {1} + n _ {2} - 2}$
+- 当 $\sigma_{1}^{2} = \sigma_{2}^{2} = \sigma^{2}$ 时，有 $\dfrac {(\overline {{{X}}} - \overline {{{Y}}}) - (\mu_ {1} - \mu_ {2})}{S _ {w} \cdot \sqrt {\frac {1}{n _ {1}} + \frac {1}{n _ {2}}}} \sim t (n _ {1} + n _ {2} - 2)$，其中
+  ```math
+  S _ {1} ^ {2} = \frac {1}{n _ {1} - 1} \sum_ {i = 1} ^ {n _ {1}} (X _ {i} - \overline {{{X}}}) ^ {2}, S _ {2} ^ {2} = \frac {1}{n _ {2} - 1} \sum_ {i = 1} ^ {n _ {2}} (Y _ {i} - \overline {{{Y}}}) ^ {2}, S _ {W} ^ {2} = \frac {(n _ {1} - 1) S _ {1} ^ {2} + (n _ {2} - 1) S _ {2} ^ {2}}{n _ {1} + n _ {2} - 2}
+  ```
 
->  $\overline{X}\sim N\left(\mu_{1},\dfrac{\sigma_{1}^{2}}{n_{1}}\right),\overline{Y}\sim N\left(\mu_{2},\dfrac{\sigma_{2}^{2}}{n_{2}}\right),\overline{X}$ 与 $\overline{Y}$ 独立，故 $\overline{X}-\overline{Y}\sim N\left(\mu_{1}-\mu_{2},\dfrac{\sigma_{1}^{2}}{n_{1}}+\dfrac{\sigma_{2}^{2}}{n_{2}}\right)$，即 $\dfrac{(\overline{X}-\overline{Y})-(\mu_{1}-\mu_{2})}{\sqrt{\frac{\sigma_{1}^{2}}{n_{1}}+\frac{\sigma_{2}^{2}}{n_{2}}}}\sim N(0,1)$
+>  $\overline{X}\sim N\left(\mu_{1},\dfrac{\sigma_{1}^{2}}{n_{1}}\right),\overline{Y}\sim N\left(\mu_{2},\dfrac{\sigma_{2}^{2}}{n_{2}}\right),\overline{X}$ 与 $\overline{Y}$ 独立，故 $\overline{X}-\overline{Y}\sim N\left(\mu_{1}-\mu_{2},\dfrac{\sigma_{1}^{2}}{n_{1}}+\dfrac{\sigma_{2}^{2}}{n_{2}}\right)$，即
+> ```math
+> \dfrac{(\overline{X}-\overline{Y})-(\mu_{1}-\mu_{2})}{\sqrt{\frac{\sigma_{1}^{2}}{n_{1}}+\frac{\sigma_{2}^{2}}{n_{2}}}}\sim N(0,1)
+> ```
 >  $\dfrac{(n_1 - 1)S_1^2}{\sigma_1^2}\sim \chi^2 (n_1 - 1),\dfrac{(n_2 - 1)S_2^2}{\sigma_2^2}\sim \chi^2 (n_2 - 1)$ ，且它们相互独立，故
 > 
 > ```math
-> > \frac {\frac {(n _ {1} - 1) S _ {1} ^ {2}}{\sigma_ {1} ^ {2}} / (n _ {1} - 1)}{\frac {(n _ {2} - 1) S _ {2} ^ {2}}{\sigma_ {2} ^ {2}} / (n _ {2} - 1)} = \frac {S _ {1} ^ {2} / \sigma_ {1} ^ {2}}{S _ {2} ^ {2} / \sigma_ {2} ^ {2}} \sim F (n _ {1} - 1, n _ {2} - 1).
-> >
+> \frac {\frac {(n _ {1} - 1) S _ {1} ^ {2}}{\sigma_ {1} ^ {2}} / (n _ {1} - 1)}{\frac {(n _ {2} - 1) S _ {2} ^ {2}}{\sigma_ {2} ^ {2}} / (n _ {2} - 1)} = \frac {S _ {1} ^ {2} / \sigma_ {1} ^ {2}}{S _ {2} ^ {2} / \sigma_ {2} ^ {2}} \sim F (n _ {1} - 1, n _ {2} - 1).
 > ```
 > 由 $\dfrac{(n_1 - 1)S_1^2}{\sigma^2}\sim \chi^2 (n_1 - 1),\dfrac{(n_2 - 1)S_2^2}{\sigma^2}\sim \chi^2 (n_2 - 1)$ ，且相互独立，根据可加性，
 > 
 > ```math
-> > \frac {(n _ {1} - 1) S _ {1} ^ {2}}{\sigma^ {2}} + \frac {(n _ {2} - 1) S _ {2} ^ {2}}{\sigma^ {2}} = \frac {(n _ {1} + n _ {2} - 2) S _ {W} ^ {2}}{\sigma^ {2}} \sim \chi^ {2} (n _ {1} + n _ {2} - 2),
-> >
+> \frac {(n _ {1} - 1) S _ {1} ^ {2}}{\sigma^ {2}} + \frac {(n _ {2} - 1) S _ {2} ^ {2}}{\sigma^ {2}} = \frac {(n _ {1} + n _ {2} - 2) S _ {W} ^ {2}}{\sigma^ {2}} \sim \chi^ {2} (n _ {1} + n _ {2} - 2),
 > ```
 > 
 > 由 $\dfrac{(\overline{X} - \overline{Y}) - (\mu_1 - \mu_2)}{\sigma\sqrt{\frac{1}{n_1} + \frac{1}{n_2}}}\sim N(0,1)$ ，且 $\overline{X} -\overline{Y}$ 与 $S_{W}^{2}$ 相互独立，故
 > 
 > ```math
-> > \frac {\frac {(\bar {X} - \bar {Y}) - (\mu_ {1} - \mu_ {2})}{\sigma \sqrt {\frac {1}{n _ {1}} + \frac {1}{n _ {2}}}}}{{\sqrt {\frac {(n _ {1} + n _ {2} - 2) S _ {w} ^ {2}}{\sigma^ {2}} / (n _ {1} + n _ {2} - 2)}}} = \frac {(\bar {X} - \bar {Y}) - (\mu_ {1} - \mu_ {2})}{S _ {w} \cdot \sqrt {\frac {1}{n _ {1}} + \frac {1}{n _ {2}}}} \sim t (n _ {1} + n _ {2} - 2).
-> >
+> \frac {\frac {(\bar {X} - \bar {Y}) - (\mu_ {1} - \mu_ {2})}{\sigma \sqrt {\frac {1}{n _ {1}} + \frac {1}{n _ {2}}}}}{{\sqrt {\frac {(n _ {1} + n _ {2} - 2) S _ {w} ^ {2}}{\sigma^ {2}} / (n _ {1} + n _ {2} - 2)}}} = \frac {(\bar {X} - \bar {Y}) - (\mu_ {1} - \mu_ {2})}{S _ {w} \cdot \sqrt {\frac {1}{n _ {1}} + \frac {1}{n _ {2}}}} \sim t (n _ {1} + n _ {2} - 2).
 > ```
 
 ## 7 点估计
@@ -1970,9 +2166,9 @@ P \left\{\hat {\theta} _ {1} \leq \theta \leq \hat {\theta} _ {2} \right\} = 1 -
 
 | 待估参数          | 条件            | 统计量（枢轴量）                                                | 双侧置信区间                                                                                                                               |
 | ------------- | ------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| 均值 $\mu$      | $\sigma^2$ 已知 | $\frac{\overline{X}-\mu}{\sigma/\sqrt{n}}\sim N(0,1)$ | $\left(\overline{X}-u_{\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}},\;\overline{X}+u_{\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}}\right)$ |
-| ^             | $\sigma^2$ 未知 | $\frac{\overline{X}-\mu}{S/\sqrt{n}}\sim t(n-1)$      | $\left(\overline{X}-t_{\frac{\alpha}{2}}(n-1)\frac{S}{\sqrt{n}},\;\overline{X}+t_{\frac{\alpha}{2}}(n-1)\frac{S}{\sqrt{n}}\right)$ |
-| 方差 $\sigma^2$ | $\mu$ 未知      | $\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)$            | $\left(\frac{(n-1)S^2}{\chi_{\frac{\alpha}{2}}^2(n-1)},\;\frac{(n-1)S^2}{\chi_{1-\frac{\alpha}{2}}^2(n-1)}\right)$                 |
+| 均值 $\mu$      | $\sigma^2$ 已知 | $$\frac{\overline{X}-\mu}{\sigma/\sqrt{n}}\sim N(0,1)$$ | $$\left(\overline{X}-u_{\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}},\;\overline{X}+u_{\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}}\right)$$ |
+| ^             | $\sigma^2$ 未知 | $$\frac{\overline{X}-\mu}{S/\sqrt{n}}\sim t(n-1)$$      | $$\left(\overline{X}-t_{\frac{\alpha}{2}}(n-1)\frac{S}{\sqrt{n}},\;\overline{X}+t_{\frac{\alpha}{2}}(n-1)\frac{S}{\sqrt{n}}\right)$$ |
+| 方差 $\sigma^2$ | $\mu$ 未知      | $$\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)$$            | $$\left(\frac{(n-1)S^2}{\chi_{\frac{\alpha}{2}}^2(n-1)},\;\frac{(n-1)S^2}{\chi_{1-\frac{\alpha}{2}}^2(n-1)}\right)$$                 |
 
 > 当均值 $\mu$ 未知，方差 $\sigma^{2}$ 已知时，均值 $\mu$ 的置信区间
 > 
@@ -2001,13 +2197,15 @@ P \left\{\hat {\theta} _ {1} \leq \theta \leq \hat {\theta} _ {2} \right\} = 1 -
 
 | 待估参数                                       | 条件                                                   | 统计量（枢轴量）                                                                                                            | 双侧置信区间                                                                                                                                    |
 | ------------------------------------------ | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| 均值差<br>$\mu_1-\mu_2$                     | $\sigma_1^2,\sigma_2^2$ 已知                           | $\frac{\overline{X}-\overline{Y}-(\mu_1-\mu_2)}{\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}}\sim N(0,1)$ | $\left((\overline{X}-\overline{Y})\pm u_{\alpha/2}\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}},\right)$                         |
-| ^                                          | $\sigma_1^2,\sigma_2^2$ 未知,但 $\sigma_1^2=\sigma_2^2$ | $\frac{\overline{X}-\overline{Y}-(\mu_1-\mu_2)}{S_w\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}}\sim t(\nu)$                | $\left((\overline{X}-\overline{Y})\pm t_{\alpha/2}(\nu)S_w\sqrt{\frac{1}{n_1}+ \frac{1}{n_2}},\right)$                                  |
-| 方差比 <br>$\dfrac{\sigma_1^2}{\sigma_2^2}$ | $\mu_1,\mu_2$ 均未知                                    | $\frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F(n-1,m-1)$                                                        | $\left( \frac{S_{1}^{2}/S_{2}^{2}}{F_{\frac{\alpha}{2}}(n-1,m-1)} ,\frac{S_{1}^{2}/S_{2}^{2}}{F_{1-\frac{\alpha}{2}}(n-1,m-1)} \right)$ |
+| 均值差<br>$$\mu_1-\mu_2$$                     | $\sigma_1^2,\sigma_2^2$ 已知                           | $$\frac{\overline{X}-\overline{Y}-(\mu_1-\mu_2)}{\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}}\sim N(0,1)$$ | $$\left((\overline{X}-\overline{Y})\pm u_{\alpha/2}\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}},\right)$$                         |
+| ^                                          | $\sigma_1^2,\sigma_2^2$ 未知,但 $\sigma_1^2=\sigma_2^2$ | $$\frac{\overline{X}-\overline{Y}-(\mu_1-\mu_2)}{S_w\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}}\sim t(\nu)$$                | $$\left((\overline{X}-\overline{Y})\pm t_{\alpha/2}(\nu)S_w\sqrt{\frac{1}{n_1}+ \frac{1}{n_2}},\right)$$                                  |
+| 方差比 <br>$$\dfrac{\sigma_1^2}{\sigma_2^2}$$ | $\mu_1,\mu_2$ 均未知                                    | $$\frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F(n-1,m-1)$$                                                        | $$\left( \frac{S_{1}^{2}/S_{2}^{2}}{F_{\frac{\alpha}{2}}(n-1,m-1)} ,\frac{S_{1}^{2}/S_{2}^{2}}{F_{1-\frac{\alpha}{2}}(n-1,m-1)} \right)$$ |
 
 > $S_{w}^{2}=\dfrac{(n_{1}-1)S_{1}^{2}+(n_{2}-1)S_{2}^{2}}{(n_{1}-1)+(n_{2}-1)},\ \nu=(n_{1}-1)+(n_{2}-1)$ .  不再做证明
 
 ## 8 假设检验
+
+### 8.1 假设检验
 
 假设检验的基本思想：
 
@@ -2022,14 +2220,16 @@ P \left\{\hat {\theta} _ {1} \leq \theta \leq \hat {\theta} _ {2} \right\} = 1 -
 
 采用**上侧分位数**约定：$u_p$、$t_p(k)$、$\chi_p^2(k)$、$F_p(k_1,k_2)$ 的右尾概率均为 $p$。各样本均为来自相应正态总体的简单随机样本，两个总体的样本相互独立；统计量所列分布均在原假设的等号边界处成立。$S^2,S_1^2,S_2^2$ 为以样本容量减一为分母的样本方差。
 
-**一个正态总体假设检验**
+### 8.2 正态总体的假设检验
+
+#### （一）一个正态总体假设检验
 
 | 条件            | 原假设 $H_0$                                                                                             | 备择假设 $H_1$                                                                                         | 检验统计量                                                                | 拒绝域                                                                                                                                              |
 | ------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| $\sigma^2$ 已知 | $\begin{gathered}\mu=\mu_0\\\mu\leq\mu_0\\\mu\geq\mu_0\end{gathered}$                               | $\begin{gathered}\mu\neq\mu_0\\\mu>\mu_0\\\mu<\mu_0\end{gathered}$                               | $U=\frac{\overline{X}-\mu_0}{\sigma/\sqrt{n}}\\ \\ \sim N(0,1)$    | $\begin{gathered}\lvert U\rvert>u_{\alpha/2}\\U>u_\alpha\\U<-u_\alpha\end{gathered}$                                                           |
-| $\sigma^2$ 未知 | $\begin{gathered}\mu=\mu_0\\\mu\leq\mu_0\\\mu\geq\mu_0\end{gathered}$                               | $\begin{gathered}\mu\neq\mu_0\\\mu>\mu_0\\\mu<\mu_0\end{gathered}$                               | $T=\frac{\overline{X}-\mu_0}{S/\sqrt{n}}\\ \\\sim t(n-1)$          | $\begin{gathered}\lvert T\rvert>t_{\alpha/2}(n-1)\\T>t_\alpha(n-1)\\T<-t_\alpha(n-1)\end{gathered}$                                            |
-| $\mu$ 已知      | $\begin{gathered}\sigma^2=\sigma_0^2\\\sigma^2\leq\sigma_0^2\\\sigma^2\geq\sigma_0^2\end{gathered}$ | $\begin{gathered}\sigma^2\neq\sigma_0^2\\\sigma^2>\sigma_0^2\\\sigma^2<\sigma_0^2\end{gathered}$ | $Q=\frac{\sum_{i=1}^{n}(X_i-\mu)^2}{\sigma_0^2}\\ \\\sim\chi^2(n)$ | $\begin{gathered}Q<\chi_{1-\alpha/2}^2(n)\;\text{或}\;Q>\chi_{\alpha/2}^2(n)\\Q>\chi_\alpha^2(n)\\Q<\chi_{1-\alpha}^2(n)\end{gathered}$         |
-| $\mu$ 未知      | $\begin{gathered}\sigma^2=\sigma_0^2\\\sigma^2\leq\sigma_0^2\\\sigma^2\geq\sigma_0^2\end{gathered}$ | $\begin{gathered}\sigma^2\neq\sigma_0^2\\\sigma^2>\sigma_0^2\\\sigma^2<\sigma_0^2\end{gathered}$ | $Q=\frac{(n-1)S^2}{\sigma_0^2}\\ \\\sim\chi^2(n-1)$                | $\begin{gathered}Q<\chi_{1-\alpha/2}^2(n-1)\;\text{或}\;Q>\chi_{\alpha/2}^2(n-1)\\Q>\chi_\alpha^2(n-1)\\Q<\chi_{1-\alpha}^2(n-1)\end{gathered}$ |
+| $\sigma^2$ 已知 | $$\begin{gathered}\mu=\mu_0\\\mu\leq\mu_0\\\mu\geq\mu_0\end{gathered}$$                               | $$\begin{gathered}\mu\neq\mu_0\\\mu>\mu_0\\\mu<\mu_0\end{gathered}$$                               | $$U=\frac{\overline{X}-\mu_0}{\sigma/\sqrt{n}}\\ \\ \sim N(0,1)$$    | $$\begin{gathered}\lvert U\rvert>u_{\alpha/2}\\U>u_\alpha\\U<-u_\alpha\end{gathered}$$                                                           |
+| $\sigma^2$ 未知 | $$\begin{gathered}\mu=\mu_0\\\mu\leq\mu_0\\\mu\geq\mu_0\end{gathered}$$                               | $$\begin{gathered}\mu\neq\mu_0\\\mu>\mu_0\\\mu<\mu_0\end{gathered}$$                               | $$T=\frac{\overline{X}-\mu_0}{S/\sqrt{n}}\\ \\\sim t(n-1)$$          | $$\begin{gathered}\lvert T\rvert>t_{\alpha/2}(n-1)\\T>t_\alpha(n-1)\\T<-t_\alpha(n-1)\end{gathered}$$                                            |
+| $\mu$ 已知      | $$\begin{gathered}\sigma^2=\sigma_0^2\\\sigma^2\leq\sigma_0^2\\\sigma^2\geq\sigma_0^2\end{gathered}$$ | $$\begin{gathered}\sigma^2\neq\sigma_0^2\\\sigma^2>\sigma_0^2\\\sigma^2<\sigma_0^2\end{gathered}$$ | $$Q=\frac{\sum_{i=1}^{n}(X_i-\mu)^2}{\sigma_0^2}\\ \\\sim\chi^2(n)$$ | $$\begin{gathered}Q<\chi_{1-\alpha/2}^2(n)\;\text{或}\;Q>\chi_{\alpha/2}^2(n)\\Q>\chi_\alpha^2(n)\\Q<\chi_{1-\alpha}^2(n)\end{gathered}$$         |
+| $\mu$ 未知      | $$\begin{gathered}\sigma^2=\sigma_0^2\\\sigma^2\leq\sigma_0^2\\\sigma^2\geq\sigma_0^2\end{gathered}$$ | $$\begin{gathered}\sigma^2\neq\sigma_0^2\\\sigma^2>\sigma_0^2\\\sigma^2<\sigma_0^2\end{gathered}$$ | $$Q=\frac{(n-1)S^2}{\sigma_0^2}\\ \\\sim\chi^2(n-1)$$                | $$\begin{gathered}Q<\chi_{1-\alpha/2}^2(n-1)\;\text{或}\;Q>\chi_{\alpha/2}^2(n-1)\\Q>\chi_\alpha^2(n-1)\\Q<\chi_{1-\alpha}^2(n-1)\end{gathered}$$ |
 > **对于正态总体下均值 $\mu$ 的检验**（$U$ 检验、$T$ 检验）
 > 
 > 1) 提出假设：$H_{0}:\mu=\mu_{0},\ H_{1}:\mu\neq \mu_{0}$
@@ -2050,12 +2250,14 @@ P \left\{\hat {\theta} _ {1} \leq \theta \leq \hat {\theta} _ {2} \right\} = 1 -
 > 
 > 4) 做出检验.  代入 $S$ 得到统计量的值，若该值 $\in W$，则拒绝 $H_{0}$
 
-**两个正态总体假设检验**
+#### （二）两个正态总体假设检验
 
 | 条件                             | 原假设 $H_0$                                                                                                   | 备择假设 $H_1$                                                                                               | 检验统计量                                                                                                        | 拒绝域                                                                                                                                                           |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| $\sigma_1^2,\sigma_2^2$ 均已知    | $\begin{gathered}\mu_1=\mu_2\\\mu_1\leq\mu_2\\\mu_1\geq\mu_2\end{gathered}$                               | $\begin{gathered}\mu_1\neq\mu_2\\\mu_1>\mu_2\\\mu_1<\mu_2\end{gathered}$                               | $U=\frac{\overline{X}-\overline{Y}}{\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}}\\ \\\sim N(0,1)$ | $\begin{gathered}\lvert U\rvert>u_{\alpha/2}\\U>u_\alpha\\U<-u_\alpha\end{gathered}$                                                                        |
-| $\sigma_1^2=\sigma_2^2$，共同方差未知 | $\begin{gathered}\mu_1=\mu_2\\\mu_1\leq\mu_2\\\mu_1\geq\mu_2\end{gathered}$                               | $\begin{gathered}\mu_1\neq\mu_2\\\mu_1>\mu_2\\\mu_1<\mu_2\end{gathered}$                               | $T=\frac{\overline{X}-\overline{Y}}{S_w\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}}\\ \\\sim t(n_1+n_2-2)$          | $\begin{gathered}\lvert T\rvert>t_{\alpha/2}(n_1+n_2-2)\\T>t_\alpha(n_1+n_2-2)\\T<-t_\alpha(n_1+n_2-2)\end{gathered}$                                       |
-| $\mu_1,\mu_2$ 均未知              | $\begin{gathered}\sigma_1^2=\sigma_2^2\\\sigma_1^2\leq\sigma_2^2\\\sigma_1^2\geq\sigma_2^2\end{gathered}$ | $\begin{gathered}\sigma_1^2\neq\sigma_2^2\\\sigma_1^2>\sigma_2^2\\\sigma_1^2<\sigma_2^2\end{gathered}$ | $F=\frac{S_1^2}{S_2^2}\\ \\\sim F(n_1-1,n_2-1)$                                                            | $\begin{gathered}F<F_{1-\alpha/2}(n_1-1,n_2-1)\\\text{或}\;F>F_{\alpha/2}(n_1-1,n_2-1);\\F>F_\alpha(n_1-1,n_2-1)\\F<F_{1-\alpha}(n_1-1,n_2-1)\end{gathered}$ |
+| $\sigma_1^2,\sigma_2^2$ 均已知    | $$\begin{gathered}\mu_1=\mu_2\\\mu_1\leq\mu_2\\\mu_1\geq\mu_2\end{gathered}$$                               | $$\begin{gathered}\mu_1\neq\mu_2\\\mu_1>\mu_2\\\mu_1<\mu_2\end{gathered}$$                               | $$U=\frac{\overline{X}-\overline{Y}}{\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}}\\ \\\sim N(0,1)$$ | $$\begin{gathered}\lvert U\rvert>u_{\alpha/2}\\U>u_\alpha\\U<-u_\alpha\end{gathered}$$                                                                        |
+| $\sigma_1^2=\sigma_2^2$ 共同方差未知 | $$\begin{gathered}\mu_1=\mu_2\\\mu_1\leq\mu_2\\\mu_1\geq\mu_2\end{gathered}$$                               | $$\begin{gathered}\mu_1\neq\mu_2\\\mu_1>\mu_2\\\mu_1<\mu_2\end{gathered}$$                               | $$T=\frac{\overline{X}-\overline{Y}}{S_w\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}}\\ \\\sim t(n_1+n_2-2)$$          | $$\begin{gathered}\lvert T\rvert>t_{\alpha/2}(n_1+n_2-2)\\T>t_\alpha(n_1+n_2-2)\\T<-t_\alpha(n_1+n_2-2)\end{gathered}$$                                       |
+| $\mu_1,\mu_2$ 均未知              | $$\begin{gathered}\sigma_1^2=\sigma_2^2\\\sigma_1^2\leq\sigma_2^2\\\sigma_1^2\geq\sigma_2^2\end{gathered}$$ | $$\begin{gathered}\sigma_1^2\neq\sigma_2^2\\\sigma_1^2>\sigma_2^2\\\sigma_1^2<\sigma_2^2\end{gathered}$$ | $$F=\frac{S_1^2}{S_2^2}\\ \\\sim F(n_1-1,n_2-1)$$                                                            | $$\begin{gathered}F<F_{1-\alpha/2}(n_1-1,n_2-1)\\\text{或}\;F>F_{\alpha/2}(n_1-1,n_2-1);\\F>F_\alpha(n_1-1,n_2-1)\\F<F_{1-\alpha}(n_1-1,n_2-1)\end{gathered}$$ |
 
 注：其中 $\displaystyle S_{w} = \sqrt{\frac{(n_{1} - 1)S_{1}^{2} + (n_{2} - 1)S_{2}^{2}}{n_{1} + n_{2} - 2}}$
+
+## 9 方差分析与回归分析

@@ -73,9 +73,9 @@ title: "《数学分析 III》复习笔记"
 
 <figure class="obsidian-image obsidian-image--center"><img src="https://cdn.jsdelivr.net/gh/shenbourne/Image-Hosting-Service@main/blog/image-20260621125131.png" alt="image-20260621125131.png" loading="lazy" /></figure>
 
-  ```math
-  \displaystyle{\frac {\partial z}{\partial y}} = {\frac {\partial z}{\partial u}} \cdot {\frac {\partial u}{\partial y}} + {\frac {\partial z}{\partial v}} \cdot {\frac {\partial v}{\partial y}}
-  ```
+```math
+\displaystyle{\frac {\partial z}{\partial y}} = {\frac {\partial z}{\partial u}} \cdot {\frac {\partial u}{\partial y}} + {\frac {\partial z}{\partial v}} \cdot {\frac {\partial v}{\partial y}}
+```
 
   - 记号： $\displaystyle\frac{\partial z}{\partial u} = \frac{\partial f}{\partial u} = f_1'$ , $\displaystyle\frac{\partial z}{\partial v} = \frac{\partial f}{\partial v} = f_2'$ 。
 
@@ -133,7 +133,9 @@ title: "《数学分析 III》复习笔记"
   - 当 $H_f(P_0)$ 是正定矩阵时，$f$ 在 $P_0$ 取得极小值；
   - 当 $H_f(P_0)$ 是负定矩阵时，$f$ 在 $P_0$ 取得极大值；
   - $H_f(P_0)$ 不定时不取极值。
-  - $H _ {f} \left(P _ {0}\right) = \left( \begin{array}{c c} f _ {x x} \left(P _ {0}\right) & f _ {x y} \left(P _ {0}\right) \\ f _ {y x} \left(P _ {0}\right) & f _ {y y} \left(P _ {0}\right) \end{array} \right)$
+  - ```math
+    H _ {f} \left(P _ {0}\right) = \left( \begin{array}{c c} f _ {x x} \left(P _ {0}\right) & f _ {x y} \left(P _ {0}\right) \\ f _ {y x} \left(P _ {0}\right) & f _ {y y} \left(P _ {0}\right) \end{array} \right)
+    ```
 - 注：驻点是取极值点的既不充分也不必要条件.
 - 求二元函数 $z = f(x,y)$ 极值的一般方法：
   - 第一步：解方程组 $f_{x}(x,y) = 0, f_{y}(x,y) = 0$ ，求得一切实数解，即可以得到所有的解（即驻点） $(x_0, y_0)$
@@ -209,21 +211,31 @@ title: "《数学分析 III》复习笔记"
   - $(ii)$ 在$P_{0}$ 点有 $F(x_{0},y_{0},u_{0},v_{0})=G(x_{0},y_{0},u_{0},v_{0}) = 0$
   - $(iii)$ $F,G$ 在 $D$ 上存在全体连续偏导数
   - $(iv)$ $\dfrac{ \partial (F,G) }{ \partial (u,v) }\Bigg|_{P_{0}}=\begin{vmatrix}F_{u}(P_{0}) & F_{v}(P_{0}) \\ G_{u}(P_{0})&G_{v}(P_{0}) \end{vmatrix} \neq 0$
-  - $\Rightarrow \text {唯一确定连续隐函数} \begin{cases}u=f(x,y) \\ v=g(x,y)\end{cases} \text {，其有全体连续偏导数}\displaystyle \frac{ \partial u }{ \partial x },\ \frac{ \partial u }{ \partial y },\ \frac{ \partial v }{ \partial x },\ \frac{ \partial v }{ \partial y }.$
+  - ```math
+    \Rightarrow \text {唯一确定连续隐函数} \begin{cases}u=f(x,y) \\ v=g(x,y)\end{cases} \text {，其有全体连续偏导数}\displaystyle \frac{ \partial u }{ \partial x },\ \frac{ \partial u }{ \partial y },\ \frac{ \partial v }{ \partial x },\ \frac{ \partial v }{ \partial y }.
+    ```
 
 ### 17.2 几何应用
 
 **空间曲线的切线和法平面**
 
 - 设由参数方程给出的空间曲线 $\vec{r}(t)=(x(t),y(t),z(t))$ ，则点 $(x(t_{0}),y(t_{0}),z(t_{0}))$ 处的切线和法平面方程为：
-  - $切线：\frac {x - x _ {0}}{x ^ {\prime} (t _ {0})} = \frac {y - y _ {0}}{y ^ {\prime} (t _ {0})} = \frac {z - z _ {0}}{z ^ {\prime} (t _ {0})}$
-  - $法平面：x ^ {\prime} \left(t _ {0}\right) \left(x - x _ {0}\right) + y ^ {\prime} \left(t _ {0}\right) \left(y - y _ {0}\right) + z ^ {\prime} \left(t _ {0}\right) \left(z - z _ {0}\right) = 0$
+  - ```math
+    切线：\frac {x - x _ {0}}{x ^ {\prime} (t _ {0})} = \frac {y - y _ {0}}{y ^ {\prime} (t _ {0})} = \frac {z - z _ {0}}{z ^ {\prime} (t _ {0})}
+    ```
+  - ```math
+    法平面：x ^ {\prime} \left(t _ {0}\right) \left(x - x _ {0}\right) + y ^ {\prime} \left(t _ {0}\right) \left(y - y _ {0}\right) + z ^ {\prime} \left(t _ {0}\right) \left(z - z _ {0}\right) = 0
+    ```
 
 **空间曲面的切平面与法线**
 
 - 设由隐式方程给出的空间曲面 $F(x,y,z)=0$ ，则点 $(x_{0},y_{0},z_{0})$ 处的切平面和法线方程为：
-  - $切平面：F _ {x} \left(x _ {0}, y _ {0}, z _ {0}\right) (x - x _ {0}) + F _ {y} \left(x _ {0}, y _ {0}, z _ {0}\right) (y - y _ {0}) + F _ {z} \left(x _ {0}, y _ {0}, z _ {0}\right) (z - z _ {0}) = 0$
-  - $法线：\frac {x - x _ {0}}{F _ {x} \left(x _ {0} , y _ {0} , z _ {0}\right)} = \frac {y - y _ {0}}{F _ {y} \left(x _ {0} , y _ {0} , z _ {0}\right)} = \frac {z - z _ {0}}{F _ {y} \left(x _ {0} , y _ {0} , z _ {0}\right)}$
+  - ```math
+    切平面：F _ {x} \left(x _ {0}, y _ {0}, z _ {0}\right) (x - x _ {0}) + F _ {y} \left(x _ {0}, y _ {0}, z _ {0}\right) (y - y _ {0}) + F _ {z} \left(x _ {0}, y _ {0}, z _ {0}\right) (z - z _ {0}) = 0
+    ```
+  - ```math
+    法线：\frac {x - x _ {0}}{F _ {x} \left(x _ {0} , y _ {0} , z _ {0}\right)} = \frac {y - y _ {0}}{F _ {y} \left(x _ {0} , y _ {0} , z _ {0}\right)} = \frac {z - z _ {0}}{F _ {y} \left(x _ {0} , y _ {0} , z _ {0}\right)}
+    ```
 
 ### 17.3 条件极值
 

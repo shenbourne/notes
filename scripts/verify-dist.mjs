@@ -159,6 +159,7 @@ function runVerify() {
   let inlineMathCount = 0;
   let displaystyleCount = 0;
   let blockMathCount = 0;
+  const tableStats = { tables: 0, rows: 0, cells: 0, displayMath: 0, inlineAlignmentOverrides: 0 };
   for (const file of allHtmlFiles) {
     const rel = path.relative(DIST_DIR, file).replace(/\\/g, '/');
     const html = getHtml(rel);
@@ -176,9 +177,35 @@ function runVerify() {
       styledInlineCount === inlineFormulas.length,
       `${rel} 的行内公式仅有 ${styledInlineCount}/${inlineFormulas.length} 带有有效的 \\displaystyle 注释`,
     );
+    for (const [table] of html.matchAll(/<table\b[^>]*>[\s\S]*?<\/table>/g)) {
+      tableStats.tables += 1;
+      let columnCount;
+      for (const [row] of table.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/g)) {
+        tableStats.rows += 1;
+        const cells = [...row.matchAll(/<t[dh]\b([^>]*)>([\s\S]*?)<\/t[dh]>/g)];
+        columnCount ??= cells.length;
+        assert(cells.length > 0 && cells.length === columnCount, `${rel} 存在表格行列结构异常`);
+        tableStats.cells += cells.length;
+        for (const [, attrs, body] of cells) {
+          tableStats.displayMath += collectMath(body).filter(({ display }) => display).length;
+          const alignment = attrs.match(/\bstyle="[^"]*?\btext-align\s*:\s*([^;"]+)/i)?.[1]?.trim();
+          if (alignment && !/^center\b/i.test(alignment)) {
+            assert(!/!\s*important/i.test(alignment), `${rel} 存在无法被样式表覆盖的表格内联对齐`);
+            tableStats.inlineAlignmentOverrides += 1;
+          }
+        }
+      }
+    }
   }
   assert(katexSpanCount === 5442, `KaTeX 公式总数应为 5442，实际为 ${katexSpanCount}`);
   assert(katexErrorCount === 0, `katex-error 数量应为 0，实际为 ${katexErrorCount}`);
+  assert(inlineMathCount === 4481, `单美元行内公式应为 4481 处，实际为 ${inlineMathCount}`);
+  assert(blockMathCount === 961, `双美元公式应全部渲染为 display（961 处），实际为 ${blockMathCount}`);
+  assert(tableStats.displayMath === 176, `表格 display 公式应为 176 处，实际为 ${tableStats.displayMath}`);
+  assert(
+    tableStats.tables === 73 && tableStats.rows === 264 && tableStats.cells === 743,
+    `表格结构应保持 73 张 / 264 行 / 743 单元格，实际为 ${tableStats.tables}/${tableStats.rows}/${tableStats.cells}`,
+  );
 
   const cssFiles = walkFiles(ASSETS_DIR, '.css');
   const katexCss = cssFiles.find((file) => {
@@ -187,11 +214,16 @@ function runVerify() {
   });
   assert(Boolean(katexCss), 'assets 中未找到包含 KaTeX 规则的本地 CSS 文件');
   const woff2Fonts = fs.readdirSync(ASSETS_DIR).filter((name) => /^KaTeX_.*\.woff2$/.test(name));
-  assert(woff2Fonts.length > 0, 'assets 中未打包任何 KaTeX_*.woff2 字体');
+  assert(woff2Fonts.length === 19, `KaTeX woff2 字体应为 19 个，实际为 ${woff2Fonts.length}`);
   const customCssHasWrap = cssFiles.some((file) =>
     fs.readFileSync(file, 'utf8').includes('.obsidian-image--wrap-right'),
   );
   assert(customCssHasWrap, 'assets 中未找到图片环绕 CSS 规则');
+  const tableCss = katexCss ? fs.readFileSync(katexCss, 'utf8') : '';
+  const cellRule = tableCss.match(/\.vp-doc table th\s*,\s*\.vp-doc table td\s*\{([^}]+)\}/)?.[1] ?? '';
+  const tableCentered = /text-align:\s*center\s*!important\b/.test(cellRule) &&
+    /vertical-align:\s*middle\b/.test(cellRule);
+  assert(tableCentered, '打包 CSS 未将表格单元格水平与垂直居中，或无法覆盖原 Markdown 的对齐');
 
   const residualSummary = { wikilink: 0, callout: 0, blockId: 0, imageModifier: 0, doubleDollar: 0, containerFence: 0 };
   const calloutCounts = { total: 0, definition: 0, theorem: 0, info: 0 };
@@ -231,6 +263,10 @@ function runVerify() {
     assert(!/<p[^>]*>\s*<figure\b/i.test(checked), `${rel} 中存在被 <p> 包裹的 <figure>`);
   }
   assert(calloutCounts.total === 82, `转换后的 Callout 容器数量应为 82，实际为 ${calloutCounts.total}`);
+  assert(
+    calloutCounts.definition === 60 && calloutCounts.theorem === 16 && calloutCounts.info === 6,
+    'Callout 应保持定义 60 / 定理 16 / 默认 info 6',
+  );
   assert(customBlockMathTitleCount === 0, 'Callout 标题中存在未渲染的数学公式');
 
   const probabilityHtml = getHtml('probability-statistics.html');
@@ -240,11 +276,30 @@ function runVerify() {
   const theoremSevenContent = probabilityHtml.match(
     /<div class="theorem custom-block"><p class="custom-block-title">定理\s*7<\/p>([\s\S]*?)<\/div>/,
   )?.[1];
-  const theoremSevenInline = collectMath(theoremSevenContent ?? '').filter(({ display }) => !display);
+  const theoremSevenMath = collectMath(theoremSevenContent ?? '');
+  const theoremSevenInline = theoremSevenMath.filter(({ display }) => !display);
   const theoremSevenPassed =
-    theoremSevenInline.some(({ tex }) => tex?.includes('\\lim_{n\\to\\infty}') && tex.includes('B_n^2')) &&
+    theoremSevenMath.some(({ display, tex }) =>
+      display && tex?.includes('\\lim_{n\\to\\infty}') && tex.includes('B_n^2')) &&
+    theoremSevenInline.length === 2 &&
     theoremSevenInline.every(({ tex }) => hasDisplaystyle(tex) && !/\\textstyle(?![A-Za-z])/.test(tex));
-  assert(theoremSevenPassed, '概率统计「定理 7」的行内极限（含 B_n^2）未通过 \\displaystyle 核验');
+  assert(theoremSevenPassed, '概率统计「定理 7」的双美元极限或其余行内公式未正确渲染');
+
+  const laplaceProperties = ['线性性质', '位移性质', '相似性质', '微分形式', '积分性质', '卷积性质'];
+  const laplaceList = getHtml('complex-analysis.html').match(
+    /<h3\b[^>]*>10\.2 Laplace 变换的性质[^]*?<\/h3>\s*<ul\b[^>]*>((?:(?!<\/ul>)[\s\S])*)<\/ul>/,
+  )?.[1] ?? '';
+  const laplaceItems = [...laplaceList.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)];
+  const laplacePropertiesPassed = laplaceItems.filter(([, content], index) => {
+    const formulas = collectMath(content);
+    return laplaceProperties[index] &&
+      new RegExp(`^\\s*(?:<p>)?${laplaceProperties[index]}`).test(content) &&
+      formulas.length === 1 && formulas[0].display && content.includes('<p class="katex-block">');
+  }).length;
+  assert(
+    laplaceItems.length === laplaceProperties.length && laplacePropertiesPassed === laplaceProperties.length,
+    `复变函数 10.2 节的 6 条性质应各自在同一个列表的独立 li 中包含一个 display 公式，实际通过 ${laplacePropertiesPassed} 条`,
+  );
 
   const idsByFile = new Map();
   for (const file of allHtmlFiles) {
@@ -254,6 +309,14 @@ function runVerify() {
   let hashLinksChecked = 0;
   let blockLinksChecked = 0;
   let headingWikilinkChecked = 0;
+  const sourceHeadingAdditions = new Set([
+    '_8-1-假设检验',
+    '_8-2-正态总体的假设检验',
+    '一-一个正态总体假设检验',
+    '二-两个正态总体假设检验',
+    '_9-方差分析与回归分析',
+  ]);
+  const sourceHeadingAdditionsChecked = new Set();
   for (const file of allHtmlFiles) {
     const rel = path.relative(DIST_DIR, file).replace(/\\/g, '/');
     const html = getHtml(rel);
@@ -278,9 +341,17 @@ function runVerify() {
       }
       if (hash.startsWith('block-')) blockLinksChecked += 1;
       if (hash === '五、矩阵相似常考题型') headingWikilinkChecked += 1;
+      if (targetRel === 'probability-statistics.html' && sourceHeadingAdditions.has(hash)) {
+        sourceHeadingAdditionsChecked.add(hash);
+      }
     }
   }
   assert(blockLinksChecked >= 9, `转换后的 #block- 链接数量不足（期望至少 9，实际 ${blockLinksChecked}）`);
+  assert(sourceHeadingAdditionsChecked.size === sourceHeadingAdditions.size, '概率统计新增的 5 个标题锚点未全部命中');
+  assert(
+    hashLinksChecked === 516 + sourceHeadingAdditions.size,
+    `站内锚点应为 521 个（原有 516 个、源笔记新增 5 个），实际为 ${hashLinksChecked}`,
+  );
   assert(headingWikilinkChecked >= 1, '未找到线性代数标题双链转换后的 #五、矩阵相似常考题型 链接');
 
   const renderedImageUrls = [];
@@ -336,6 +407,13 @@ function runVerify() {
       !/cdn\.jsdelivr\.net\/npm\/katex/i.test(html),
       `${path.relative(DIST_DIR, htmlFile)} 包含外部 KaTeX CDN`,
     );
+    for (const [tag] of html.matchAll(/<link\b[^>]*>/gi)) {
+      if (!/\b(?:rel=["']stylesheet["']|as=["']font["'])/i.test(tag)) continue;
+      assert(
+        !/\bhref=["'](?:https?:)?\/\//i.test(tag),
+        `${path.relative(DIST_DIR, htmlFile)} 加载了外部样式表或字体`,
+      );
+    }
   }
 
   const summary = {
@@ -357,6 +435,8 @@ function runVerify() {
     calloutCounts,
     probabilityCallouts,
     theoremSevenPassed,
+    laplacePropertiesPassed,
+    tableStats,
   };
 
   if (errors.length) {
@@ -371,13 +451,15 @@ function runVerify() {
   console.log('构建产物校验全部通过：');
   console.log(` - 核心页面：${summary.corePagesFound}/15（dist 全部 HTML 页面：${summary.totalHtmlPages}）`);
   console.log(` - KaTeX 公式渲染数：${katexSpanCount}，katex-error：${katexErrorCount}`);
-  console.log(` - 行内 \\displaystyle：${displaystyleCount}/${inlineMathCount}（100%）；块级公式：${blockMathCount}`);
-  console.log(` - 本地 KaTeX CSS：assets/${summary.katexCssAsset}；本地 KaTeX_*.woff2 字体：${summary.woff2FontCount} 个`);
+  console.log(` - 行内 \\displaystyle：${displaystyleCount}/${inlineMathCount}（100%）；display 公式：${blockMathCount}/961（表格内 ${tableStats.displayMath}/176）`);
+  console.log(` - 本地 KaTeX CSS：assets/${summary.katexCssAsset}；本地 KaTeX_*.woff2 字体：${summary.woff2FontCount} 个；未引用外部样式表或字体`);
   console.log(` - 语法残留：双链 ${residualSummary.wikilink}、Callout ${residualSummary.callout}、裸块 ID ${residualSummary.blockId}、图片修饰 ${residualSummary.imageModifier}、未渲染 $$ ${residualSummary.doubleDollar}、未渲染 ::: ${residualSummary.containerFence}`);
-  console.log(` - 站内锚点核验：${hashLinksChecked} 个带片段链接全部命中目标 id（其中 #block- 链接 ${blockLinksChecked} 个）`);
+  console.log(` - 站内锚点核验：${hashLinksChecked} 个带片段链接全部命中目标 id（原有 516 个、概率统计新增 ${sourceHeadingAdditionsChecked.size} 个，其中 #block- 链接 ${blockLinksChecked} 个）`);
   console.log(` - 外部图片：${renderedImageUrls.length}/112（URL 与源图床链接逐一一致），右环绕图片 ${wrapRightCount}/33`);
   console.log(` - 全站 Callout：${calloutCounts.total} 个（definition ${calloutCounts.definition}、theorem ${calloutCounts.theorem}、默认 info ${calloutCounts.info}）`);
-  console.log(` - probability-statistics.html：definition ${probabilityCallouts.definition}、theorem ${probabilityCallouts.theorem}、默认 info ${probabilityCallouts.info}；「定理 7」${theoremSevenInline.length} 处行内公式均为 \\displaystyle，含极限与 B_n^2`);
+  console.log(` - probability-statistics.html：definition ${probabilityCallouts.definition}、theorem ${probabilityCallouts.theorem}、默认 info ${probabilityCallouts.info}；「定理 7」含 B_n^2 的极限为 display，其余 ${theoremSevenInline.length} 处行内公式均为 \\displaystyle`);
+  console.log(` - complex-analysis 10.2 节：${laplacePropertiesPassed}/6 条性质的 display 公式在各自的列表项内`);
+  console.log(` - 表格：${tableStats.tables} 张 / ${tableStats.rows} 行 / ${tableStats.cells} 单元格结构完整；打包 CSS 水平与垂直居中，覆盖 ${tableStats.inlineAlignmentOverrides} 个非居中内联样式`);
   console.log(' - ch5-optics 12.1 节：wrap-right 光路图 -> 3 项左侧无序列表 -> 下方居中公式结构完整');
 }
 

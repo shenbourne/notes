@@ -46,8 +46,14 @@ F=-kx, \ a=-\omega^{2}x  \quad  \implies  \quad \omega=\sqrt{ \frac{k}{m} },\ T=
 
 **简谐振动的能量**：系统机械能守恒，只存在动能 $E_{k}$ 和势能的转化 $E_{p}$
 
-动能：$\displaystyle E_{k}=\frac{1}{2}mv^{2}=\frac{1}{2}mA^{2}\omega^{2}\sin^{2}(\omega t+\varphi)$
-势能：$\displaystyle E_{p}=\frac{1}{2}kx^{2}=\frac{1}{2}kA^{2}\cos^{2}(\omega t+\varphi)$
+动能：
+```math
+\displaystyle E_{k}=\frac{1}{2}mv^{2}=\frac{1}{2}mA^{2}\omega^{2}\sin^{2}(\omega t+\varphi)
+```
+势能：
+```math
+\displaystyle E_{p}=\frac{1}{2}kx^{2}=\frac{1}{2}kA^{2}\cos^{2}(\omega t+\varphi)
+```
 
 结合 $\omega=\sqrt{ k/m }$，可以得到总能量
 
@@ -167,9 +173,18 @@ m\ddot{x}=-kx-\gamma \dot{x} \quad  \implies  \quad \ddot{x}+2\delta \dot{x}+\om
 ```
 其中，振子固有角频率 $\displaystyle \omega_{0}=\sqrt{ \frac{k}{m} }$，**阻尼系数** $\displaystyle \delta=\frac{\gamma}{2m}$.
 
-- 若 $\delta>\omega_{0}$，称为**过阻尼**，物体缓慢回到平衡位置.  此时运动方程通解为 $x=C_{1}e^{\big( -\delta+\sqrt{ \delta^{2}-\omega_{0}^{2} } \big) t}+C_{2}e^{\big(-\delta-\sqrt{ \delta^{2}-\omega_{0}^{2} }\big)t}$
-- 若 $\delta=\omega_{0}$，称为**临界阻尼**，物体刚好平滑的回到平衡位置. 此时运动方程通解为 $x=(C_{1}+C_{2}t)e^{-\delta t}$
-- 若 $\delta<\omega_{0}$，称为**欠阻尼**，物体做振幅逐渐减小的准周期运动. 此时运动方程通解为  $x=A_{0}e^{-\delta t}\cos (\omega't+\varphi'), \quad \text{其中}\ \omega'=\sqrt{ \omega_{0}^{2}-\delta^{2} }=\sqrt{ \frac{k}{m}-\frac{\gamma^{2}}{4m^{2}} }$ 
+- 若 $\delta>\omega_{0}$，称为**过阻尼**，物体缓慢回到平衡位置.  此时运动方程通解为
+  ```math
+  x=C_{1}e^{\big( -\delta+\sqrt{ \delta^{2}-\omega_{0}^{2} } \big) t}+C_{2}e^{\big(-\delta-\sqrt{ \delta^{2}-\omega_{0}^{2} }\big)t}
+  ```
+- 若 $\delta=\omega_{0}$，称为**临界阻尼**，物体刚好平滑的回到平衡位置. 此时运动方程通解为
+  ```math
+  x=(C_{1}+C_{2}t)e^{-\delta t}
+  ```
+- 若 $\delta<\omega_{0}$，称为**欠阻尼**，物体做振幅逐渐减小的准周期运动. 此时运动方程通解为
+  ```math
+  x=A_{0}e^{-\delta t}\cos (\omega't+\varphi'), \quad \text{其中}\ \omega'=\sqrt{ \omega_{0}^{2}-\delta^{2} }=\sqrt{ \frac{k}{m}-\frac{\gamma^{2}}{4m^{2}} }
+  ```
 	- 在阻尼的作用下，振动周期变长 $T'=\dfrac{2\pi}{\omega'}=\dfrac{2\pi}{\sqrt{ \omega_{0}^{2}-\delta^{2} }}$；
 	  
 	- 振幅和能量逐渐减小 $\displaystyle A=A_{0}e^{-\delta t},\ E=E_{0}e^{-2\delta t}$；
@@ -491,9 +506,15 @@ I=\overline{w}u=\frac{1}{2}\rho u\omega^{2}A^{2}=\frac{1}{2}Z\omega^{2}A^{2} \qu
 
 可见，$\displaystyle \frac{A_{1}}{A_{2}}=\sqrt{ \frac{S_{1}}{S_{2}} }$.  下面对平面波和球面波两个特殊情况进行讨论：
 
-- 对于平面波的情况，由于 $S_{1}=S_{2}$，故 $A_{1}=A_{2}$，即波传播过程中振幅恒定不变，因此平面波的表达式为 $y=A\cos \left[ \omega\left( t-\frac{x}{u} \right)+\varphi_{0} \right]$
+- 对于平面波的情况，由于 $S_{1}=S_{2}$，故 $A_{1}=A_{2}$，即波传播过程中振幅恒定不变，因此平面波的表达式为
+  ```math
+  y=A\cos \left[ \omega\left( t-\frac{x}{u} \right)+\varphi_{0} \right]
+  ```
 
-- 对于球面波的情况，由于 $\displaystyle \frac{S_{1}}{S_{2}}=\frac{4\pi r_{1}^{2}}{4\pi r_{2}^{2}}=\frac{r_{1}^{2}}{r_{2}^{2}}$，故 $\displaystyle \frac{A_{1}}{A_{2}}=\frac{r_{1}}{r_{2}}$，即波的振幅和离开波源的距离成反比，因此若波在离波源 $r_{0}$ 处的振幅为 $A_{0}$，则球面波的表达式为 $\xi=\frac{A_{0}r_{0}}{r}\cos \left[ \omega\left( t-\frac{r}{u} \right)+\varphi_{0} \right]$
+- 对于球面波的情况，由于 $\displaystyle \frac{S_{1}}{S_{2}}=\frac{4\pi r_{1}^{2}}{4\pi r_{2}^{2}}=\frac{r_{1}^{2}}{r_{2}^{2}}$，故 $\displaystyle \frac{A_{1}}{A_{2}}=\frac{r_{1}}{r_{2}}$，即波的振幅和离开波源的距离成反比，因此若波在离波源 $r_{0}$ 处的振幅为 $A_{0}$，则球面波的表达式为
+  ```math
+  \xi=\frac{A_{0}r_{0}}{r}\cos \left[ \omega\left( t-\frac{r}{u} \right)+\varphi_{0} \right]
+  ```
 ### 9.3 波的干涉
 
 满足相干条件的波在传播空间相遇叠加时，在叠加区域产生稳定的振动加强和减弱的分布叫**波的干涉**。
@@ -518,12 +539,17 @@ y=y_{1}+y_{2}=A\cos (\omega t+{\varphi})
 ```
 其中，
 
-$A=\sqrt{ A_{1}^{2}+A_{2}^{2}+2A_{1}A_{2}\cos \left(\varphi_{2}-\varphi_{1}-2\pi\frac{r_{2}-r_{1}}{\lambda} \right) }$ $\tan \varphi=\frac{A_{1}\sin \left( \varphi_{1}-2\pi\dfrac{ r_{1}}{\lambda} \right)+A_{2}\sin \left( \varphi_{2}-2\pi \dfrac{r_{2}}{\lambda} \right)}{A_{1}\cos \left( \varphi_{1}-2\pi\dfrac{ r_{1}}{\lambda} \right)+A_{2}\cos \left( \varphi_{2}-2\pi \dfrac{r_{2}}{\lambda} \right)}$
+```math
+A=\sqrt{ A_{1}^{2}+A_{2}^{2}+2A_{1}A_{2}\cos \left(\varphi_{2}-\varphi_{1}-2\pi\frac{r_{2}-r_{1}}{\lambda} \right) }
+```
+```math
+\tan \varphi=\frac{A_{1}\sin \left( \varphi_{1}-2\pi\dfrac{ r_{1}}{\lambda} \right)+A_{2}\sin \left( \varphi_{2}-2\pi  \dfrac{r_{2}}{\lambda} \right)}{A_{1}\cos  \left( \varphi_{1}-2\pi\dfrac{ r_{1}}{\lambda} \right)+A_{2}\cos \left( \varphi_{2}-2\pi  \dfrac{r_{2}}{\lambda} \right)}
+```
 
 | 相位差                                                                                                                        | 波程差                                                                                                                                       |
 | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| 两列相干波在空间任一点的**相位差** $\Delta\varphi=\varphi_{2}-\varphi_{1}-2\pi \frac{r_{2}-r_{1}}{\lambda }$                           | 当两列相干波同相 $\varphi_{1}=\varphi_{2}$ 时，定义**波程差** $\delta=r_{2}-r_{1}$                                                                     |
-| 若 $\Delta\varphi=2k\pi$，则振幅加强 $A=A_{max}=A_{1}+A_{2}$<br>若 $\Delta\varphi=(2k+1)\pi$，则振幅减弱 $A=A_{min}=\|A_{1}-A_{2}\|$ | 若 $\delta=k\lambda$，则振幅加强 $A=A_{max}=A_{1}+A_{2}$<br>若 $\delta=\left( k+\frac{1}{2} \right)\lambda$，则振幅减弱 $A=A_{min}=\|A_{1}-A_{2}\|$ |
+| 两列相干波在空间任一点的**相位差** $$\Delta\varphi=\varphi_{2}-\varphi_{1}-2\pi  \frac{r_{2}-r_{1}}{\lambda }$$                           | 当两列相干波同相 $\varphi_{1}=\varphi_{2}$ 时，定义**波程差** $$\delta=r_{2}-r_{1}$$                                                                     |
+| 若 $\Delta\varphi=2k\pi$，则振幅加强 $$A=A_{max}=A_{1}+A_{2}$$<br>若 $\Delta\varphi=(2k+1)\pi$，则振幅减弱 $$A=A_{min}=\|A_{1}-A_{2}\|$$ | 若 $\delta=k\lambda$，则振幅加强 $$A=A_{max}=A_{1}+A_{2}$$<br>若 $\delta=\left( k+\frac{1}{2} \right)\lambda$，则振幅减弱 $$A=A_{min}=\|A_{1}-A_{2}\|$$ |
 
 在该点的**波强**：由于波强 $I\propto A^{2}$，故可以得到叠加后波的强度为
 
@@ -588,9 +614,16 @@ y=y_{1}+y_{2}=\left( 2A\cos \frac{2\pi}{\lambda}x \right)\cos \frac{2\pi}{T}t
 
 若将两个波节之间的部分称为一个“段”，则有： 
 
-- 若两端都是自由端，或都是固定端，则中间的长度相当于 $n$ 个“段”，即 $n/2$ 个波长.   此时允许存在的波长或频率满足 $\lambda_{n}=\frac{2L}{n}, \quad \nu_{n}=\frac{u}{\lambda}=n \frac{u}{2L}$ 称为**固有波长**或**固有频率**，其中最低的频率被称作**基频**，$X$ 倍于基频的频率被称作 $X$ **谐频**.
+- 若两端都是自由端，或都是固定端，则中间的长度相当于 $n$ 个“段”，即 $n/2$ 个波长.   此时允许存在的波长或频率满足
+  ```math
+  \lambda_{n}=\frac{2L}{n}, \quad \nu_{n}=\frac{u}{\lambda}=n  \frac{u}{2L}
+  ```
+  称为**固有波长**或**固有频率**，其中最低的频率被称作**基频**，$X$ 倍于基频的频率被称作 $X$ **谐频**.
 
-- 若一端是自由端，另一端是固定端，则中间的长度相当于 $n+0.5$ 个“段”，即 $(2n+1)/4$ 个波长.  此时允许存在的波长或频率满足 $\lambda_{n}=\frac{4L}{2n+1}, \quad \nu_{n}=\frac{u}{\lambda}=\left( n+\frac{1}{2} \right) \frac{u}{2L}$
+- 若一端是自由端，另一端是固定端，则中间的长度相当于 $n+0.5$ 个“段”，即 $(2n+1)/4$ 个波长.  此时允许存在的波长或频率满足
+  ```math
+  \lambda_{n}=\frac{4L}{2n+1}, \quad \nu_{n}=\frac{u}{\lambda}=\left( n+\frac{1}{2} \right)  \frac{u}{2L}
+  ```
 
 ### 9.4 惠更斯原理
 
@@ -620,7 +653,10 @@ y=y_{1}+y_{2}=\left( 2A\cos \frac{2\pi}{\lambda}x \right)\cos \frac{2\pi}{T}t
 
 **对于透射波而言**：
 
-- **折射定律**：入射角与折射角正弦之比等于两介质的折射率之比（称为相对折射率 $n_{21}=n_{1}/n_{2}$），也即波在两介质中波速之比 $\frac{\sin i}{\sin r}=\frac{u_{1}}{u_{2}}=\frac{n_{1}}{n_{2}}=n_{21}$
+- **折射定律**：入射角与折射角正弦之比等于两介质的折射率之比（称为相对折射率 $n_{21}=n_{1}/n_{2}$），也即波在两介质中波速之比
+  ```math
+  \frac{\sin i}{\sin r}=\frac{u_{1}}{u_{2}}=\frac{n_{1}}{n_{2}}=n_{21}
+  ```
 - 无论 $\rho_{1}u_{1}>\rho_{2}u_{2}$ 还是 $\rho_{1}u_{1}<\rho_{2}u_{2}$，总有透射波总是与入射波同向 $\varphi'=\varphi$
 
 **反射形成的驻波：**
@@ -681,7 +717,10 @@ H=H_{\varphi}=\dfrac{\omega^{2}p_{0}\sin \theta}{4\pi cr}\cos \left[ \omega\left
 - 电磁波具有偏振性
 - $E$ 和 $H$ 同相位
 - $E$ 和 $H$ 的大小成比例：$\sqrt{ \varepsilon }E=\sqrt{ \mu }H$，或 $E=uB$.
-- 电磁波在介质中传播的速度为 $u$，在真空中传播的速度为 $c$： $u=\frac{1}{\sqrt{ \varepsilon \mu }}, \qquad c=\frac{1}{\sqrt{ \varepsilon_{0}\mu_{0} }}=2.9979\times10^{8}m/s$
+- 电磁波在介质中传播的速度为 $u$，在真空中传播的速度为 $c$：
+  ```math
+  u=\frac{1}{\sqrt{ \varepsilon \mu }}, \qquad c=\frac{1}{\sqrt{ \varepsilon_{0}\mu_{0} }}=2.9979\times10^{8}m/s
+  ```
 
 ### 10.2 电磁波的能量
 

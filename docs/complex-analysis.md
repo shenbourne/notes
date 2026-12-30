@@ -485,9 +485,9 @@ c_{n}=\frac{1}{2\pi i}\oint_{C} \frac{f(z)}{(z-\alpha)^{n+1}}\mathrm{d}z
 
 | 柯西-古萨基本定理（$C$ 内部解析）                                                                                     | 柯西积分公式（对于一级奇点）                                                                          |
 | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| $\oint_{C}f(z)\mathrm{d}z=0$                                                                          | $\oint_{C} \frac{f(z)}{z-\alpha}\mathrm{d}z=2\pi if(\alpha)$                          |
+| $$\oint_{C}f(z)\mathrm{d}z=0$$                                                                          | $$\oint_{C} \frac{f(z)}{z-\alpha}\mathrm{d}z=2\pi if(\alpha)$$                          |
 | **明星公式（$C$ 为环绕 $\alpha$ 的环路）**                                                                          | **高阶导数公式（对于 $m$ 级极点）**                                                                  |
-| $\oint _{C} \frac{1}{(z-\alpha)^{n}}\mathrm{d}z=\begin{cases}2\pi i, & n=1 \\0, & n\neq 1\end{cases}$ | $\oint_{C} \frac{f(z)}{(z-\alpha)^{n+1}}\mathrm{d}z=\frac{2\pi i}{n!}f^{(n)}(\alpha)$ |
+| $$\oint _{C} \frac{1}{(z-\alpha)^{n}}\mathrm{d}z=\begin{cases}2\pi i, & n=1 \\0, & n\neq 1\end{cases}$$ | $$\oint_{C} \frac{f(z)}{(z-\alpha)^{n+1}}\mathrm{d}z=\frac{2\pi i}{n!}f^{(n)}(\alpha)$$ |
 | **符合闭路定理：如果 $C$ 内有多个奇点，**                                                                               | **等于环绕每个奇点的环路积分相加**                                                                     |
 
 ### 7.3 实函数中的应用
@@ -609,9 +609,9 @@ f(z)=\frac{az+b}{cz+d} \quad \left( \left| \begin{matrix}a&b\\c&d\end{matrix} \r
 
 | 将上半平面→单位圆，且 $\alpha$ 映射为原点                                                                                    | 分式线性映射的通式为                                              |
 | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| <img class="obsidian-image obsidian-image--table" src="https://cdn.jsdelivr.net/gh/shenbourne/Image-Hosting-Service@main/note/20261115-150623.png" alt="image.png" loading="lazy" style="max-width: min(100%, 305px); height: auto;" /> | $w=e^{i\theta} \cdot\frac{z-\alpha}{z-\bar{\alpha}}$  |
+| <img class="obsidian-image obsidian-image--table" src="https://cdn.jsdelivr.net/gh/shenbourne/Image-Hosting-Service@main/note/20261115-150623.png" alt="image.png" loading="lazy" style="max-width: min(100%, 305px); height: auto;" /> | $$w=e^{i\theta} \cdot\frac{z-\alpha}{z-\bar{\alpha}}$$  |
 | **将单位圆→单位圆，且 $\alpha$ 映射为原点**                                                                                 | **分式线性映射的通式为**                                          |
-| <img class="obsidian-image obsidian-image--table" src="https://cdn.jsdelivr.net/gh/shenbourne/Image-Hosting-Service@main/note/20261115-150631.png" alt="image.png" loading="lazy" style="max-width: min(100%, 301px); height: auto;" /> | $w=e^{i\theta}\cdot \frac{z-\alpha}{1-\bar{\alpha}z}$ |
+| <img class="obsidian-image obsidian-image--table" src="https://cdn.jsdelivr.net/gh/shenbourne/Image-Hosting-Service@main/note/20261115-150631.png" alt="image.png" loading="lazy" style="max-width: min(100%, 301px); height: auto;" /> | $$w=e^{i\theta}\cdot \frac{z-\alpha}{1-\bar{\alpha}z}$$ |
 
 ### 8.3 其他初等函数的映射
 
@@ -720,24 +720,42 @@ u(t)=\int_{-\infty}^{t}\delta(t)\mathrm{d}t=\begin{cases}0, &t<0 \\ 1,  & t>0\en
 
 **常见的 Fourier 变换**
 
-| $\quad \quad \quad \quad \quad \quad f(t)\quad \quad \quad \quad \quad \quad$ | $\quad \quad \quad \quad \quad \quad \hat{f}(\omega)\quad \quad \quad \quad \quad \quad$ |
+| $$\quad  \quad  \quad \quad  \quad  \quad f(t)\quad  \quad  \quad \quad  \quad  \quad$$ | $$\quad  \quad  \quad \quad  \quad  \quad \hat{f}(\omega)\quad  \quad  \quad \quad  \quad  \quad$$ |
 | :--------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------: |
-|                                      $\delta(t)$                                       |                                                $1$                                                |
-|                                          $1$                                           |                                       $2\pi\delta(\omega)$                                        |
-|                                         $u(t)$                                         |                              $\dfrac{1}{j\omega}+\pi\delta(\omega)$                               |
-|                                    $\cos\omega_0 t$                                    |                 $\pi\left[\delta(\omega+\omega_0)+\delta(\omega-\omega_0)\right]$                 |
-|                                    $\sin\omega_0 t$                                    |                $j\pi\left[\delta(\omega+\omega_0)-\delta(\omega-\omega_0)\right]$                 |
+|                                      $$\delta(t)$$                                       |                                                $$1$$                                                |
+|                                          $$1$$                                           |                                       $$2\pi\delta(\omega)$$                                        |
+|                                         $$u(t)$$                                         |                              $$\dfrac{1}{j\omega}+\pi\delta(\omega)$$                               |
+|                                    $$\cos\omega_0 t$$                                    |                 $$\pi\left[\delta(\omega+\omega_0)+\delta(\omega-\omega_0)\right]$$                 |
+|                                    $$\sin\omega_0 t$$                                    |                $$j\pi\left[\delta(\omega+\omega_0)-\delta(\omega-\omega_0)\right]$$                 |
 
 ### 9.2 Fourier 变换的性质
 
 **Fourier 变换的性质**
 
-- 线性性质 $\mathcal{F}[\alpha f+\beta g](t)=[\alpha \hat{f}+\beta \hat{g}](\omega), \qquad \mathcal{F}^{-1}[\alpha \hat{f}+\beta \hat{g}](\omega)=[\alpha f+\beta g](t)$
-- 位移性质 $\mathcal{F}[f](t-t_{0})=e^{-j\omega t_{0}}\hat{f}(\omega), \qquad \mathcal{F}[e^{j\omega t_{0}}f](t)=\hat{f}(\omega-\omega_{0})$
-- 相似性质 $\mathcal{F}[f](at)=\frac{1}{|a|}\hat{f}\left( \frac{\omega}{a} \right)$
-- 微分性质 $\mathcal{F}\left[ \frac{ \mathrm{d} }{ \mathrm{d} t }f(t) \right] =j\omega \hat{f}(\omega), \qquad \mathcal{F}[t f(t)]=j\cdot \frac{ \mathrm{d} }{ \mathrm{d} \omega }\hat{f}(\omega)$
-- 积分性质 $\mathcal{F}\left[ \int_{-\infty}^{t}f(t)\mathrm{d}t \right] =\frac{1}{j\omega}\hat{f}(\omega), \qquad \mathcal{F}\left[ \frac{1}{t}f(t) \right]= \frac{1}{j}\int_{-\infty}^{\omega}\hat{f}(\omega)\mathrm{d}\omega$
-- 对偶性质 $\mathcal{F}\left[ \hat{f}(t) \right] =2\pi f(-\omega)$
+- 线性性质
+  ```math
+  \mathcal{F}[\alpha f+\beta g](t)=[\alpha \hat{f}+\beta \hat{g}](\omega),  \qquad \mathcal{F}^{-1}[\alpha \hat{f}+\beta \hat{g}](\omega)=[\alpha f+\beta g](t)
+  ```
+- 位移性质
+  ```math
+  \mathcal{F}[f](t-t_{0})=e^{-j\omega t_{0}}\hat{f}(\omega), \qquad \mathcal{F}[e^{j\omega t_{0}}f](t)=\hat{f}(\omega-\omega_{0})
+  ```
+- 相似性质
+  ```math
+  \mathcal{F}[f](at)=\frac{1}{|a|}\hat{f}\left( \frac{\omega}{a} \right)
+  ```
+- 微分性质
+  ```math
+  \mathcal{F}\left[ \frac{ \mathrm{d}  }{ \mathrm{d} t }f(t) \right] =j\omega \hat{f}(\omega), \qquad \mathcal{F}[t f(t)]=j\cdot \frac{ \mathrm{d}  }{ \mathrm{d} \omega }\hat{f}(\omega)
+  ```
+- 积分性质
+  ```math
+  \mathcal{F}\left[ \int_{-\infty}^{t}f(t)\mathrm{d}t \right] =\frac{1}{j\omega}\hat{f}(\omega), \qquad \mathcal{F}\left[ \frac{1}{t}f(t) \right]= \frac{1}{j}\int_{-\infty}^{\omega}\hat{f}(\omega)\mathrm{d}\omega
+  ```
+- 对偶性质
+  ```math
+  \mathcal{F}\left[ \hat{f}(t) \right] =2\pi f(-\omega)
+  ```
 ### 9.3 卷积
 
 **卷积的性质**
@@ -794,23 +812,41 @@ Laplace 变换要求函数 $f(t)$ 在 $t\geq0$ 上有定义，且在一定范围
 
 **常见的 Laplace 变换**
 
-| $\quad \quad \quad \quad \quad \quad f(t)\quad \quad \quad \quad \quad \quad$ | $\quad \quad \quad \quad \quad \quad \hat{f}(s)\quad \quad \quad \quad \quad \quad$ |
+| $$\quad  \quad  \quad \quad  \quad  \quad f(t)\quad  \quad  \quad \quad  \quad  \quad$$ | $$\quad  \quad  \quad \quad  \quad  \quad \hat{f}(s)\quad  \quad  \quad \quad  \quad  \quad$$ |
 | :----------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------: |
-|                                       $\delta(t)$                                        |                                             $1$                                              |
-|                                   $1 \text{ 或 } u(t)$                                    |                                        $\dfrac{1}{s}$                                        |
-|                                         $e^{at}$                                         |                                       $\dfrac{1}{s-a}$                                       |
-|                                          $t^m$                                           |                                    $\dfrac{m!}{s^{m+1}}$                                     |
-|                                        $\cos at$                                         |                                     $\dfrac{s}{s^2+a^2}$                                     |
-|                                        $\sin at$                                         |                                     $\dfrac{a}{s^2+a^2}$                                     |
+|                                       $$\delta(t)$$                                        |                                             $$1$$                                              |
+|                                   $$1 \text{ 或 } u(t)$$                                    |                                        $$\dfrac{1}{s}$$                                        |
+|                                         $$e^{at}$$                                         |                                       $$\dfrac{1}{s-a}$$                                       |
+|                                          $$t^m$$                                           |                                    $$\dfrac{m!}{s^{m+1}}$$                                     |
+|                                        $$\cos at$$                                         |                                     $$\dfrac{s}{s^2+a^2}$$                                     |
+|                                        $$\sin at$$                                         |                                     $$\dfrac{a}{s^2+a^2}$$                                     |
 
 ### 10.2 Laplace 变换的性质
 
-- 线性性质 $\mathcal{L}[\alpha f+\beta g](t)=[\alpha \hat{f}+\beta \hat{g}](s), \qquad \mathcal{L}^{-1}[\alpha \hat{f}+\beta \hat{g}](s)=[\alpha f+\beta g](t)$
-- 位移性质 $\mathcal{L}[f](t-a)=e^{-as}\hat{f}(s)\ (f(t)=0,\forall t<0), \qquad \mathcal{L}[e^{at}f](t)=\hat{f}(s-a)$
-- 相似性质 $\mathcal{L}[f](at)=\frac{1}{a}\hat{f}\left( \frac{s}{a} \right) \ (a>0)$
-- 微分形式 $\begin{array}{l}\displaystyle\mathcal{L}\left[ \frac{ \mathrm{d} }{ \mathrm{d} t }f(t) \right] =s\hat{f}(s)-f(0), \qquad \mathcal{L}[tf(t)]=-\frac{ \mathrm{d} }{ \mathrm{d} s }\hat{f}(s) \\ \displaystyle\mathcal{L}\left[ \frac{ \mathrm{d} ^{2} }{ \mathrm{d} t^{2} }f(t) \right] =s^{2}\hat{f}(s)-sf(0)-\frac{ \mathrm{d} }{ \mathrm{d} t}f(0) \\ \displaystyle\mathcal{L}\left[ \frac{ \mathrm{d} ^{n} }{ \mathrm{d} t^{n} } f(t)\right]=s^{n}\hat{f}(s)-s^{n-1}f(0)-s^{n-2}\frac{ \mathrm{d} }{ \mathrm{d} t }f(0)-\dots-\frac{ \mathrm{d} ^{n-1} }{ \mathrm{d}t ^{n-1} }f(0) \end{array}$
-- 积分性质 $\mathcal{L}\left[ \int_{0}^{t}f(t)\mathrm{d}t \right]=\frac{1}{s}\hat{f}(s), \qquad \mathcal{L}\left[ \frac{1}{t}f(t) \right] =\int_{s}^{+\infty}\hat{f}(s)\mathrm{d}s$
-- 卷积性质 $\mathcal{L}[f*g](t)=[\hat{f}\cdot \hat{g}](s)$
+- 线性性质
+  ```math
+  \mathcal{L}[\alpha f+\beta g](t)=[\alpha \hat{f}+\beta \hat{g}](s), \qquad \mathcal{L}^{-1}[\alpha \hat{f}+\beta \hat{g}](s)=[\alpha f+\beta g](t)
+  ```
+- 位移性质
+  ```math
+  \mathcal{L}[f](t-a)=e^{-as}\hat{f}(s)\ (f(t)=0,\forall t<0),  \qquad \mathcal{L}[e^{at}f](t)=\hat{f}(s-a)
+  ```
+- 相似性质
+  ```math
+  \mathcal{L}[f](at)=\frac{1}{a}\hat{f}\left( \frac{s}{a} \right) \ (a>0)
+  ```
+- 微分形式
+  ```math
+  \begin{array}{l}\displaystyle\mathcal{L}\left[ \frac{ \mathrm{d}  }{ \mathrm{d} t }f(t) \right] =s\hat{f}(s)-f(0),  \qquad \mathcal{L}[tf(t)]=-\frac{ \mathrm{d}  }{ \mathrm{d} s }\hat{f}(s) \\ \displaystyle\mathcal{L}\left[ \frac{ \mathrm{d} ^{2} }{ \mathrm{d} t^{2} }f(t) \right] =s^{2}\hat{f}(s)-sf(0)-\frac{ \mathrm{d}  }{ \mathrm{d}  t}f(0) \\ \displaystyle\mathcal{L}\left[ \frac{ \mathrm{d} ^{n} }{ \mathrm{d} t^{n} } f(t)\right]=s^{n}\hat{f}(s)-s^{n-1}f(0)-s^{n-2}\frac{ \mathrm{d}  }{ \mathrm{d} t }f(0)-\dots-\frac{ \mathrm{d} ^{n-1} }{ \mathrm{d}t ^{n-1} }f(0) \end{array}
+  ```
+- 积分性质
+  ```math
+  \mathcal{L}\left[ \int_{0}^{t}f(t)\mathrm{d}t \right]=\frac{1}{s}\hat{f}(s), \qquad \mathcal{L}\left[ \frac{1}{t}f(t) \right] =\int_{s}^{+\infty}\hat{f}(s)\mathrm{d}s
+  ```
+- 卷积性质
+  ```math
+  \mathcal{L}[f*g](t)=[\hat{f}\cdot \hat{g}](s)
+  ```
 
 ### 10.3 Laplace 逆变换
 
@@ -850,6 +886,15 @@ D -left-> C : 拉普拉斯逆变换
 
 主要利用 Laplace 变换的微分和积分性质求解
 
-- 微分性质  $\begin{array}{l}\displaystyle\mathcal{L}\left[ \frac{ \mathrm{d} }{ \mathrm{d} t }f(t) \right] =s\hat{f}(s)-f(0), \qquad \mathcal{L}[tf(t)]=-\frac{ \mathrm{d} }{ \mathrm{d} s }\hat{f}(s) \\ \displaystyle\mathcal{L}\left[ \frac{ \mathrm{d} ^{2} }{ \mathrm{d} t^{2} }f(t) \right] =s^{2}\hat{f}(s)-sf(0)-\frac{ \mathrm{d} }{ \mathrm{d} t}f(0) \\ \displaystyle\mathcal{L}\left[ \frac{ \mathrm{d} ^{n} }{ \mathrm{d} t^{n} } f(t)\right]=s^{n}\hat{f}(s)-s^{n-1}f(0)-s^{n-2}\frac{ \mathrm{d} }{ \mathrm{d} t }f(0)-\dots-\frac{ \mathrm{d} ^{n-1} }{ \mathrm{d}t ^{n-1} }f(0) \end{array}$
-- 积分性质 $\mathcal{L}\left[ \int_{0}^{t}f(t)\mathrm{d}t \right]=\frac{1}{s}\hat{f}(s), \qquad \mathcal{L}\left[ \frac{1}{t}f(t) \right] =\int_{s}^{+\infty}\hat{f}(s)\mathrm{d}s$
-- 卷积性质 $\mathcal{L}[f*g](t)=[\hat{f}\cdot \hat{g}](s)$
+- 微分性质
+  ```math
+  \begin{array}{l}\displaystyle\mathcal{L}\left[ \frac{ \mathrm{d}  }{ \mathrm{d} t }f(t) \right] =s\hat{f}(s)-f(0),  \qquad \mathcal{L}[tf(t)]=-\frac{ \mathrm{d}  }{ \mathrm{d} s }\hat{f}(s) \\ \displaystyle\mathcal{L}\left[ \frac{ \mathrm{d} ^{2} }{ \mathrm{d} t^{2} }f(t) \right] =s^{2}\hat{f}(s)-sf(0)-\frac{ \mathrm{d}  }{ \mathrm{d}  t}f(0) \\ \displaystyle\mathcal{L}\left[ \frac{ \mathrm{d} ^{n} }{ \mathrm{d} t^{n} } f(t)\right]=s^{n}\hat{f}(s)-s^{n-1}f(0)-s^{n-2}\frac{ \mathrm{d}  }{ \mathrm{d} t }f(0)-\dots-\frac{ \mathrm{d} ^{n-1} }{ \mathrm{d}t ^{n-1} }f(0) \end{array}
+  ```
+- 积分性质
+  ```math
+  \mathcal{L}\left[ \int_{0}^{t}f(t)\mathrm{d}t \right]=\frac{1}{s}\hat{f}(s), \qquad \mathcal{L}\left[ \frac{1}{t}f(t) \right] =\int_{s}^{+\infty}\hat{f}(s)\mathrm{d}s
+  ```
+- 卷积性质
+  ```math
+  \mathcal{L}[f*g](t)=[\hat{f}\cdot \hat{g}](s)
+  ```

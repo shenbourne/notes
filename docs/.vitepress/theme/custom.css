@@ -38,9 +38,26 @@
 
 .vp-doc table {
   display: block;
+  width: fit-content;
   max-width: 100%;
   overflow-x: auto;
-  margin: 1rem 0 1.5rem;
+  margin: 1rem auto 1.5rem;
+}
+
+.vp-doc table th,
+.vp-doc table td {
+  text-align: center !important;
+  vertical-align: middle;
+  padding: 0.5rem 0.8rem;
+}
+
+.vp-doc table th {
+  white-space: nowrap;
+}
+
+.vp-doc table .katex-display {
+  margin: 0.25em 0;
+  padding: 0.1em 0;
 }
 
 .vp-doc .custom-block {

@@ -59,9 +59,15 @@ title: "《数学分析进阶》复习笔记"
 
 非齐次方程：形如 $\displaystyle \frac{dy}{dx}=p(x)y+q(x).$
 
-- 一阶线性方程通解 $y=e^{\displaystyle\int p(x)dx}\left( \int q(x) e^{-\displaystyle \int p(x)dx}dx+\bar{\mathbb{C}}\right)$
+- 一阶线性方程通解
+  ```math
+  y=e^{\displaystyle\int p(x)dx}\left( \int q(x) e^{-\displaystyle \int p(x)dx}dx+\bar{\mathbb{C}}\right)
+  ```
 
-- 变上限积分形式$y=e^{\displaystyle\int_{x_{0}}^{x} p(t)dt}\left( \int_{x_{0}}^{x} q(s) e^{-\displaystyle \int_{x_{0}}^{s} p(t)dt}ds+\bar{\mathbb{C}}\right)$
+- 变上限积分形式
+  ```math
+  y=e^{\displaystyle\int_{x_{0}}^{x} p(t)dt}\left( \int_{x_{0}}^{x} q(s) e^{-\displaystyle \int_{x_{0}}^{s} p(t)dt}ds+\bar{\mathbb{C}}\right)
+  ```
 
 ### 22.3 伯努利方程
 
@@ -79,23 +85,29 @@ y^{1-\lambda}=e^{\displaystyle-\int (1-\lambda)p(x)dx}\left( \int (1-\lambda)q(x
 
 |                        特征根情况                         |                                   方程通解                                    |
 | :--------------------------------------------------: | :-----------------------------------------------------------------------: |
-| $△>0,\ \lambda_{1}\neq \lambda_{2} \quad \quad$ |    $y=\mathbb{C}_{1}e^{\lambda_{1}x}+\mathbb{C}_{2}e^{\lambda_{2}x}$    |
-|      $△=0,\ \lambda_{1}=\lambda_{2}=\lambda$       |            $y=e^{\lambda x}(\mathbb{C}_{1}+\mathbb{C}_2 x)$             |
-|       $△<0,\ \lambda=\alpha\pm i\beta$        | $y=e^{\alpha x}(\mathbb{C}_{1}\cos \beta x+\mathbb{C}_{2}\sin \beta x)$ |
+| $$△>0,\ \lambda_{1}\neq \lambda_{2} \quad  \quad$$ |    $$y=\mathbb{C}_{1}e^{\lambda_{1}x}+\mathbb{C}_{2}e^{\lambda_{2}x}$$    |
+|      $$△=0,\ \lambda_{1}=\lambda_{2}=\lambda$$       |            $$y=e^{\lambda x}(\mathbb{C}_{1}+\mathbb{C}_2 x)$$             |
+|       $$△<0,\ \lambda=\alpha\pm i\beta$$        | $$y=e^{\alpha x}(\mathbb{C}_{1}\cos \beta x+\mathbb{C}_{2}\sin \beta x)$$ |
 
 二阶常系数线性微分方程：$\displaystyle y''+py'+qy=f(x)$
 
 |                                                                                     $f(x)$对应特解形式                                                                                      |                                                                                   注释                                                                                    |
 | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-|                                              $\begin{matrix} f(x)=P_{m}(x)e^{\mu x} \\ \\ y^{*}=x^{k}e^{\mu x}Q_{m}(x) \end{matrix}$                                              |                              $其中 k=\left\{ \begin{matrix} 0,& \mu 不是特征根 \\ 1,& \mu 是1重特征根 \\ 2,& \mu 是2重特征根\end{matrix} \right.$                              |
-| $\begin{matrix} f(x)=e^{\alpha x}\left( P_{m}(x)\cos \beta x+P_{l}(x)\sin \beta x \right) \\ \\ y^{*}=x^{k}e^{\alpha x}(A_{s}(x)\cos \beta x+B_{s}(x)\sin \beta x) \end{matrix}$ | $\begin{matrix}\\ \\ \\\end{matrix}其中s=\max \{m,l\},\ k=\left\{ \begin{matrix} 0,& \alpha \pm i\beta 不是特征根 \\ 1,& \alpha \pm i\beta 是特征根\end{matrix} \right.$ |
+|                                              $$\begin{matrix} f(x)=P_{m}(x)e^{\mu x} \\ \\   y^{*}=x^{k}e^{\mu x}Q_{m}(x) \end{matrix}$$                                              |                              $$其中 k=\left\{ \begin{matrix}  0,& \mu 不是特征根 \\  1,& \mu 是1重特征根 \\  2,& \mu 是2重特征根\end{matrix} \right.$$                              |
+| $$\begin{matrix} f(x)=e^{\alpha x}\left( P_{m}(x)\cos \beta x+P_{l}(x)\sin \beta x \right) \\ \\   y^{*}=x^{k}e^{\alpha x}(A_{s}(x)\cos \beta x+B_{s}(x)\sin \beta x) \end{matrix}$$ | $$\begin{matrix}\\ \\ \\\end{matrix}其中s=\max \{m,l\},\ k=\left\{ \begin{matrix}  0,& \alpha \pm i\beta 不是特征根  \\ 1,& \alpha \pm i\beta 是特征根\end{matrix} \right.$$ |
 
 ### 22.5 二阶齐次线性方程-降阶法
 
 若二阶齐次线性方程 $\displaystyle y''+p(x)y'+q(x)y=0$ 的一个特解 $y_{1} \neq0$，
 
-则可通过刘维尔公式得到另一个特解$\displaystyle y_{2}=y_{1}\int \frac{1}{y_{1}^{2}}e^{\displaystyle-\int p(x)dx}dx,$
-以及原方程通解$y=y_{1}\left( \mathbb{C}_{1}+\mathbb{C}_{2}\int \frac{1}{y_{1}^{2}}e^{\displaystyle-\int p(x)dx}dx \right).$
+则可通过刘维尔公式得到另一个特解
+```math
+\displaystyle y_{2}=y_{1}\int \frac{1}{y_{1}^{2}}e^{\displaystyle-\int p(x)dx}dx,
+```
+以及原方程通解
+```math
+y=y_{1}\left( \mathbb{C}_{1}+\mathbb{C}_{2}\int \frac{1}{y_{1}^{2}}e^{\displaystyle-\int p(x)dx}dx  \right).
+```
 考虑一些特殊情况的特解 $\displaystyle y''+p(x)y'+q(x)y=0$ .
 
 （1）若 $p(x)+xq(x)=0$，则 $y_{1}=x$.
@@ -143,21 +155,21 @@ f(x)\sim \sum_{n=1}^{\infty}b_{n}\sin  \frac{n\pi x}{l}\mathrm{d}x \quad 正弦�
 
 将 $\displaystyle\hat {f} (\omega) = \int_ {- \infty} ^ {+ \infty} f (t) \mathrm {e} ^ {- \mathrm {i} \omega t} \mathrm {d} t$ 称为 $f$ 的 <font color="#ff0000">Fourier 变换（或像函数）</font> ，记为 $\mathcal F[f]$，即
  
- ```math
- \mathcal F [ f ] (\omega) = \hat {f} (\omega) = \int_ {- \infty} ^ {+ \infty} f (x) e ^ {- i \omega x} d x,
- ```
+```math
+\mathcal F [ f ] (\omega) = \hat {f} (\omega) = \int_ {- \infty} ^ {+ \infty} f (x) e ^ {- i \omega x} d x,
+```
  
  将 $\displaystyle\frac {1}{2 \pi} \int_ {- \infty} ^ {+ \infty} \hat {f} (\omega) {\mathrm {e} ^ {\mathrm {i} \omega x}} \mathrm {d} \omega$ 称为 $f$ 的 <font color="#ff0000">Fourier 逆变换（或像原函数）</font> ，记为 $\mathcal F^{-1}[\hat{f}]$，即
  
- ```math
- \mathcal F ^ {- 1} [ \hat {f} ] (x) = f(x)= \frac {1}{2 \pi} \int_ {- \infty} ^ {+ \infty} \hat {f} (\omega) e ^ {i \omega x} d \omega .
- ```
+```math
+\mathcal F ^ {- 1} [ \hat {f} ] (x) = f(x)= \frac {1}{2 \pi} \int_ {- \infty} ^ {+ \infty} \hat {f} (\omega) e ^ {i \omega x} d \omega .
+```
 
 将 $\mathcal F^{-1}[\hat{f}]$ 称为 $f$ 的 <font color="#ff0000">Fourier 积分</font>，即
 
- ```math
- f (x) \sim \frac {1}{2 \pi} \int_ {- \infty} ^ {+ \infty} \left[ \int_ {- \infty} ^ {+ \infty} f (t) e ^ {- i \omega t} d t \right] e ^ {i \omega x} d \omega = \frac {1}{2 \pi} \int_ {- \infty} ^ {+ \infty} d \omega \int_ {- \infty} ^ {+ \infty} f (t) e ^ {i \omega (x - t)} d t
- ```
+```math
+f (x) \sim \frac {1}{2 \pi} \int_ {- \infty} ^ {+ \infty} \left[ \int_ {- \infty} ^ {+ \infty} f (t) e ^ {- i \omega t} d t \right] e ^ {i \omega x} d \omega = \frac {1}{2 \pi} \int_ {- \infty} ^ {+ \infty} d \omega \int_ {- \infty} ^ {+ \infty} f (t) e ^ {i \omega (x - t)} d t
+```
  
   
 
@@ -176,13 +188,13 @@ f(x)\sim \sum_{n=1}^{\infty}b_{n}\sin  \frac{n\pi x}{l}\mathrm{d}x \quad 正弦�
 
 设 $f(x)$ 在 $(- \infty, +\infty)$ 上连续且满足定理的条件，则将 $f$ 的 Fourier 积分的实部和虚部分开，可以得到 $f$ 的 <font color="#ff0000">Fourier 积分的三角形式</font>：
 
- ```math
- f (x) = \frac {1}{\pi} \int_ {0} ^ {+ \infty} d \omega \int_ {- \infty} ^ {+ \infty} f (t) \cos \omega (x - t) d t.
- ```
+```math
+f (x) = \frac {1}{\pi} \int_ {0} ^ {+ \infty} d \omega \int_ {- \infty} ^ {+ \infty} f (t) \cos \omega (x - t) d t.
+```
 
 | Fourier 余弦变换                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Fourier 正弦变换                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 当 $f(x)$ 本身是偶函数时，其 Fourier 积分的三角形式又可化成 $f (x) = \frac {2}{\pi} \int_ {0} ^ {+ \infty} \left[ \int_ {0} ^ {+ \infty} f (t) \cos \omega t d t \right] \cos \omega x d \omega .$ 它可以看成是由 Fourier 余弦变换 $\displaystyle \mathcal F _ {c} [ f ] = \hat {f} _ {c} (\omega) = \int_ {0} ^ {+ \infty} f (x) \cos \omega x d x$ 及其逆变换 $\displaystyle \mathcal F _ {c} ^ {- 1} [ \hat {f} _ {c} ] = \frac {2}{\pi} \int_ {0} ^ {+ \infty} \hat {f} _ {c} (\omega) \cos \omega x d \omega$ 复合而成. | 当 $f(x)$ 本身是奇函数时，其 Fourier 积分的三角形式又可化成 $f (x) = \frac {2}{\pi} \int_ {0} ^ {+ \infty} \left[ \int_ {0} ^ {+ \infty} f (t) \sin \omega t d t \right] \sin \omega x d \omega$ 它可以看成是由 Fourier 正弦变换 $\displaystyle \mathcal F _ {s} [ f ] = \hat {f} _ {s} (\omega) = \int_ {0} ^ {+ \infty} f (x) \sin \omega x d x$ 及其逆变换 $\displaystyle \mathcal F _ {s} ^ {- 1} [ \hat {f} _ {s} ] = \frac {2}{\pi} \int_ {0} ^ {+ \infty} \hat {f} _ {s} (\omega) \sin \omega x d \omega$ 复合而成. |
+| 当 $f(x)$ 本身是偶函数时，其 Fourier 积分的三角形式又可化成 $$f (x) = \frac {2}{\pi} \int_ {0} ^ {+ \infty} \left[ \int_ {0} ^ {+ \infty} f (t) \cos \omega t d t \right] \cos \omega x d \omega .$$ 它可以看成是由 Fourier 余弦变换 $\displaystyle \mathcal F _ {c} [ f ] = \hat {f} _ {c} (\omega) = \int_ {0} ^ {+ \infty} f (x) \cos \omega x d x$ 及其逆变换 $\displaystyle \mathcal F _ {c} ^ {- 1} [ \hat {f} _ {c} ] = \frac {2}{\pi} \int_ {0} ^ {+ \infty} \hat {f} _ {c} (\omega) \cos \omega x d \omega$ 复合而成. | 当 $f(x)$ 本身是奇函数时，其 Fourier 积分的三角形式又可化成 $$f (x) = \frac {2}{\pi} \int_ {0} ^ {+ \infty} \left[ \int_ {0} ^ {+ \infty} f (t) \sin \omega t d t \right] \sin \omega x d \omega$$ 它可以看成是由 Fourier 正弦变换 $\displaystyle \mathcal F _ {s} [ f ] = \hat {f} _ {s} (\omega) = \int_ {0} ^ {+ \infty} f (x) \sin \omega x d x$ 及其逆变换 $\displaystyle \mathcal F _ {s} ^ {- 1} [ \hat {f} _ {s} ] = \frac {2}{\pi} \int_ {0} ^ {+ \infty} \hat {f} _ {s} (\omega) \sin \omega x d \omega$ 复合而成. |
 
 ### 23.3 Fourier 变换的性质
 

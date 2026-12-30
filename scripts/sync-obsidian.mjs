@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createMarkdownRenderer } from 'vitepress';
+import MarkdownIt from 'markdown-it';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const DEFAULT_SOURCE_DIR = 'D:\\Users\\Obsidian\\Notebook\\学习笔记\\学习笔记';
@@ -387,6 +388,67 @@ function isTableRowPrefix(prefix) {
   return /^\s*(?:>\s*)?\|/.test(prefix);
 }
 
+const layoutParser = new MarkdownIt({ html: true });
+const containerPrefix = /^(?:[ \t]*(?:>[ \t]?|(?:[-+*]|\d{1,9}[.)])[ \t]+))*/;
+
+function displayMathLines(text, stash) {
+  const formulas = [];
+  const masked = text.replace(/(?<!\\)\$\$([\s\S]*?)(?<!\\)\$\$/g, (_, tex) => {
+    formulas.push(tex);
+    return `\uE000DISPLAY${formulas.length - 1}\uE001`;
+  });
+  const lines = masked.split('\n');
+  const contexts = lines.map(() => ({}));
+  for (const token of layoutParser.parse(masked, {})) {
+    if (!token.map) continue;
+    const [start, end] = token.map;
+    if (token.type === 'list_item_open' || token.type === 'blockquote_open') {
+      const prefix = lines[start].match(containerPrefix)[0];
+      const continuation = prefix.replace(/(?:[-+*]|\d{1,9}[.)])[ \t]+/g,
+        (marker) => ' '.repeat(marker.replace(/\t/g, '    ').length),
+      );
+      for (let index = start; index < end; index += 1) contexts[index].continuation = continuation;
+    } else if (token.type === 'table_open' || token.type === 'heading_open') {
+      for (let index = start; index < end; index += 1) contexts[index].inline = token.type;
+    }
+  }
+  return lines.flatMap((line, index) => {
+    const fragments = line.split(/\uE000DISPLAY(\d+)\uE001/g);
+    if (fragments.length === 1) return [line];
+    const { continuation = '', inline } = contexts[index];
+    const quoteDepth = (continuation.match(/>/g) ?? []).length;
+    const quotePrefix = new RegExp(`^(?:[ \\t]*>[ \\t]?){${quoteDepth}}`);
+    const cleanDisplayTex = (tex) => cleanTex(tex.split('\n').map((part, lineIndex) =>
+      quoteDepth && lineIndex > 0 ? part.replace(quotePrefix, '') : part,
+    ).join('\n').replace(/(?:\\[ \t]+)+\s*$/, ''));
+    if (inline) {
+      return [fragments.map((part, partIndex) => {
+        if (partIndex % 2 === 0) return part;
+        const tex = cleanDisplayTex(formulas[Number(part)]).replace(/\s*\n\s*/g, ' ');
+        return stash(`$$${inline === 'table_open' ? escapeMathPipesForTable(tex) : tex}$$`);
+      }).join('')];
+    }
+    const leading = fragments[0];
+    const structuralPrefix = leading.match(containerPrefix)[0];
+    const hasLeadingText = leading.slice(structuralPrefix.length).trim().length > 0;
+    const output = hasLeadingText ? [leading.trimEnd()] : [];
+    for (let partIndex = 1; partIndex < fragments.length; partIndex += 2) {
+      const tex = cleanDisplayTex(formulas[Number(fragments[partIndex])]);
+      const opening = partIndex === 1 && !hasLeadingText && structuralPrefix
+        ? structuralPrefix
+        : continuation;
+      output.push(stash([
+        `${opening}\`\`\`math`,
+        ...tex.split('\n').map((part) => continuation + part),
+        `${continuation}\`\`\``,
+      ].join('\n')));
+      const suffix = fragments[partIndex + 1].trim();
+      if (suffix) output.push(continuation + suffix);
+    }
+    return output;
+  }).join('\n');
+}
+
 function normalizeMath(text) {
   const stored = [];
   const stash = (value) => {
@@ -395,29 +457,7 @@ function normalizeMath(text) {
     return token;
   };
 
-  let result = text.replace(/\$\$([\s\S]*?)\$\$/g, (full, inner, offset, source) => {
-    const lineStart = source.lastIndexOf('\n', offset - 1) + 1;
-    const nextNewline = source.indexOf('\n', offset + full.length);
-    const lineEnd = nextNewline === -1 ? source.length : nextNewline;
-    const prefix = source.slice(lineStart, offset);
-    const suffix = source.slice(offset + full.length, lineEnd);
-    const isStandalone =
-      /^[ \t]*(?:>[ \t]*)*$/.test(prefix) &&
-      /^[ \t]*$/.test(suffix) &&
-      !isTableRowPrefix(prefix);
-    const cleaned = cleanTex(inner);
-    if (isStandalone) {
-      const fenceLines = cleaned.split('\n');
-      const bodyLines = fenceLines.map((line) => `${prefix}${line}`);
-      return stash(
-        `\`\`\`math\n${[...bodyLines, `${prefix}\`\`\``].join('\n')}`,
-      );
-    }
-    const singleLine = cleanInlineTex(inner).replace(/\s*\n\s*/g, ' ').trim();
-    const finalTex = isTableRowPrefix(prefix) ? escapeMathPipesForTable(singleLine) : singleLine;
-    return stash(`$${finalTex}$`);
-  });
-
+  let result = displayMathLines(text, stash);
   result = result.replace(/(?<!\\)\$([^$\n]+?)(?<!\\)\$/g, (full, inner, offset, source) => {
     if (!inner.trim()) return full;
     const lineStart = source.lastIndexOf('\n', offset - 1) + 1;
@@ -457,7 +497,7 @@ function transformWikilinks(text, currentEntry, slugForHeading) {
   });
 }
 
-function transformPlainLines(lines, currentEntry, slugForHeading) {
+function transformPlainLines(lines) {
   const output = [];
   for (let i = 0; i < lines.length; i += 1) {
     const line = lines[i];
@@ -474,7 +514,7 @@ function transformPlainLines(lines, currentEntry, slugForHeading) {
       let containerType = vpType;
       if (title.startsWith('定义')) containerType = 'definition';
       else if (title.startsWith('定理')) containerType = 'theorem';
-      const inner = transformPlainLines(bodyLines, currentEntry, slugForHeading)
+      const inner = transformPlainLines(bodyLines)
         .join('\n')
         .replace(/\n{3,}/g, '\n\n')
         .trim();
@@ -486,19 +526,20 @@ function transformPlainLines(lines, currentEntry, slugForHeading) {
     }
   }
 
-  let joined = output.join('\n').replace(/\n{3,}/g, '\n\n');
-  joined = transformWikilinks(joined, currentEntry, slugForHeading);
-  joined = normalizeMath(joined);
+  return output;
+}
+
+function normalizeLinks(text, slugForHeading) {
   const headingSlugs = new Map();
-  for (const line of joined.split('\n')) {
+  for (const line of text.split('\n')) {
     const match = line.match(/^#{1,6}\s+(.+?)\s*#*$/);
     if (!match) continue;
-    const plain = match[1].replace(/\$[^$]*\$/g, '').trim();
+    const plain = match[1].replace(/\$\$.*?\$\$|\$[^$]*\$/g, '').trim();
     const slug = slugForHeading(plain);
     headingSlugs.set(plain, slug);
     headingSlugs.set(match[1], slug);
   }
-  joined = joined.replace(/\]\(#([^)\s]+)\)/g, (full, rawHash) => {
+  return text.replace(/\]\(#([^)\s]+)\)/g, (full, rawHash) => {
     let decoded = rawHash.replace(/\+/g, ' ');
     try {
       decoded = decodeURIComponent(decoded);
@@ -508,7 +549,6 @@ function transformPlainLines(lines, currentEntry, slugForHeading) {
     const slug = headingSlugs.get(decoded);
     return slug ? `](#${encodeURI(slug).replace(/%23/g, '#')})` : full;
   });
-  return joined.split('\n');
 }
 
 export function transformNote(rawMarkdown, entry, slugForHeading) {
@@ -530,7 +570,11 @@ export function transformNote(rawMarkdown, entry, slugForHeading) {
     return token;
   });
 
-  const transformed = transformPlainLines(protectedText.split('\n'), entry, slugForHeading).join('\n');
+  const structured = transformPlainLines(protectedText.split('\n')).join('\n').replace(/\n{3,}/g, '\n\n');
+  const transformed = normalizeLinks(
+    normalizeMath(transformWikilinks(structured, entry, slugForHeading)),
+    slugForHeading,
+  );
   const restored = transformed
     .replace(/\uE000CODEBLOCK(\d+)\uE001/g, (_, i) => codeBlocks[Number(i)])
     .replace(/\uE000INLINECODE(\d+)\uE001/g, (_, i) => inlineCodes[Number(i)])

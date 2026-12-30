@@ -376,7 +376,9 @@ title: "《数学分析 II》复习笔记"
     ```
   - 例1：讨论无穷积分 $\displaystyle\int_{1}^{+\infty}\frac{{d}{x}}{{x}^{{p}}}$ 的敛散性
 
-    - $\int_ {1} ^ { {u}} \frac { {d x}}{ {x} ^ { {p}}} = \left\{ \begin{array}{l l} \frac {1}{1 - {p}} ( {u} ^ {1 - {p}} - 1),& {p} \neq 1, \\ \ln {u},& {p} = 1, \end{array} \right.(u>1), \quad \lim _ { {u} \to + \infty} \int_ {1} ^ { {u}} \frac { {d x}}{ {x} ^ { {P}}} = \left\{ \begin{array}{l l} \frac {1}{ {p} - 1}, & {p} > 1, \\ + \infty , & {p} \leqslant 1. \end{array} \right.$
+    - ```math
+      \int_ {1} ^ { {u}}  \frac { {d x}}{ {x} ^ { {p}}} = \left\{ \begin{array}{l l} \frac {1}{1 -  {p}} ( {u} ^ {1 -  {p}} - 1),&  {p} \neq 1, \\ \ln  {u},&  {p} = 1, \end{array} \right.(u>1), \quad \lim _ { {u} \to + \infty} \int_ {1} ^ { {u}} \frac { {d x}}{ {x} ^ { {P}}} = \left\{ \begin{array}{l l} \frac {1}{ {p} - 1}, &  {p} > 1, \\ + \infty , &  {p} \leqslant 1. \end{array} \right.
+      ```
 - 暇积分
   - 设函数 $f$ 定义在区间 $(a，b]$ 上，在点 $a$ 的任一右邻域上无界，但在任何内闭区间 $[u, b] \subset (a, b]$ 上有界且可积. 如果存在极限$\displaystyle\lim _ {u \rightarrow a ^ {+}} \int_ {u} ^ {b} f (x) d x = J,$ 则称此极限 $J$ 为无界函数 $f$ 在 $(a, b]$ 上的反常积分(又称瑕积分)，记作
 

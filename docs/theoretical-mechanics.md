@@ -33,7 +33,10 @@ title: "「理论力学」复习笔记"
 - 力系的主矢就是所有力的矢量和
 - 力系的主矩就是所有力对简化中心之矩的矢量和
 
-**基本力系**：作用在刚体上的任何力系都可简化为由一个力和一个力偶组成的新力系。$\left\{ F_{1},F_{2},\dots ,F_{n} \right\}\iff \left\{ F_{R},M_{O} \right\}$ 
+**基本力系**：作用在刚体上的任何力系都可简化为由一个力和一个力偶组成的新力系。
+```math
+\left\{ F_{1},F_{2},\dots ,F_{n} \right\}\iff \left\{ F_{R},M_{O} \right\}
+```
 
 - 对于平面力系，必定可以简化为至多一个主矢 $\left\{ F_{R} \right\}$ 或一个主矩 $\left\{ F_{O} \right\}$ 组成的新力系。
 
@@ -77,9 +80,18 @@ title: "「理论力学」复习笔记"
 
 **平面力系的简化和平衡条件**（平面汇交力系、平面力偶力系、平面任意力系）
 
-- 平面汇交力系：平面力系中各力作用点汇交于一点。平衡条件：合力为零 $\sum_{i}^{}F_{i}=0 \implies \sum_{i}^{}F_{ix}=0且\sum_{i}^{}F_{iy}=0$
-- 平面力偶力系：作用在刚体上多个力偶组成的系统。平衡条件：合力偶矩为零 $\sum_{i}^{}M_{i}=0$
-- 平面任意力系：所有力的作用线都位于同一平面，包含任意分布的力和力偶。平衡条件：  $\sum_{i}^{}F_{ix}=0,\ \sum_{i}^{}F_{iy}=0,\ \sum_{i}^{}M_{i}=0$
+- 平面汇交力系：平面力系中各力作用点汇交于一点。平衡条件：合力为零
+  ```math
+  \sum_{i}^{}F_{i}=0 \implies \sum_{i}^{}F_{ix}=0且\sum_{i}^{}F_{iy}=0
+  ```
+- 平面力偶力系：作用在刚体上多个力偶组成的系统。平衡条件：合力偶矩为零
+  ```math
+  \sum_{i}^{}M_{i}=0
+  ```
+- 平面任意力系：所有力的作用线都位于同一平面，包含任意分布的力和力偶。平衡条件：
+  ```math
+  \sum_{i}^{}F_{ix}=0,\ \sum_{i}^{}F_{iy}=0,\ \sum_{i}^{}M_{i}=0
+  ```
 
 **空间力系**：空间任意力系向任意点 $O$ 可以化简为作用在 $O$ 点的一个力 $F_{R}$ 和作用在刚体上的一个力偶 $M_{O}$
 
@@ -243,7 +255,7 @@ v=\omega R, \quad  \quad a_{\tau}=\beta R, \quad  \quad a_{n}=\omega^{2}R=\frac{
 
 ```math
 \vec{a}=\vec{a}_{f}+2\vec{\omega}_{f}\times \vec{v}'+\vec{\omega}_{f}\times(\vec{\omega}_{f}\times \vec{r}')+\vec{\beta}_{f}\times \vec{r}'+\vec{a}'
-``` 
+```
 下面对于所得速度和加速度式进行分析：
 #### （一）速度分析
 
@@ -267,8 +279,15 @@ v=\omega R, \quad  \quad a_{\tau}=\beta R, \quad  \quad a_{n}=\omega^{2}R=\frac{
 
 **牵连加速度** $\vec{a}_{e}$ = 平动加速度 $\vec{a}_{f}$ + 离心加速度 $\vec{a}_{r}^{n}$ + 欧拉加速度 $\vec{a}_{r}^{\tau}$ .
  
-- 当牵连运动是平动的情况：此时只有 $\Sigma'$ 平动引发的平动加速度， $\vec{a}=\vec{a}_{f}+\vec{a}'$
-- 当牵连运动是转动的情况：此时还需考虑 $\Sigma'$ 转动在动点引发的径向和切向加速度 $\vec{a}_{r}^{n}$ 、$\vec{a}_{r}^{\tau}$，与科氏加速度 $\vec{a}_{c}$， $\vec{a}=\vec{a}_{f}+\vec{a}'+\vec{a}_{r}^{n}+\vec{a}_{r}^{\tau}+\vec{a}_{c}$ 其中离心加速度 $\vec{a}_{r}^{n}=\vec{\omega}_{f}\times(\vec{\omega}_{f}\times \vec{r}')$，欧拉加速度 $\vec{a}_{r}^{\tau}=\vec{\beta}_{f}\times \vec{r}'$，科氏加速度 $\vec{a}_{c}=2\vec{\omega}_{f}\times \vec{v}'$.
+- 当牵连运动是平动的情况：此时只有 $\Sigma'$ 平动引发的平动加速度，
+  ```math
+  \vec{a}=\vec{a}_{f}+\vec{a}'
+  ```
+- 当牵连运动是转动的情况：此时还需考虑 $\Sigma'$ 转动在动点引发的径向和切向加速度 $\vec{a}_{r}^{n}$ 、$\vec{a}_{r}^{\tau}$，与科氏加速度 $\vec{a}_{c}$，
+  ```math
+  \vec{a}=\vec{a}_{f}+\vec{a}'+\vec{a}_{r}^{n}+\vec{a}_{r}^{\tau}+\vec{a}_{c}
+  ```
+  其中离心加速度 $\vec{a}_{r}^{n}=\vec{\omega}_{f}\times(\vec{\omega}_{f}\times \vec{r}')$，欧拉加速度 $\vec{a}_{r}^{\tau}=\vec{\beta}_{f}\times \vec{r}'$，科氏加速度 $\vec{a}_{c}=2\vec{\omega}_{f}\times \vec{v}'$.
 
 ### 2.3 刚体的平面运动
 
@@ -342,7 +361,7 @@ v=\omega R, \quad  \quad a_{\tau}=\beta R, \quad  \quad a_{n}=\omega^{2}R=\frac{
 
 |                                      积分形式                                      |                                        微分形式                                         |
 | :----------------------------------------------------------------------------: | :---------------------------------------------------------------------------------: |
-| $\Delta \vec{p}= m\Delta \vec{v}_{C}=\sum \int \vec{F}_{i}^{(e)}\mathrm{d}t$ | $\frac{ \mathrm{d} \vec{p} }{ \mathrm{d} t }=m\vec{a}_{C}=\sum \vec{F}_{i}^{(e)}$ |
+| $$\Delta \vec{p}= m\Delta \vec{v}_{C}=\sum \int \vec{F}_{i}^{(e)}\mathrm{d}t$$ | $$\frac{ \mathrm{d} \vec{p} }{ \mathrm{d} t }=m\vec{a}_{C}=\sum \vec{F}_{i}^{(e)}$$ |
 - 利用**质心运动定理** $\displaystyle m\vec{a}_{C}=\sum\vec{F}^{(e)}_{i}$，可快速判断质心的运动情况，另外也常用于求约束力。
 
 **质点系动量守恒**
@@ -394,18 +413,31 @@ J_{xy}=\int xy\,\mathrm{d}m, \quad J_{yz}=\int yz\,\mathrm{d}m, \quad J_{zx}=\in
 \vec{L}=\vec{r}_{C}\times m\vec{v}_{C}+\int \vec{r}'\times \vec{v}'\mathrm{d}m=\vec{r}_{C}\times m\vec{v}_{C}+\vec{L}_{C}
 ```
 
-- 平动刚体：假定把所有质量集中于质心，当做质点处理，$\vec{L}=\vec{r}_{C}\times m\vec{v}_{C}$.
-- 定轴转动刚体：相对转轴的转动惯量 $J_{P}$ 乘以角速度，$\vec{L}_{P}=J_{P}\cdot\vec{\omega}$
-- 平面运动刚体：对质心 C 的动量矩，加随质心平移时对 O 的动量矩， $\vec{L}_{O}=\vec{L}_{C}+\vec{r}_{C}\times m\vec{v}_{C}$
+- 平动刚体：假定把所有质量集中于质心，当做质点处理，
+  ```math
+  \vec{L}=\vec{r}_{C}\times m\vec{v}_{C}
+  ```
+  .
+- 定轴转动刚体：相对转轴的转动惯量 $J_{P}$ 乘以角速度，
+  ```math
+  \vec{L}_{P}=J_{P}\cdot\vec{\omega}
+  ```
+- 平面运动刚体：对质心 C 的动量矩，加随质心平移时对 O 的动量矩，
+  ```math
+  \vec{L}_{O}=\vec{L}_{C}+\vec{r}_{C}\times m\vec{v}_{C}
+  ```
 #### （三）动量矩定理
 
 **动量矩定理**：质点系对参考点 $O$ 的动量矩对时间的导数，等于外力对点 $O$ 之矩的矢量和，加上参考点加速度带来的惯性力矩修正项.  外力的主矩，内力对质点系的动量矩无影响。
 
 |                            积分形式                             |                                                             微分形式                                                             |
 | :---------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------: |
-| $\Delta \vec{L}= \int\vec{M}^{(e)}\mathrm{d}t+\vec{M}'$ | $\frac{ \mathrm{d} \vec{L} _{O}}{ \mathrm{d} t }=\sum \vec{r}_{i}\times\vec{F}^{(e)}_{i}+\vec{r}_{C}\times(-m\vec{a}_{O})$ |
+| $$\Delta \vec{L}= \int\vec{M}^{(e)}\mathrm{d}t+\vec{M}'$$ | $$\frac{ \mathrm{d} \vec{L} _{O}}{ \mathrm{d} t }=\sum \vec{r}_{i}\times\vec{F}^{(e)}_{i}+\vec{r}_{C}\times(-m\vec{a}_{O})$$ |
 
-- 当参考点 $O$ 是固定点 $A$ 或为质心 $C$ 时，动量矩定理化为如下形式 $\displaystyle \frac{ \mathrm{d} \vec{L}_{A} }{ \mathrm{d} t }=\sum \vec{r}_{i}\times\vec{F}^{(e)}_{i}, \quad \displaystyle \frac{ \mathrm{d} \vec{L}_{C} }{ \mathrm{d} t }=\sum \vec{r}_{i}\times\vec{F}^{(e)}_{i}$
+- 当参考点 $O$ 是固定点 $A$ 或为质心 $C$ 时，动量矩定理化为如下形式
+  ```math
+  \displaystyle \frac{ \mathrm{d} \vec{L}_{A} }{ \mathrm{d} t }=\sum \vec{r}_{i}\times\vec{F}^{(e)}_{i}, \quad \displaystyle \frac{ \mathrm{d} \vec{L}_{C} }{ \mathrm{d} t }=\sum \vec{r}_{i}\times\vec{F}^{(e)}_{i}
+  ```
 
 - 对于定轴转动的刚体，有**定轴转动方程** $\displaystyle\vec{M}^{(e)}=J\vec{\beta}$
 
@@ -451,8 +483,8 @@ W=\int M_{z}\mathrm{d}\theta
 
 | **重力（势能）** | **弹性（势能）**              | **引力（势能）**                |
 | ---------- | ----------------------- | ------------------------- |
-| $F=mg$   | $F=-kx$               | $F=-G\frac{mm'}{r^{2}}$ |
-| $V=mgh$  | $V=\frac{1}{2}kx^{2}$ | $V=-G \frac{mm'}{r}$    |
+| $$F=mg$$   | $$F=-kx$$               | $$F=-G\frac{mm'}{r^{2}}$$ |
+| $$V=mgh$$  | $$V=\frac{1}{2}kx^{2}$$ | $$V=-G \frac{mm'}{r}$$    |
 
 **其他常见力的做功**：
 
@@ -474,22 +506,28 @@ W=\int M_{z}\mathrm{d}\theta
 
 |              积分形式              |                  微分形式                  |
 | :----------------------------: | :------------------------------------: |
-| $T_{2}-T_{1}=\sum W_{1\to2}$ | $\mathrm{d}T=\sum \mathrm{\delta} W$ |
+| $$T_{2}-T_{1}=\sum W_{1\to2}$$ | $$\mathrm{d}T=\sum \mathrm{\delta} W$$ |
 
 - 对于平动刚体，有 $\displaystyle\frac{1}{2}mv_{c}^{2}(t)-\frac{1}{2}mv_{c}^{2}(t_{0})=\int_{\vec{r} _{0}}^{\vec{r} }\vec{F}^{ext}\mathrm{d}r$
 
 - 对于定轴转动刚体，有 $\displaystyle\frac{1}{2}I_{z}\omega^{2}(t)-\frac{1}{2}I_{z}\omega^{2}(t_{0})=\int_{\vec{\theta} _{0}}^{\vec{\theta} }M_{z}\mathrm{d}\theta$
 
-- 对于一般空间运动刚体，有 $T(t)-T(t_{0})=W=\int_{\vec{r} _{0}}^{\vec{r} }\vec{F}^{(e)}\cdot\mathrm{d}\vec{r}_{c}+\int_{\vec{\theta} _{0}}^{\vec{\theta} }M_{z}\mathrm{d}\theta$
+- 对于一般空间运动刚体，有
+  ```math
+  T(t)-T(t_{0})=W=\int_{\vec{r} _{0}}^{\vec{r} }\vec{F}^{(e)}\cdot\mathrm{d}\vec{r}_{c}+\int_{\vec{\theta} _{0}}^{\vec{\theta} }M_{z}\mathrm{d}\theta
+  ```
 
 **机械能守恒定律**：质点系仅在保守力（有势力）作用下运动时，机械能守恒
 
 |        积分形式         |                                          微分形式                                           |
 | :-----------------: | :-------------------------------------------------------------------------------------: |
-| $T+V\equiv Const$ | $\frac{ \mathrm{d} T }{ \mathrm{d} t }+\frac{ \mathrm{d} V }{ \mathrm{d} t }\equiv 0$ |
+| $$T+V\equiv Const$$ | $$\frac{ \mathrm{d} T }{ \mathrm{d} t }+\frac{ \mathrm{d} V }{ \mathrm{d} t }\equiv 0$$ |
 
 **质点系功能关系**：
-$A_{e}+A_{id}=\Delta E_{k}+\Delta E_{p}$其中外力 $A_{e}$ 与非保守内力 $A_{id}$，保守内力做功化为势能损耗 $A_{ic}=-\Delta E_{p}$
+```math
+A_{e}+A_{id}=\Delta E_{k}+\Delta E_{p}
+```
+其中外力 $A_{e}$ 与非保守内力 $A_{id}$，保守内力做功化为势能损耗 $A_{ic}=-\Delta E_{p}$
 
 ### 3.4 刚体运动方程
 
@@ -534,8 +572,8 @@ m\vec{a}_{C}= \vec{F}^{(e)},  \quad  \quad J_{C}\vec{\beta}= \vec{M}^{(e)}_{C}
 
 | 冲量定理                                                   | 冲量矩定理                                                             |
 | ------------------------------------------------------ | ----------------------------------------------------------------- |
-| $\vec{p}_{2}-\vec{p}_{1}=\sum I_{i}^{(*)}$           | $\vec{L}_{O_{2}}-\vec{L}_{O_{1}}=\sum \vec{M}_{O}(I_{i}^{(*)})$ |
-| $m\vec{v}_{C_{2}}-m\vec{v}_{C_{1}}=\sum I_{i}^{(*)}$ | $\vec{L}_{C_{2}}-\vec{L}_{C_{1}}=\sum \vec{M}_{C}(I_{i}^{(*)})$ |
+| $$\vec{p}_{2}-\vec{p}_{1}=\sum I_{i}^{(*)}$$           | $$\vec{L}_{O_{2}}-\vec{L}_{O_{1}}=\sum \vec{M}_{O}(I_{i}^{(*)})$$ |
+| $$m\vec{v}_{C_{2}}-m\vec{v}_{C_{1}}=\sum I_{i}^{(*)}$$ | $$\vec{L}_{C_{2}}-\vec{L}_{C_{1}}=\sum \vec{M}_{C}(I_{i}^{(*)})$$ |
 **打击中心**：
 
 对于具有质量对称平面的定轴转动刚体（转轴 $O$ 垂直于对称面），当外碰撞冲量 $\vec{I}$ 作用在质量对称面内且垂直于 $OC$ 连线时，若使**转轴轴承处不产生附加碰撞约束冲量**（$\vec{I}_{Ox}=\vec{I}_{Oy}=\vec{0}$），冲量作用线与 $OC$ 延长线的交点 $K$ 称为**打击中心**。
@@ -666,9 +704,15 @@ l_{K}=\frac{J_{O}}{m l_{C}}=l_{C}+\frac{J_{C}}{m l_{C}}=\frac{\rho_{O}^{2}}{l_{C
 
 - **自由度**：独立的虚位移数量称为质系的自由度，如果只有完整约束，广义坐标数等于自由度。
 
-- **广义力**：将主动力的虚功 $δW$ 用广义坐标的变分 $δq_{k}$ 表达，则各广义坐标变分的系数 $Q_{k}$ 就称为广义力。 $\delta W=\sum Q_{k}\delta q_{k}$
+- **广义力**：将主动力的虚功 $δW$ 用广义坐标的变分 $δq_{k}$ 表达，则各广义坐标变分的系数 $Q_{k}$ 就称为广义力。
+  ```math
+  \delta W=\sum Q_{k}\delta q_{k}
+  ```
 
-**虚位移原理的广义坐标形式**：具有完整理想约束的质系平衡的充要条件是，所有的广义力 $Q_{k}$ 都等于零 $\delta W=\sum Q_{k}\delta q_{k}=0 \Longleftrightarrow Q_{k}=0,\ \forall k.$
+**虚位移原理的广义坐标形式**：具有完整理想约束的质系平衡的充要条件是，所有的广义力 $Q_{k}$ 都等于零
+```math
+\delta W=\sum Q_{k}\delta q_{k}=0 \Longleftrightarrow Q_{k}=0,\ \forall k.
+```
 
 - 这一方法与虚位原理的一般形式并无实质不同，只是不同的表达形式。
 
@@ -676,8 +720,14 @@ l_{K}=\frac{J_{O}}{m l_{C}}=l_{C}+\frac{J_{C}}{m l_{C}}=\frac{\rho_{O}^{2}}{l_{C
 
 对于具有完整理想约束力的质系，如果所有主动力均有势，
 
-- 则广义力等于势能 $V$ 对广义坐标偏导的相反数 $Q_{k=}=-\frac{ \partial V }{ \partial q_{k} }$
-- 势能在平衡位置取驻值（$\delta V=0$），势能对每个广义坐标的偏导数为零 $\frac{ \partial V }{ \partial q_{k} }=0$
+- 则广义力等于势能 $V$ 对广义坐标偏导的相反数
+  ```math
+  Q_{k=}=-\frac{ \partial V }{ \partial q_{k} }
+  ```
+- 势能在平衡位置取驻值（$\delta V=0$），势能对每个广义坐标的偏导数为零
+  ```math
+  \frac{ \partial V }{ \partial q_{k} }=0
+  ```
 
 ### 4.2 分析动力学
 
@@ -716,7 +766,7 @@ l_{K}=\frac{J_{O}}{m l_{C}}=l_{C}+\frac{J_{C}}{m l_{C}}=\frac{\rho_{O}^{2}}{l_{C
 
 ```math
 E=\sum_{k} \frac{ \partial L }{ \partial \dot{q_{k}} }\dot{q_{k}}-L\equiv const
-``` 
+```
 若系统受到的约束均为定常约束，则上式可化为
 
 ```math

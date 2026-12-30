@@ -129,7 +129,10 @@ p=\frac{2}{3}n \overline{\varepsilon_{t}}
 | 双原子分子 |     3     |     2     |    5     |
 | 多原子分子 |     3     |     3     |    6     |
 
-**能量均分定理**：在温度 $T$ 的平衡态，无论是平动还是转动，每个自由度的平均能量都是 $\dfrac{1}{2}kT$. 每个分子的平均总动能为 $\overline{\varepsilon}=\frac{i}{2}kT$
+**能量均分定理**：在温度 $T$ 的平衡态，无论是平动还是转动，每个自由度的平均能量都是 $\dfrac{1}{2}kT$. 每个分子的平均总动能为
+```math
+\overline{\varepsilon}=\frac{i}{2}kT
+```
 
 #### （二）气体内能公式
 
@@ -250,7 +253,11 @@ Q=\Delta E+A
 
 - 摩尔热容 $C_{m}$：$1mol$ 物质吸收的热量与升高温度之比.
 
-- 顶替摩尔热容 $C_{V,m}$ 与定压摩尔热容 $C_{p,m}$ 的表达式如下： $C_{V,m}=\frac{i}{2}R, \quad C_{p,m}=\frac{i+2}{2}R, \quad \text{即}C_{p,m}-C_{V,m}=R.$ 定压摩尔热容较大，这是因为等压条件下，气体受热膨胀，对外做功，升温更难.
+- 顶替摩尔热容 $C_{V,m}$ 与定压摩尔热容 $C_{p,m}$ 的表达式如下：
+  ```math
+  C_{V,m}=\frac{i}{2}R, \quad C_{p,m}=\frac{i+2}{2}R, \quad \text{即}C_{p,m}-C_{V,m}=R.
+  ```
+  定压摩尔热容较大，这是因为等压条件下，气体受热膨胀，对外做功，升温更难.
 
 - 两个热容之比称为比热比 $\displaystyle \gamma=\frac{i+2}{i}$.
 
@@ -301,9 +308,9 @@ Q=\Delta E+A \quad \implies  \quad -\Delta E=A=\int_{V_{1}}^{V_{2}} \frac{p_{1}V
 
 | **热循环**：                                                                                                                                                                                                                        | <                                                                                                                                                                           |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 顺时针方向称为热循环，每循环一周，系统吸热并对外做功.<br><br>循环曲线所围面积就是系统对外做的净功 $A$ .<br><br>设循环一圈，系统从高温热源吸热 $Q_{1}$，向低温热源放热 $\|Q_{2}\|$，则定义热循环效率 $\mu$：<br><br>$\mu=\frac{A}{Q_{1}}=1-\frac{\|Q_{2}\|}{Q_{1}}$                                         | <img class="obsidian-image obsidian-image--table" src="https://cdn.jsdelivr.net/gh/shenbourne/Image-Hosting-Service@main/note/20261116-193713.png" alt="image.png" loading="lazy" />$\begin{aligned}Q_{1}+Q_{2}&=A\\Q_{1}-\|Q_{2}\|&=A\end{aligned}$      |
+| 顺时针方向称为热循环，每循环一周，系统吸热并对外做功.<br><br>循环曲线所围面积就是系统对外做的净功 $A$ .<br><br>设循环一圈，系统从高温热源吸热 $Q_{1}$，向低温热源放热 $\|Q_{2}\|$，则定义热循环效率 $\mu$：<br><br>$$\mu=\frac{A}{Q_{1}}=1-\frac{\|Q_{2}\|}{Q_{1}}$$                                         | <img class="obsidian-image obsidian-image--table" src="https://cdn.jsdelivr.net/gh/shenbourne/Image-Hosting-Service@main/note/20261116-193713.png" alt="image.png" loading="lazy" />$$\begin{align}Q_{1}+Q_{2}&=A\\Q_{1}-\|Q_{2}\|&=A\end{align}$$      |
 | **制冷循环**：                                                                                                                                                                                                                       | <                                                                                                                                                                           |
-| 逆时针方向称为制冷循环，每循环一周，外界对系统做功使其对外界放热.<br><br>设循环一周，外界对系统做功 $\|A\|$ ，系统从低温热源吸热 $Q_{2}$，向高温热源放热 $\|Q_{1}\|$ ，则定义制冷系数 $\omega$：<br><br>$\omega =\frac{Q_{2}}{\|A\|}=\frac{Q_{2}}{\|Q_{1}\|-Q_{2}}$<br>注意热循环效率一定在 0~1 之间，但制冷系数可以大于 1. | <img class="obsidian-image obsidian-image--table" src="https://cdn.jsdelivr.net/gh/shenbourne/Image-Hosting-Service@main/note/20261116-194100.png" alt="image.png" loading="lazy" /> $\begin{aligned}Q_{1}+Q_{2}&=A\\\|Q_{1}\|-Q_{2}&=\|A\|\end{aligned}$ |
+| 逆时针方向称为制冷循环，每循环一周，外界对系统做功使其对外界放热.<br><br>设循环一周，外界对系统做功 $\|A\|$ ，系统从低温热源吸热 $Q_{2}$，向高温热源放热 $\|Q_{1}\|$ ，则定义制冷系数 $\omega$：<br><br>$$\omega =\frac{Q_{2}}{\|A\|}=\frac{Q_{2}}{\|Q_{1}\|-Q_{2}}$$<br>注意热循环效率一定在 0~1 之间，但制冷系数可以大于 1. | <img class="obsidian-image obsidian-image--table" src="https://cdn.jsdelivr.net/gh/shenbourne/Image-Hosting-Service@main/note/20261116-194100.png" alt="image.png" loading="lazy" /> $$\begin{align}Q_{1}+Q_{2}&=A\\\|Q_{1}\|-Q_{2}&=\|A\|\end{align}$$ |
 
 #### （四）卡诺热机
 
@@ -382,5 +389,8 @@ S=k\ln \Omega
 \Delta S=\nu \left(   C_{V}\ln \frac{T_{2}}{T_{1}}+R\ln \frac{V_{2}}{V_{1}} \right)
 ```
 
-> 计算过程： $\begin{aligned}\Delta S \ &=\int_{1}^{2} \frac{\mathrm{d}Q}{T}=\int_{1}^{2} \frac{\mathrm{d}A+\mathrm{d}E}{T} \ =\int_{1}^{2} \frac{p}{T}\mathrm{d}V+\int_{1}^{2}\frac{\frac{i}{2}\nu R }{T}\mathrm{d}T\\&=\int_{1}^{2} \frac{\nu R}{V}\mathrm{d}V+\int_{1}^{2}\frac{\nu C_{V}}{T}\mathrm{d}T \ =\nu \left( C_{V}\ln \frac{T_{2}}{T_{1}}+R\ln \frac{V_{2}}{V_{1}} \right)\end{aligned}$
+> 计算过程：
+> ```math
+> \begin{align}\Delta S \ &=\int_{1}^{2} \frac{\mathrm{d}Q}{T}=\int_{1}^{2} \frac{\mathrm{d}A+\mathrm{d}E}{T} \  =\int_{1}^{2} \frac{p}{T}\mathrm{d}V+\int_{1}^{2}\frac{\frac{i}{2}\nu R }{T}\mathrm{d}T\\&=\int_{1}^{2} \frac{\nu R}{V}\mathrm{d}V+\int_{1}^{2}\frac{\nu C_{V}}{T}\mathrm{d}T \  =\nu \left(   C_{V}\ln \frac{T_{2}}{T_{1}}+R\ln \frac{V_{2}}{V_{1}} \right)\end{align}
+> ```
 > 其中，利用 $pV=\nu RT$，可得 $\displaystyle\frac{p}{T}=\frac{\nu R}{V}$；利用 $\displaystyle \Delta E=\frac{i}{2}\nu R\Delta T$，代入定体摩尔热容 $C_{V}=\dfrac{i}{2}R$ 可得 $\mathrm{d}E=\nu C_{V}\mathrm{d}T$.

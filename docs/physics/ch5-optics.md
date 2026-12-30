@@ -215,7 +215,10 @@ I=4I_{0}\cos ^{2} \frac{\Delta\varphi}{2}, \quad \Delta\varphi=\frac{2\pi \delta
 \delta=2nd\cos r+附加光程差
 ```
 
-特殊地，当薄膜上下两方介质折射率均为 $n_{1}$ 时，反射光 $a$ 和 $b$ 有光程差 $\delta=2nd\cos r+\frac{\lambda}{2}=2d\sqrt{ n^{2}-n_{1}^{2}\sin^{2}i }+\frac{\lambda}{2}$
+特殊地，当薄膜上下两方介质折射率均为 $n_{1}$ 时，反射光 $a$ 和 $b$ 有光程差
+```math
+\delta=2nd\cos r+\frac{\lambda}{2}=2d\sqrt{ n^{2}-n_{1}^{2}\sin^{2}i }+\frac{\lambda}{2}
+```
 同样的，由于透射光 $a'$ 和 $b'$ 都有偶数次半波损失，故也有光程差
 
 ```math
@@ -377,7 +380,10 @@ N=\frac{2d}{\lambda}
 \Delta y=\frac{0.61\lambda}{n\sin u}
 ```
 
-其中 $n\sin u$ 常称为**数值孔径**，用符号 $N.A.$ 表示.  因此，显微镜的**分辨本领** $R=\frac{1}{\Delta y}=\frac{n\sin u}{0.61\lambda}$
+其中 $n\sin u$ 常称为**数值孔径**，用符号 $N.A.$ 表示.  因此，显微镜的**分辨本领**
+```math
+R=\frac{1}{\Delta y}=\frac{n\sin u}{0.61\lambda}
+```
 
 #### （三）\* 矢量振幅法计算光强
 
@@ -385,7 +391,10 @@ N=\frac{2d}{\lambda}
 
 把单缝处的波阵面分为 $N$ 个等宽细窄条面元，在 $P$ 点各面元发出的子波的振幅近似相等，均等于 $\Delta A$.  
 
-由于单缝上下边缘光线到达 $P$ 点的光程差 $BC=a\sin \theta$，故相邻面元到 $P$ 点光程差 $\delta_{1}$ 和相位差 $\phi_{1}$ 为 $\delta_{1}=\frac{a\sin \theta}{N} \implies \varphi_{1}=\frac{2\pi a\sin \theta}{N\lambda}$
+由于单缝上下边缘光线到达 $P$ 点的光程差 $BC=a\sin \theta$，故相邻面元到 $P$ 点光程差 $\delta_{1}$ 和相位差 $\phi_{1}$ 为
+```math
+\delta_{1}=\frac{a\sin \theta}{N} \implies \varphi_{1}=\frac{2\pi a\sin \theta}{N\lambda}
+```
 
 <figure class="obsidian-image obsidian-image--wrap-right" style="--image-wrap-width: 142px;"><img src="https://cdn.jsdelivr.net/gh/shenbourne/Image-Hosting-Service@main/note/20261124-180632.png" alt="image.png" loading="lazy" /></figure>
 
@@ -522,7 +531,10 @@ R=\frac{\lambda}{\Delta \lambda}=kN
 偏振片可以筛选某一振动方向的偏振光，与之成角度的则要分解。产生和检验偏振光的偏振片，分别称为起偏器和检偏器.
 
 - 自然光透过偏振片后，将变为线偏振光，偏振方向与偏振片的偏振化方向相同，光强只有入射光强的一半，变为 $\dfrac{l_{0}}{2}$.
-- 线偏振光透过偏振片后，设振动方向与检偏器的偏振化方向成角 $\alpha$ ，则透过后光强 $I$ 与原光强 $I_{0}$ 的关系为 $I=I_{0}\cos ^{2}\alpha$
+- 线偏振光透过偏振片后，设振动方向与检偏器的偏振化方向成角 $\alpha$ ，则透过后光强 $I$ 与原光强 $I_{0}$ 的关系为
+  ```math
+  I=I_{0}\cos ^{2}\alpha
+  ```
 ### 13.3 布儒斯特定律
 
 <figure class="obsidian-image obsidian-image--wrap-right" style="--image-wrap-width: 197px;"><img src="https://cdn.jsdelivr.net/gh/shenbourne/Image-Hosting-Service@main/note/20261123-190724.png" alt="image.png" loading="lazy" /></figure>
