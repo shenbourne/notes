@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress';
 import { katex } from '@mdit/plugin-katex';
+import container from 'markdown-it-container';
 
 const chineseSearchTranslations = {
   button: {
@@ -23,6 +24,8 @@ const chineseSearchTranslations = {
   },
 };
 
+const escapeVueBraces = (text: string) => text.replace(/\{/g, '&#123;').replace(/\}/g, '&#125;');
+
 export default defineConfig({
   lang: 'zh-CN',
   title: 'Bourne Shen 笔记库',
@@ -37,8 +40,44 @@ export default defineConfig({
         mhchem: true,
         logger: () => 'ignore',
         transformer: (html: string) =>
-          html.replace(/<annotation\b[^>]*>[\s\S]*?<\/annotation>/g, ''),
+          html.replace(/(<annotation\b[^>]*>)([\s\S]*?)(<\/annotation>)/g,
+            (_, open, tex, close) => `${open}${escapeVueBraces(tex)}${close}`,
+          ),
       });
+      const renderMathInline = md.renderer.rules.math_inline!;
+      md.renderer.rules.math_inline = (tokens, index, options, env, renderer) => {
+        const token = tokens[index];
+        const original = token.content;
+        const tex = original.trim();
+        if (/^\\displaystyle(?![A-Za-z])/.test(tex)) {
+          return renderMathInline(tokens, index, options, env, renderer);
+        }
+        token.content = `\\displaystyle ${tex}`;
+        try {
+          return renderMathInline(tokens, index, options, env, renderer);
+        } finally {
+          token.content = original;
+        }
+      };
+
+      for (const [type, fallbackTitle] of [['definition', '定义'], ['theorem', '定理']]) {
+        md.use(container, type, {
+          validate: (params) => params.trim().split(/\s+/, 1)[0] === type,
+          render: (tokens, index, options, env, renderer) => {
+            const token = tokens[index];
+            if (token.nesting === -1) return '</div>\n';
+            const title = token.info.trim().slice(type.length).trim() || fallbackTitle;
+            const titleEnv = { references: env.references };
+            const [inline] = md.parseInline(title, titleEnv);
+            const children = inline.children ?? [];
+            for (const child of children) {
+              if (child.type === 'html_inline') child.type = 'text';
+            }
+            const safeTitle = escapeVueBraces(renderer.renderInline(children, options, titleEnv));
+            return `<div class="${type} custom-block"><p class="custom-block-title">${safeTitle}</p>\n`;
+          },
+        });
+      }
     },
   },
   themeConfig: {

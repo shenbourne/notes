@@ -86,6 +86,32 @@ function stripForBodyCheck(html) {
   return body;
 }
 
+function collectMath(html) {
+  return [...html.matchAll(
+    /(<span class="katex-display">)?<span class="katex"><span class="katex-mathml">(<math\b[^>]*>(?:(?!<\/math>)[\s\S])*<\/math>)/g,
+  )].map(([, display, math]) => {
+    const annotation = math.match(/<annotation encoding="application\/x-tex">([\s\S]*?)<\/annotation>/);
+    return { display: Boolean(display), tex: annotation && decodeEntities(annotation[1]) };
+  });
+}
+
+function hasDisplaystyle(tex) {
+  return /^\\displaystyle(?![A-Za-z]|\s+\\displaystyle(?![A-Za-z]))/.test(tex?.trim() ?? '');
+}
+
+function collectCallouts(html) {
+  const counts = { total: 0, definition: 0, theorem: 0, info: 0 };
+  for (const [, classes] of html.matchAll(/<div\b[^>]*\bclass="([^"]*)"/g)) {
+    const names = classes.split(/\s+/);
+    if (!names.includes('custom-block')) continue;
+    counts.total += 1;
+    for (const type of ['definition', 'theorem', 'info']) {
+      if (names.includes(type)) counts[type] += 1;
+    }
+  }
+  return counts;
+}
+
 function extractImgSourcesFromMarkdown() {
   const urls = [];
   const noteMds = [
@@ -130,11 +156,28 @@ function runVerify() {
 
   let katexErrorCount = 0;
   let katexSpanCount = 0;
+  let inlineMathCount = 0;
+  let displaystyleCount = 0;
+  let blockMathCount = 0;
   for (const file of allHtmlFiles) {
-    const html = fs.readFileSync(file, 'utf8');
-    katexErrorCount += (html.match(/class="[^"]*\bkatex-error\b/g) ?? []).length;
-    katexSpanCount += (html.match(/class="katex(?:\s|")/g) ?? []).length;
+    const rel = path.relative(DIST_DIR, file).replace(/\\/g, '/');
+    const html = getHtml(rel);
+    katexErrorCount += (html.match(/class=(?:"[^"]*\bkatex-error\b|'[^']*\bkatex-error\b)/g) ?? []).length;
+    const renderedCount = (html.match(/class="katex(?:\s|")/g) ?? []).length;
+    const formulas = collectMath(html);
+    const inlineFormulas = formulas.filter(({ display }) => !display);
+    const styledInlineCount = inlineFormulas.filter(({ tex }) => hasDisplaystyle(tex)).length;
+    katexSpanCount += renderedCount;
+    inlineMathCount += inlineFormulas.length;
+    displaystyleCount += styledInlineCount;
+    blockMathCount += formulas.length - inlineFormulas.length;
+    assert(formulas.length === renderedCount, `${rel} 存在无法分类的 KaTeX 公式`);
+    assert(
+      styledInlineCount === inlineFormulas.length,
+      `${rel} 的行内公式仅有 ${styledInlineCount}/${inlineFormulas.length} 带有有效的 \\displaystyle 注释`,
+    );
   }
+  assert(katexSpanCount === 5442, `KaTeX 公式总数应为 5442，实际为 ${katexSpanCount}`);
   assert(katexErrorCount === 0, `katex-error 数量应为 0，实际为 ${katexErrorCount}`);
 
   const cssFiles = walkFiles(ASSETS_DIR, '.css');
@@ -150,14 +193,15 @@ function runVerify() {
   );
   assert(customCssHasWrap, 'assets 中未找到图片环绕 CSS 规则');
 
-  const residualSummary = { wikilink: 0, callout: 0, blockId: 0, imageModifier: 0, doubleDollar: 0 };
-  let customBlockCount = 0;
+  const residualSummary = { wikilink: 0, callout: 0, blockId: 0, imageModifier: 0, doubleDollar: 0, containerFence: 0 };
+  const calloutCounts = { total: 0, definition: 0, theorem: 0, info: 0 };
   let customBlockMathTitleCount = 0;
   for (const file of allHtmlFiles) {
     const rel = path.relative(DIST_DIR, file).replace(/\\/g, '/');
     const checked = stripForBodyCheck(getHtml(rel));
     const visible = decodeEntities(checked.replace(/<[^>]+>/g, ' '));
-    customBlockCount += (checked.match(/<div\b[^>]*\bclass="[^"]*\bcustom-block\b/g) ?? []).length;
+    const pageCallouts = collectCallouts(checked);
+    for (const type of Object.keys(calloutCounts)) calloutCounts[type] += pageCallouts[type];
     customBlockMathTitleCount += (
       checked.match(/<p class="custom-block-title">(?:(?!<\/p>)[\s\S])*?\$/g) ?? []
     ).length;
@@ -168,11 +212,13 @@ function runVerify() {
       visible.match(/\|\s*(?:wrap-(?:right|left|block)|gap-0|\d{2,4})(?=[|\]\s<]|$)/gi) ?? [];
     const escapedWidth = visible.match(/\\\|\d+/g) ?? [];
     const dd = visible.match(/\$\$/g) ?? [];
+    const containerFences = visible.match(/:{3,}/g) ?? [];
     residualSummary.wikilink += wikilinks.length;
     residualSummary.callout += callouts.length;
     residualSummary.blockId += blockIds.length;
     residualSummary.imageModifier += modifiers.length + escapedWidth.length;
     residualSummary.doubleDollar += dd.length;
+    residualSummary.containerFence += containerFences.length;
     if (wikilinks.length) errors.push(`${rel} 残留双链 ${wikilinks.slice(0, 3).join(', ')}`);
     if (callouts.length) errors.push(`${rel} 残留 Callout 标记 ${callouts.slice(0, 3).join(', ')}`);
     if (blockIds.length) errors.push(`${rel} 残留块 ID ${blockIds.slice(0, 3).join(', ')}`);
@@ -180,11 +226,25 @@ function runVerify() {
       errors.push(`${rel} 残留图片修饰 ${[...modifiers, ...escapedWidth].slice(0, 3).join(', ')}`);
     }
     if (dd.length) errors.push(`${rel} 残留未渲染 $$ 定界符`);
+    if (containerFences.length) errors.push(`${rel} 残留未渲染 ::: 容器定界符`);
     assert(!visible.includes('$'), `${rel} 正文可见文本中仍残留未渲染的 $ 符号`);
     assert(!/<p[^>]*>\s*<figure\b/i.test(checked), `${rel} 中存在被 <p> 包裹的 <figure>`);
   }
-  assert(customBlockCount >= 82, `转换后的 Callout 容器数量不足（期望至少 82，实际 ${customBlockCount}）`);
+  assert(calloutCounts.total === 82, `转换后的 Callout 容器数量应为 82，实际为 ${calloutCounts.total}`);
   assert(customBlockMathTitleCount === 0, 'Callout 标题中存在未渲染的数学公式');
+
+  const probabilityHtml = getHtml('probability-statistics.html');
+  const probabilityCallouts = collectCallouts(probabilityHtml);
+  assert(probabilityCallouts.definition > 0, 'probability-statistics.html 缺少定义容器');
+  assert(probabilityCallouts.theorem > 0, 'probability-statistics.html 缺少定理容器');
+  const theoremSevenContent = probabilityHtml.match(
+    /<div class="theorem custom-block"><p class="custom-block-title">定理\s*7<\/p>([\s\S]*?)<\/div>/,
+  )?.[1];
+  const theoremSevenInline = collectMath(theoremSevenContent ?? '').filter(({ display }) => !display);
+  const theoremSevenPassed =
+    theoremSevenInline.some(({ tex }) => tex?.includes('\\lim_{n\\to\\infty}') && tex.includes('B_n^2')) &&
+    theoremSevenInline.every(({ tex }) => hasDisplaystyle(tex) && !/\\textstyle(?![A-Za-z])/.test(tex));
+  assert(theoremSevenPassed, '概率统计「定理 7」的行内极限（含 B_n^2）未通过 \\displaystyle 核验');
 
   const idsByFile = new Map();
   for (const file of allHtmlFiles) {
@@ -283,6 +343,9 @@ function runVerify() {
     totalHtmlPages: allHtmlFiles.length,
     katexSpanCount,
     katexErrorCount,
+    inlineMathCount,
+    displaystyleCount,
+    blockMathCount,
     katexCssAsset: katexCss ? path.basename(katexCss) : null,
     woff2FontCount: woff2Fonts.length,
     residualSummary,
@@ -291,7 +354,9 @@ function runVerify() {
     headingWikilinkChecked,
     externalImageCount: renderedImageUrls.length,
     wrapRightCount,
-    customBlockCount,
+    calloutCounts,
+    probabilityCallouts,
+    theoremSevenPassed,
   };
 
   if (errors.length) {
@@ -306,11 +371,13 @@ function runVerify() {
   console.log('构建产物校验全部通过：');
   console.log(` - 核心页面：${summary.corePagesFound}/15（dist 全部 HTML 页面：${summary.totalHtmlPages}）`);
   console.log(` - KaTeX 公式渲染数：${katexSpanCount}，katex-error：${katexErrorCount}`);
+  console.log(` - 行内 \\displaystyle：${displaystyleCount}/${inlineMathCount}（100%）；块级公式：${blockMathCount}`);
   console.log(` - 本地 KaTeX CSS：assets/${summary.katexCssAsset}；本地 KaTeX_*.woff2 字体：${summary.woff2FontCount} 个`);
-  console.log(` - 语法残留：双链 ${residualSummary.wikilink}、Callout ${residualSummary.callout}、裸块 ID ${residualSummary.blockId}、图片修饰 ${residualSummary.imageModifier}、未渲染 $$ ${residualSummary.doubleDollar}`);
+  console.log(` - 语法残留：双链 ${residualSummary.wikilink}、Callout ${residualSummary.callout}、裸块 ID ${residualSummary.blockId}、图片修饰 ${residualSummary.imageModifier}、未渲染 $$ ${residualSummary.doubleDollar}、未渲染 ::: ${residualSummary.containerFence}`);
   console.log(` - 站内锚点核验：${hashLinksChecked} 个带片段链接全部命中目标 id（其中 #block- 链接 ${blockLinksChecked} 个）`);
   console.log(` - 外部图片：${renderedImageUrls.length}/112（URL 与源图床链接逐一一致），右环绕图片 ${wrapRightCount}/33`);
-  console.log(` - Callout 容器：${customBlockCount} 个（源 82 处 Callout 全部转换）`);
+  console.log(` - 全站 Callout：${calloutCounts.total} 个（definition ${calloutCounts.definition}、theorem ${calloutCounts.theorem}、默认 info ${calloutCounts.info}）`);
+  console.log(` - probability-statistics.html：definition ${probabilityCallouts.definition}、theorem ${probabilityCallouts.theorem}、默认 info ${probabilityCallouts.info}；「定理 7」${theoremSevenInline.length} 处行内公式均为 \\displaystyle，含极限与 B_n^2`);
   console.log(' - ch5-optics 12.1 节：wrap-right 光路图 -> 3 项左侧无序列表 -> 下方居中公式结构完整');
 }
 

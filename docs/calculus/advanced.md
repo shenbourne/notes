@@ -163,7 +163,7 @@ f(x)\sim \sum_{n=1}^{\infty}b_{n}\sin  \frac{n\pi x}{l}\mathrm{d}x \quad 正弦�
 
 在一定条件下，$\mathcal F^{-1}[\hat{f}]$ 应与 $f(x)$ 相等，即
 
-::: info 定理
+::: theorem 定理
 
 设函数 $f$ 在 $(- \infty, +\infty)$ 上绝对可积，且在 $(- \infty, +\infty)$ 中的任何闭区间上分段可导。则 $f$ 的 Fourier 积分满足：对于任意 $x \in (-\infty, +\infty)$ 成立。 
 
@@ -257,7 +257,7 @@ f(x)\sim \sum_{n=1}^{\infty}b_{n}\sin  \frac{n\pi x}{l}\mathrm{d}x \quad 正弦�
 
 ### 23.4 卷积
 
-::: info 定义（卷积）
+::: definition 定义（卷积）
 
 设函数 $f$ 和 $g$ 在 $(- \infty, +\infty)$ 上定义，且积分 
 
@@ -272,7 +272,7 @@ f(x)\sim \sum_{n=1}^{\infty}b_{n}\sin  \frac{n\pi x}{l}\mathrm{d}x \quad 正弦�
 
 关于卷积有下述两个重要的定理 
 
-::: info 定理 2（卷积的 $Fourier$ 变换）
+::: theorem 定理 2（卷积的 $Fourier$ 变换）
 
 设函数 $f$ 和 $g$ 在 $(- \infty, +\infty)$ 上绝对可积，则有 
 
@@ -281,7 +281,7 @@ f(x)\sim \sum_{n=1}^{\infty}b_{n}\sin  \frac{n\pi x}{l}\mathrm{d}x \quad 正弦�
 ```
 :::
 
-::: info 定理 3（$Parseval$ 等式）
+::: theorem 定理 3（$Parseval$ 等式）
 
 设函数 $f$ 在 $(- \infty, +\infty)$ 上绝对可积，且 $\displaystyle\int_{-\infty}^{+\infty}[f(x)]^2 dx$ 收敛，记 $f$ 的 Fourier 变换为 $\hat{f}$ ，则 
 

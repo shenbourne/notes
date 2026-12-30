@@ -548,7 +548,7 @@ f:\ D\subseteq\mathbb{C}\to \mathbb{C},\qquad z\mapsto w=f(z)
 
 如果在整个区域内都符合这三个条件，则称为整个区域的共形映射.
 
-::: info 定义（共形映射）
+::: definition 定义（共形映射）
 
 设 $f:D\subseteq\mathbb C\to\mathbb C$ 为在 $z_0\in D$ 的邻域内解析的函数，且 $f'(z_0)\ne 0$。
 

@@ -51,6 +51,53 @@
   clear: none;
 }
 
+.vp-doc :is(p, li, td, th, .custom-block-title):has(.katex:not(.katex-display .katex)) {
+  line-height: 1.85;
+}
+
+.vp-doc .katex:not(.katex-display .katex) {
+  line-height: 1.35;
+}
+
+.vp-doc .custom-block.definition {
+  --lesson-bg: #edf8f2;
+  --lesson-border: #b4dbca;
+  --lesson-accent: #438568;
+  --lesson-ink: #17543b;
+}
+
+.vp-doc .custom-block.theorem {
+  --lesson-bg: #edf5fd;
+  --lesson-border: #bed7ee;
+  --lesson-accent: #527cac;
+  --lesson-ink: #214d78;
+}
+
+.dark .vp-doc .custom-block.definition {
+  --lesson-bg: #1a2c25;
+  --lesson-border: #395747;
+  --lesson-accent: #669e83;
+  --lesson-ink: #aee2c7;
+}
+
+.dark .vp-doc .custom-block.theorem {
+  --lesson-bg: #1b2a3b;
+  --lesson-border: #3a536b;
+  --lesson-accent: #759fcb;
+  --lesson-ink: #b9d9fc;
+}
+
+.vp-doc .custom-block:is(.definition, .theorem) {
+  background-color: var(--lesson-bg);
+  border-color: var(--lesson-border);
+  border-inline-start: 4px solid var(--lesson-accent);
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc .custom-block:is(.definition, .theorem) :is(.custom-block-title, a, a:hover) {
+  color: var(--lesson-ink);
+}
+
 .obsidian-image {
   max-width: 100%;
   margin: 1.25rem auto;

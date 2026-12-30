@@ -58,7 +58,7 @@ title: "「概率统计」复习笔记"
 
 #### （三）频率和概率 
 
-::: info 定义（频数和频率）
+::: definition 定义（频数和频率）
 
 设在相同的条件下进行的 $n$ 次试验中，事件 $A$ 发生了 $n_{A}$ 次，则称 $n_{A}$ 为事件 $A$ 发生的**频数**，称比值 $n_{A}/A$ 为事件 $A$ 发生的**频率**，记作 $f_{n}(A)$，即
 
@@ -75,7 +75,7 @@ f_{n}(A)=\frac{n_{A}}{n}
 
 3. **有限可加性**：设 $A_{1},A_{2},\dots,A_{K}$  是 $\Omega$ 中两两互斥的时间，即 $A_{i} \cap A_{j}=\varnothing\ (i\neq j)$，有 $f_{n}(A_{1}\cup A_{2}\cup\dots\cup A_{k})=f_{A_{1}}+f_{n}(A_{2})+\dots+f_{n}(A_{k})$
 
-::: info 定义（概率）
+::: definition 定义（概率）
 
 设随机试验 $E$ 的样本空间为 $\Omega$，如果对于 $E$ 的每一个事件 $A$，有唯一的实数 $P(A)$ 和它对应，并且这个事件的函数 $P(A)$ 满足以下条件：
 
@@ -118,7 +118,7 @@ P \left( \bigcup_{i=1}^{\infty} A_i \right) = \sum_{i=1}^{\infty} P(A_i)
 
 ### 1.2 等可能模型
 
-::: info 定义（古典概型）
+::: definition 定义（古典概型）
 
 称具有以下两个特点的试验为古典概型（等可能概型）
 
@@ -133,7 +133,7 @@ P \left( \bigcup_{i=1}^{\infty} A_i \right) = \sum_{i=1}^{\infty} P(A_i)
 P (A) = \frac {k}{n} = \frac {A \mathrm{包含的基本事件数}}{\Omega \mathrm{中的基本事件总数}}
 ```
 
-::: info 定义（几何概型）
+::: definition 定义（几何概型）
 
 具有这种以下两个性质的随机试验称为几何概型
 
@@ -152,7 +152,7 @@ P (A) = \frac {m (G)}{m (\Omega)}= \frac{\{G 的度量 \}}{\{\Omega 的度量 \}
 
 #### （一）条件概率
 
-::: info 定义（条件概率）
+::: definition 定义（条件概率）
 
 $A$ 和 $B$ 是试验 $E$ 的两个事件，且 $P(A) > 0$，称 $P(AB)/P(A)$ 为在事件 $A$ 已经发生的条件下，事件 $B$ 发生的**条件概率**，记为 $P(B \mid A)$，即
 
@@ -175,7 +175,7 @@ P(AB) = P(A) P(B \mid A)
 
 - **性质 3（可列可加性）：** 对两两互斥的事件列 $A_{1}, A_{2}, \cdots, A_{n}, \cdots$ , 有 $P \left(\bigcup_ {i = 1} ^ {\infty} A _ {i} \mid B\right) = \sum_ {i = 1} ^ {\infty} P (A _ {i} \mid B);$
 
-::: info 定义（完备事件组）
+::: definition 定义（完备事件组）
 
 完备事件组（样本空间 $\Omega$ 的划分）：设 $\Omega$ 为某试验 $E$ 的样本空间， $B_{1}, B_{2}, B_{3}, \dots, B_{n}$ 为试验为 $E$ 的一组事件。若
 
@@ -186,7 +186,7 @@ P(AB) = P(A) P(B \mid A)
 则称事件组 $B_{1}, B_{2}, \cdots, B_{n}$ 为 $\Omega$ 的一个完备事件组（ $B_{1}, B_{2}, \cdots, B_{n}$ 为 $\Omega$ 的一个划分）. 即每次试验中，事件 $B_{1}, B_{2}, \cdots, B_{n}$ 中必有一个且仅有一个发生.
 :::
 
-::: info 定理 1（全概率公式）
+::: theorem 定理 1（全概率公式）
 
 设 $B_{1},B_{2},\cdots,B_{n}$ 为 $\Omega$ 的一个完备事件组，且有 $P(B_{i})>0(i=1,2,\cdots,n)$ ，则对任意事件 A 有
 
@@ -195,7 +195,7 @@ P (A) = \sum_ {i = 1} ^ {n} P (A \mid B _ {i}) P (B _ {i})
 ```
 :::
 
-::: info 定理 2（贝叶斯公式）
+::: theorem 定理 2（贝叶斯公式）
 
 设 $B_{1}, B_{2}, \cdots, B_{n}$ 为 $\Omega$ 的一个完备事件组，且有 $P(B_{i}) > 0 (i = 1, 2, \cdots, n)$ ，则对任意 $P(A) > 0$ 的事件 $A$ ，有
 
@@ -206,7 +206,7 @@ P (B _ {i} \mid A) = \frac {P (A B _ {i})}{P (A)} = \frac {P (A \mid B _ {i}) P 
 
 #### （二）事件的独立性
 
-::: info 定义（独立性）
+::: definition 定义（独立性）
 
 设 $A$ 与 $B$ 是两事件，如果满足等式
 
@@ -217,7 +217,7 @@ P (A B) = P (A) P (B),
 称事件 A 与 B 相互独立，简称 A, B 独立.
 :::
 
-::: info 定理 3
+::: theorem 定理 3
 
 设 $P(B) > 0$ ，则事件 $A, B$ 相互独立的充要条件是
 
@@ -250,12 +250,12 @@ P (A \mid B) = P (A)
 
 ### 2.1 随机变量及分布函数
 
-::: info 定义（随机变量）
+::: definition 定义（随机变量）
 
 设随机试验的样本空间, $X = X(\omega)$ 是定义在样本空间 $\Omega$ 上的实值单值函数, 称 $X = X(\omega)$ 为随机变量. 一般用大写字母 $X, Y, Z, \cdots$ 等表示随机变量, 用小写字母 $x, y, z, \cdots$ 表示随机变量的取值 (实数).
 :::
 
-::: info 定义（分布函数）
+::: definition 定义（分布函数）
 
 设 $X$ 是一个随机变量，对于任意实数 $x$，令
 
@@ -304,7 +304,7 @@ f_X(h(y))\cdot \left| h'(y) \right|, & \alpha < y < \beta, \\
 
 如果函数 $g(x)$ 是处处可导的单调函数。其中 $\alpha = \min\{ g(-\infty), g(+\infty) \}$，$\beta = \max\{ g(-\infty), g(+\infty) \}$，$h(y)$ 是 $g(x)$ 的反函数。
 
-::: info 定理
+::: theorem 定理
 
 设 $X$ 的分布函数 $F(x)$ 严格单增（当 $0 < F(x) < 1$ 时），则 $Y = F(X)$ 服从 $[0,1]$ 上的均匀分布 $U(0,1)$ .
 :::
@@ -338,7 +338,7 @@ F(x) = P\{ X \leq x \} = \sum_{x_k \leq x} P\{ X = x_k \} = \sum_{x_k \leq x} p_
 
 #### （一）离散型均匀分布
 
-::: info 定义（离散型均匀分布）
+::: definition 定义（离散型均匀分布）
 
 若随机变量 $X$ 的分布律为
 
@@ -351,7 +351,7 @@ P\{ X = x_k \} = \frac{1}{n}, \qquad k = 1, 2, \cdots, n.
 
 #### （二）(0-1) 分布
 
-::: info 定义（随机分布）
+::: definition 定义（随机分布）
 
 若随机变量 $X$ 只取 0 与 1 两个值，其概率分布为
 
@@ -368,7 +368,7 @@ P\{ X = x \} = p^x (1 - p)^{1 - x}, \qquad x = 0, 1 \quad (0<p<1).
 
 在 $n$ 重伯努利试验中，以 $X$ 表示事件 $A$ 发生的次数，所有可能取值为 $0, 1, 2, \cdots, n$，设 $P(A) = p\ (0 < p < 1)$。
 
-::: info 定义（二项分布）
+::: definition 定义（二项分布）
 
 若随机变量 $X$ 的分布律为
 
@@ -403,7 +403,7 @@ k_0 = \begin{cases}
 
 假设试验只有两个可能的对立结果 $A$ 和 $\overline{A}$，且 $P(A) = p,\ P(\overline{A}) = 1 - p$，将试验独立重复地进行下去，直到 $A$ 发生为止，以 $X$ 表示试验进行的次数，这样得到的分布结果就是几何分布。
 
-::: info 定义（几何分布）
+::: definition 定义（几何分布）
 
 若随机变量 $X$ 的分布律为
 
@@ -422,7 +422,7 @@ P\{ X > n + m \mid X > n \} = P\{ X > m \}
 
 #### （五）泊松分布 $𝑃(𝜆)$
 
-::: info 定义（泊松分布）
+::: definition 定义（泊松分布）
 
 如果随机变量 $X$ 的所有可能取值为 $0, 1, 2, \cdots$，并且
 
@@ -443,7 +443,7 @@ C_n^k p^k (1 - p)^{n - k} \approx \frac{\lambda^k \mathrm{e}^{-\lambda}}{k!}, \q
 
 #### （六）超几何分布 $𝐻(𝑛,𝑀,𝑁)$
 
-::: info 定义（超几何分布）
+::: definition 定义（超几何分布）
 
 若随机变量 $X$ 的分布律为
 
@@ -500,7 +500,7 @@ P\{ x_1 < X < x_2 \} = P\{ x_1 \leq X \leq x_2 \} = \int_{x_ 1}^{x_ 2} f(x) \mat
 
 #### （一）均匀分布 $𝑈(𝑎,𝑏)$
 
-::: info 定义（均匀分布）
+::: definition 定义（均匀分布）
 
 连续型随机变量 $X$ 的概率密度和分布函数为
 
@@ -524,7 +524,7 @@ P\{ x_1 < X < x_2 \} = \int_{x_ 1}^{x_ 2} f(x) \mathrm{d}x = \int_{x_ 1}^{x_ 2} 
 
 #### （二）指数分布 $𝐸(𝜆)$
 
-::: info 定义（指数分布）
+::: definition 定义（指数分布）
 
 连续型随机变量 $X$ 的概率密度和分布函数为
 
@@ -543,7 +543,7 @@ P \{X > s + t \mid X > s \} =\frac{P\{X>s+t\}}{P\left\{ X>s \right\} }=\frac{e^{
 
 #### （三）正态分布 $𝑁(𝜇,𝜎²)$ 
 
-::: info 定义（正态分布）
+::: definition 定义（正态分布）
 
 连续型随机变量 $X$ 的概率密度和分布函数为
 
@@ -557,7 +557,7 @@ f (x) = \frac {1}{\sqrt {2 \pi} \sigma} e ^ {\displaystyle- \frac {(x - \mu) ^ {
 关于一维正态分布的具体知识，参见[下文](#_2-4-%E4%B8%80%E7%BB%B4%E6%AD%A3%E6%80%81%E5%88%86%E5%B8%83)
 ### 2.4 一维正态分布 $𝑁(𝜇,𝜎²)$
 
-::: info 定义（正态分布）
+::: definition 定义（正态分布）
 
 连续型随机变量 $X$ 的概率密度和分布函数为
 
@@ -590,7 +590,7 @@ f (x) = \frac {1}{\sqrt {2 \pi} \sigma} e ^ {\displaystyle- \frac {(x - \mu) ^ {
 
 #### （一）标准正态分布 $𝑁(0,1)$
 
-::: info 定义（标准正态分布）
+::: definition 定义（标准正态分布）
 
 当 $\mu = 0, \sigma = 1$ 时, 称 $X$ 服从标准正态分布, 记为 $X \sim N(0,1)$ , 其概率密度为 $\varphi(x) = \frac{1}{\sqrt{2\pi}} e^{-\frac{x^ 2}{2}}, -\infty < x < +\infty$ 分布函数用 $\Phi(x)$ 表示.
 :::
@@ -615,7 +615,7 @@ F (x) = P \{X \leq x \} = P \left\{\frac {X - \mu}{\sigma} \leq \frac {x - \mu}{
 
 #### （二）标准正态分布上的 𝛼 分位点
 
-::: info 定义（标准正态分布上的 $\alpha$ 分位点）
+::: definition 定义（标准正态分布上的 $\alpha$ 分位点）
 
 设 $X \sim N(0, 1)$. 对于给定的 $\alpha\ (0 < \alpha < 1)$，如果 $u_{\alpha}$ 满足条件
 
@@ -634,19 +634,19 @@ P\{ X \geq u_{\alpha} \} = \int_{u_{\alpha}}^{+\infty} \frac{1}{\sqrt{2\pi}} \ma
 
 ## 3 多维随机变量及其分布
 
-::: info 定义（多维随机变量）
+::: definition 定义（多维随机变量）
 
 将随机试验 E 的样本空间 $\Omega=\left\{\omega\right\}$ 上的 n 个随机变量 $X_{1}(\omega), X_{2}(\omega), \cdots, X_{n}(\omega)$ 作为一个整体，构成一个 n 维向量 $(X_{1}, X_{2}, \cdots, X_{n})$ ，称为 n 维随机变量。将 $(X_{1}, X_{2}, \cdots, X_{n})$ 看作 $R^{n}$ 空间上的随机点坐标。
 :::
 
 ### 3.1 二维随机变量及其分布函数
 
-::: info 定义（二维随机变量）
+::: definition 定义（二维随机变量）
 
 设 $X = X(\omega), Y = Y(\omega)$ 是定义在样本空间 $\Omega = \{\omega\}$ 上的两个随机变量, 则称向量 $(X, Y)$ 为二维随机变量 (或随机向量)
 :::
 
-::: info 定义（联合分布函数）
+::: definition 定义（联合分布函数）
 
 设 $(X, Y)$ 是二维随机变量，对于任意实数 $x, y$ ，二元函数
 
@@ -673,7 +673,7 @@ F (x, y) = P \{X \leq x, Y \leq y \}
 
 #### （一）边缘分布
 
-::: info 定义（边缘分布函数）
+::: definition 定义（边缘分布函数）
 
 设二维随机变量 $(X, Y)$ 的分布函数为 $F(x, y)$，记随机变量 $X$ 的分布函数为 $F_X(x)$，随机变量 $Y$ 的分布函数为 $F_Y(y)$，分别称为二维随机变量 $(X, Y)$ 关于 $X$ 和关于 $Y$ 的**边缘分布函数**。
 
@@ -691,7 +691,7 @@ F_Y(y) &= P\{Y \leq y\} = \lim_{x \to +\infty} F(x, y) = F(+\infty, y), && y \in
 
 #### （二）二维随机变量的独立性
 
-::: info 定义（二维随机变量的独立性）
+::: definition 定义（二维随机变量的独立性）
 
 设二维随机变量 $(X, Y)$ ，如果对于任意实数 $x, y$，都有
 
@@ -718,14 +718,14 @@ F (x _ {1}, x _ {2}, \dots , x _ {n}) = F _ {X _ {1}} (x _ {1}) F _ {X _ {2}} (x
 
 ### 3.2 二维离散型随机变量及其分布
 
-::: info 定义（二维离散型随机变量）
+::: definition 定义（二维离散型随机变量）
 
 如果二维随机变量 $(X, Y)$ 可能取的值为有限对或可列无限多对, 则称 $(X, Y)$ 为二维离散型随机变量. 显然, $(X, Y)$ 为二维离散型随机变量, 当且仅当 $X$ 和 $Y$ 均为离散型随机变量.
 :::
 
 设二维离散型随机变量 $(X,Y)$ 所有可能的取值为 $(x_{i},y_{j}),i,j=1,2,\cdots$ 
 
-::: info 定义（联合分布律）
+::: definition 定义（联合分布律）
 
 对于上述随机变量 $(X,Y)$ ，称下式为二维随机变量 $(X,Y)$ 的分布律或 $X$ 和 $Y$ 的联合分布律. 
 ```math
@@ -745,7 +745,7 @@ P(X=x_{i},Y=y_{j})=p_{ij}, i,j=1,2,\cdots
 | $y_j$               | $p_{1 j}$ | $p_{2 j}$ | $\cdots$ | $p_{ij}$ | $\cdots$ |
 | $\vdots$            | $\vdots$ | $\vdots$ |          | $\vdots$ |          |
 
-::: info 定义（联合分布函数）
+::: definition 定义（联合分布函数）
 
 离散型随机变量 $(X,Y)$ 的联合分布函数
 
@@ -758,7 +758,7 @@ F (x, y) = P \{X \leq x, Y \leq y \} = \sum_ {x _ {i} \leq x} \sum_ {y _ {j} \le
 
 #### （一）边缘分布
 
-::: info 定义（边缘分布律）
+::: definition 定义（边缘分布律）
 
 设 $(X, Y)$ 是二维离散型随机变量，设其概率分布为
 
@@ -785,7 +785,7 @@ X 的边缘分布函数为： $\displaystyle F_{Y}(x)=P\left\{Y\leq y\right\}=\s
 
 #### （二）条件分布
 
-::: info 定义（条件分布律）
+::: definition 定义（条件分布律）
 
 定义设 $(X,Y)$ 是二维离散型随机变量，对于固定的 $j$ ，若 $P\{Y = y_j\} >0$
 
@@ -804,7 +804,7 @@ P \{Y = y _ {j} \mid X = x _ {i} \} = \frac {P \{X = x _ {i} , Y = y _ {j} \}}{P
 为在 $X = x_{i}$ 条件下随机变量 $Y$ 的条件分布律.
 :::
 
-::: info 定义（独立性）
+::: definition 定义（独立性）
 
 对于二维离散型随机变量 $(X,Y)$ ，则 $X$ 与 $Y$ 相互独立的充要条件是：
 
@@ -817,7 +817,7 @@ P \left\{X = x _ {i}, Y = y _ {j} \right\} = P \left\{X = x _ {i} \right\} \cdot
 
 ### 3.3 二维连续型随机变量及其分布
 
-::: info 定义（二维连续型随机变量）
+::: definition 定义（二维连续型随机变量）
 
 设二维随机变量 $(X, Y)$ 的分布函数为 $F(x, y)$ , 如果存在非负可积的二元函数 $f(x, y)$ , 使得对任意实数 $x, y$ , 有
 
@@ -844,7 +844,7 @@ F (x, y) = P \left\{X \leq x, Y \leq y \right\} = \int_ {- \infty} ^ {x} \int_ {
 
 #### （一）边缘分布
 
-::: info 定义（边缘分布律）
+::: definition 定义（边缘分布律）
 
 设 $(X, Y)$ 是二维连续型随机变量，它的概率密度函数为 $f(x, y)$ ，则由 $X$ 的边缘分布函数 $\displaystyle F_{X}(x) = F(x, +\infty) = \int_{-\infty}^{x}\left[\int_{-\infty}^{+\infty}f(x, y)dy\right]dx$ ，其密度函数为
 
@@ -857,7 +857,7 @@ f _ {X} (x) = F _ {X} ^ {\prime} (x) = \int_ {- \infty} ^ {+ \infty} f (x, y) d 
 
 #### （二）条件分布
 
-::: info 定义（条件分布律）
+::: definition 定义（条件分布律）
 
 设二维随机变量 $(X,Y)$ 的概率密度为 $f(x,y)$ . 若对于固定的 $y, f_{Y}(y) > 0$ , 则称
 
@@ -876,7 +876,7 @@ f _ {Y \mid X} (y | x) = \frac {f (x , y)}{f _ {X} (x)}
 为在 X = x 的条件下 Y 的条件概率密度.
 :::
 
-::: info 定义（独立性）
+::: definition 定义（独立性）
 
 对于二维连续型随机变量 $(X, Y)$ ，则 $X$ 与 $Y$ 相互独立的充要条件是
 
@@ -889,7 +889,7 @@ f (x, y) = f _ {X} (x) \cdot f _ {Y} (y),\quad \forall(x,y)\in \mathbb{R}^{2}
 
 #### （一）二维均匀分布
 
-::: info 定义（二维均匀分布）
+::: definition 定义（二维均匀分布）
 
 设 $D$ 是 $xOy$ 面上的有界区域，其面积为 $A$. 如果二维随机变量 $(X, Y)$ 具有概率密度
 
@@ -904,7 +904,7 @@ f(x, y) = \begin{cases} \dfrac{1}{A}, & (x, y) \in D, \\ 0, & else, \end{cases}
 
 #### （二）二维正态分布
 
-::: info 定义（二维正态分布）
+::: definition 定义（二维正态分布）
 
 若二维随机变量 $(X, Y)$ 的概率密度为
 
@@ -1015,7 +1015,7 @@ f _ {z} (z) = \int_ {- \infty} ^ {+ \infty} \left| \frac {\partial \varphi (y , 
 
 ### 4.1 数学期望与方差
 
-::: info 定义（数学期望）
+::: definition 定义（数学期望）
 
 设离散型随机变量 $X$ 的分布律为 $P\{X=x_{k}\}=p_{k}(k=1,2,\cdots)$ ，若级数 $\displaystyle\sum_{k=1}^{\infty}x_{k}p_{k}$ 绝对收敛，则称该级数为 $X$ 的数学期望或均值，记为 $E(X)$，即
 
@@ -1048,7 +1048,7 @@ E (X) = \int_ {- \infty} ^ {+ \infty} x f (x) d x
 
 - **性质 5（柯西-施瓦茨不等式）：** 设随机变量 $X, Y$ 的 $E(X^2)$ 和 $E(Y^2)$ 都存在，则$[E(XY)]^2 \leq E(X ^2)E(Y^ 2).$
 
-::: info 定义（方差）
+::: definition 定义（方差）
 
 设 $X$ 为一随机变量, 若 $E[(X - E(X))^2]$ 存在, 则称 $E[(X - E(X))^2]$ 为 $X$ 的方差, 记为 $D(X)$ , 即
 
@@ -1150,7 +1150,7 @@ C o v (X, Y) = E (X - E Y) (Y - E Y).
 
 - **性质 7：** $D(X \pm Y) = D(X) + D(Y) \pm 2 Cov(X, Y)$ . 这是因为 $\begin{aligned} D (X \pm Y) &= E [ (X \pm Y) - E (X \pm Y) ] ^ {2} = E [ (X - E X) \pm (Y - E Y) ] ^ {2} \\ &= E (X - E X) ^ {2} + E (Y - E Y) ^ {2} \pm 2 E (X - E X) (Y - E Y) \\ &= D( X) + D (Y) \pm 2 C o v (X, Y) \end{aligned}$
 
-::: info 定义（相关系数）
+::: definition 定义（相关系数）
 
 对于二维随机变量 $(X, Y)$ ，若 $DX \neq 0, DY \neq 0$ ，则称
 
@@ -1204,7 +1204,7 @@ C o v (X, Y) = E (X - E Y) (Y - E Y).
 
  
 
-::: info 定义（矩）
+::: definition 定义（矩）
 
 对于随机变量 $X, Y$，
 
@@ -1237,7 +1237,7 @@ c_{22} &= E\{ (X_2 - EX_2)^2 \} = D(X_2).
 
 称此矩阵为二维随机变量 $(X_1, X_2)$ 的**协方差矩阵**。
 
-::: info 定义（协方差矩阵）
+::: definition 定义（协方差矩阵）
 
 设 $n$ 维随机变量 $(X_1, X_2, \cdots, X_n)$ 关于 $X_1, X_2, \cdots, X_n$ 的二阶中心矩和二阶混合中心矩
 
@@ -1302,7 +1302,7 @@ f(x, y) = \frac{1}{2\pi \sqrt{ \boldsymbol{C} }} \exp\left\{ -\frac{1}{2} (\bold
 
 矩母函数 $g(t)=E(e^{tX}),\ t\in \mathbb{R}$.
 
-::: info 定义（特征函数）
+::: definition 定义（特征函数）
 
 设随机变量 $X$ 的分布函数 $F_{X}(x)$，则 $X$ 的特征函数 $\varphi_X(t)$ 定义为复数 $t$ 的数学期望：
 
@@ -1325,7 +1325,7 @@ f(x, y) = \frac{1}{2\pi \sqrt{ \boldsymbol{C} }} \exp\left\{ -\frac{1}{2} (\bold
 
 - **求矩（Moment）**：如果随机变量 $X$ 的 $k$ 阶矩 $E(X^k)$ 存在，则特征函数在 $t=0$ 处 $k$ 次可导，且有：  $E(X^{k})=\frac{1}{i^{k}}\varphi _{X}^{(k)}(0)$
 
-::: info 定义（分位点）
+::: definition 定义（分位点）
 
 设有分布函数 $F(x)$ ，对给定的 $\alpha (0 < \alpha < 1)$ ，若有
 
@@ -1342,7 +1342,7 @@ P \{X > x _ {\alpha} \} = \alpha
 
  
 
-::: info 定义（依概率收敛）
+::: definition 定义（依概率收敛）
 
 设 $\{X_{n}\}$ 是一随机变量序列，对于常数 $a$，若 $\forall\varepsilon > 0$ ，有
 
@@ -1383,7 +1383,7 @@ P \left\{\left| X - E (X) \right| \geq \varepsilon \right\} \leq {\frac {D (X)}{
 
 #### （二）Khintchine 大数定律
 
-::: info 定理 1（辛钦（Khintchine）大数定律）
+::: theorem 定理 1（辛钦（Khintchine）大数定律）
 
 设 $\{X_{n}\}$ 为一列独立同分布的随机变量序列，且存在相同的数学期望 $E(X_{i}) = \mu$，则 $\forall\varepsilon > 0$，都有
 
@@ -1410,7 +1410,7 @@ P \left\{\left| X - E (X) \right| \geq \varepsilon \right\} \leq {\frac {D (X)}{
 
 作为[定理 1](/probability-statistics#block-not-935dac) 的一个特例，我们有
 
-::: info 定理 2（伯努利大数定律）
+::: theorem 定理 2（伯努利大数定律）
 
 设 $\zeta_{A}$ 是 $n$ 重伯努利试验中事件 $A$ 发生的次数，$p$ 是 $A$ 在每次试验中发生的概率，则 $\forall\varepsilon > 0$ ，都有
 
@@ -1424,7 +1424,7 @@ P \left\{\left| X - E (X) \right| \geq \varepsilon \right\} \leq {\frac {D (X)}{
 
 #### （三）Chebyshev 大数定律
 
-::: info 定理 3（切比雪夫（Chebyshev）大数定律）
+::: theorem 定理 3（切比雪夫（Chebyshev）大数定律）
 
 设  $\{X_{n}\}$  是一列两两不相关的随机变量序列，期望方差均存在，且方差 $DX_{i}$ 一致有界，即 $D(X_{i}) \leq c, i = 1, 2, \cdots$ 则对 $\forall \varepsilon > 0$ ，有
 
@@ -1457,7 +1457,7 @@ P \left\{\left| X - E (X) \right| \geq \varepsilon \right\} \leq {\frac {D (X)}{
 
 ### 5.2 中心极限定理（CLT）
 
-::: info 定义（依分布收敛）
+::: definition 定义（依分布收敛）
 
 设随机变量 $X_{n}$ 和 $X$ 的分布函数分别为 $F_{n}(x)$ 和 $F(x)$，若对于 $F(x)$ 的任一连续点 $x$，有 $\lim_{ n \to \infty } F_{n}(x)=F(x)$
 则称随机变量列  $\{X_{n}\}$ 依分布收敛于随机变量 $X$ ，并记作 $X_{n}\xrightarrow{d}X$
@@ -1487,7 +1487,7 @@ b_{n}\bigl(g(X_{n})-g(a)\bigr)\xrightarrow{d}g'(a)X.
 
 #### （一）Lindeberg–Lévy 定理
 
-::: info 定理 4（列维-林德贝格（Lindeberg–Lévy）中心极限定理）
+::: theorem 定理 4（列维-林德贝格（Lindeberg–Lévy）中心极限定理）
 
 设 $\{X_{n}\}$ 为一列独立同分布的随机变量序列，且具有公共的数学期望 $E(X_{i})=\mu$ 和方差 $D(X_{i})=\sigma^{2}>0, \ \forall i$. 则 $\displaystyle \sum_{i=1}^{n}X_{i}$ 的标准化形式  $\displaystyle\eta_n = \sum_{i=1}^{n} \dfrac{X_i - \mu}{\sigma\sqrt{n}}$ 满足中心极限定理。即对任意 $x \in \mathbb{R}$，有 $\lim_{n\to\infty} F_n(x) = \Phi(x),$ 其中 $F_n(x)$ 为  $\displaystyle\eta_n = \sum_{i=1}^{n} \dfrac{X_i - \mu}{\sigma\sqrt{n}}$ 的分布函数，而 $\displaystyle\Phi(x)=\int_{-\infty}^{x} \frac{1}{\sqrt{ 2\pi }}e^{-t^2/2}dt$ 为标准正态分布 $N(0,1)$ 的分布函数。记为
 
@@ -1532,7 +1532,7 @@ b_{n}\bigl(g(X_{n})-g(a)\bigr)\xrightarrow{d}g'(a)X.
 
 作为 [定理 4](/probability-statistics#block-not-87c108) 的一个特例，我们有
 
-::: info 定理 5（棣莫弗–拉普拉斯（De Moivre–Laplace）定理）
+::: theorem 定理 5（棣莫弗–拉普拉斯（De Moivre–Laplace）定理）
 
 设 $\eta_{n}\sim B(n,p)$，$0 < p < 1$，则有 $\lim_{ n \to \infty }P\left\{ \frac{\eta_{n}-np}{\sqrt{ np(1-p) }}\leq x \right\} =\int_{-\infty}^{x} \frac{1}{\sqrt{ 2\pi }}e^{-t^{2}/2}dt=\Phi(x), \quad \forall x\in \mathbb{R}$
 即 $\frac{\eta_{n}-np}{\sqrt{ np(1-p) }}\xrightarrow{d} N(0,1)$
@@ -1572,7 +1572,7 @@ y_1 = \frac{t_1 - 1/2 - np}{\sqrt{np(1-p)}}, \quad y_2 = \frac{t_2 + 1/2 - np}{\
 
 #### （三）Lyapunov 定理
 
-::: info 定理 6（李雅普诺夫（Lyapunov）定理）
+::: theorem 定理 6（李雅普诺夫（Lyapunov）定理）
 
 设 $\{X_k\}$ 为独立的随机变量序列，且具有数学期望和方差 $E X_k = \mu_k, \quad D(X_k) = \sigma_k^2 < \infty, \quad k = 1, 2, \cdots$ . 记
 
@@ -1597,7 +1597,7 @@ B_n^2 = \sum_{k=1}^{n} \sigma_k^2.
 ```
 :::
 
-::: info 定义（Lindeberg 条件）
+::: definition 定义（Lindeberg 条件）
 
 如果独立随机变量序列 $\{X_n, n \in \mathbb{N}\}$ 同上述定理，并且对任何 $\tau > 0$，都有
 
@@ -1609,7 +1609,7 @@ B_n^2 = \sum_{k=1}^{n} \sigma_k^2.
 则称该随机变量序列满足 **Lindeberg 条件**。
 :::
 
-::: info 定理 7
+::: theorem 定理 7
 
 设随机变量序列 $\{X_n\}$ 满足 Lindeberg 条件，即
 $\lim_{n\to\infty} \frac{1}{B_n^2} \sum_{k=1}^{n} E\bigg[ (X_k - \mu_k)^2 \, \mathbf{1}\big( \Big|X_k - \mu_k\Big| \ge \tau B_n \big) \bigg] = 0,$ 则 $\{X_n\}$ 满足中心极限定理，即下式成立。
@@ -1633,7 +1633,7 @@ $\lim_{n\to\infty} \frac{1}{B_n^2} \sum_{k=1}^{n} E\bigg[ (X_k - \mu_k)^2 \, \ma
 - 其中 $n$ 称为样本容量. 
 - 抽样得到的一组实数记为 $x_{1}, x_{2}, \cdots, x_{n}$ 称为样本观察值, 简称样本值.
 
-::: info 定义（经验分布函数）
+::: definition 定义（经验分布函数）
 
 设 $X_{1}, X_{2}, \cdots, X_{n}$ 为总体 $X$ 的一个样本，其样本值为 $x_{1}, x_{2}, \cdots, x_{n}$ ，则称函数
 
@@ -1657,7 +1657,7 @@ F _ {n} (x) = \frac {\{x _ {1} , x _ {2} , \cdots , x _ {n} \mathrm{中小于或
 F _ {n} (x) = \left\{ \begin{array}{c c} 0, & x <   x _ {1} ^ {*}, \\ \frac {n _ {1} + \cdots + n _ {i}}{n}, & x _ {i} ^ {*} \leq x <   x _ {i + 1} ^ {*}, \quad (i = 1, 2, \dots , l - 1) \\ 1 & x \geq x _ {l} ^ {*}. \end{array} \right.
 ```
 
-::: info 定理  1（格里汶科定理）
+::: theorem 定理  1（格里汶科定理）
 
 对于任意实数 $x$ ，当 $n \to \infty$ 时 $F_{n}(x)$ 以概率 1 一致收敛于分布函数 $F(x)$ .
 
@@ -1706,7 +1706,7 @@ P\left\{  \lim_{ n \to \infty } \sup_{-\infty<x<\infty}|F_{n}(x)-F(x)|=0\right\}
 
 #### （一）$\chi^2$ 分布
 
-::: info 定义（$\chi^2$ 分布）
+::: definition 定义（$\chi^2$ 分布）
 
 设 $X_{1}, X_{2}, \cdots, X_{n}$ 是来自总体 $N(0,1)$ 的样本，则称统计量
 
@@ -1741,7 +1741,7 @@ $\chi^2$ 分布的性质：
 
 #### （二）$t$ 分布
 
-::: info 定义（$t$ 分布）
+::: definition 定义（$t$ 分布）
 
 设 $X \sim N(0,1)$ ， $Y \sim \chi^2(n)$ ，且 $X, Y$ 独立，则称随机变量
 
@@ -1777,7 +1777,7 @@ $t$ 分布的性质：
 
 #### （三）$F$ 分布
 
-::: info 定义（$F$ 分布）
+::: definition 定义（$F$ 分布）
 
 设 $X \sim \chi^2(n_1)$ , $Y \sim \chi^2(n_2)$ , 且 $X, Y$ 独立, 则称随机变量
 
@@ -1854,7 +1854,7 @@ $F$ 分布的性质
 
 #### （一）点估计
 
-::: info 定义（点估计）
+::: definition 定义（点估计）
 
 设总体分布函数 $F(x; \theta)$ 的形式为已知,  但其中 $\theta$ 是待估参数, $X_{1}, X_{2}, \cdots, X_{n}$ 为总体 $X$ 的一个样本, 其样本值为 $x_{1}, x_{2}, \cdots, x_{n}$ . 
 
@@ -1863,7 +1863,7 @@ $F$ 分布的性质
 称 $\hat{\theta} = \theta (X_{1}, X_{2}, \cdots, X_{n})$ 为 $\theta$ 的估计量, $\hat{\theta} = \theta (x_{1}, x_{2}, \cdots, x_{n})$ 为 $\theta$ 的估计值.
 :::
 
-::: info 定义（矩估计）
+::: definition 定义（矩估计）
 
 用样本矩估计同阶的总体矩，用样本矩的函数估计总体矩的函数，这种估计法称为参数的矩估计.
 :::
@@ -1884,7 +1884,7 @@ $F$ 分布的性质
 
 使得当前样本值 $x_{1}, x_{2}, \cdots, x_{n}$ 出现的概率最大的参数值 $\hat{\theta}=\theta(x_{1}, \cdots, x_{n})$ ，作为参数 $\theta$ 的最大似然估计.
 
-::: info 定义（似然函数）
+::: definition 定义（似然函数）
 
 离散型总体 $X$ 设 $P\{X = a_i\} = p(a_i;\theta), i = 1,2,\dots,\theta \in \Theta$ ，则称下函数为该总体的似然函数.
 
@@ -1901,12 +1901,12 @@ L (\theta) = L (x _ {1}, \dots , x _ {n}; \theta) = \prod_ {i = 1} ^ {n} f (x _ 
 
 注：将似然函数 $L(\theta)$ 理解为 “待估函数为 $\theta$ 时，恰好取到样本值 $x_{1},\cdots,x_{n}$ ”的概率.
 
-::: info 定义（最大似然估计）
+::: definition 定义（最大似然估计）
 
 固定样本值 $x_{1}, x_{2}, \cdots, x_{n}$ ，在 $\theta \in \Theta$ 内使似然函数 $L(\theta) = L(x_{1}, \cdots, x_{n}; \theta)$ 达到最大的参数值 $\theta(x_{1}, \cdots, x_{n})$ ，作为参数 $\theta$ 的估计值.
 :::
 
-::: info 定理（最大似然估计不变性）
+::: theorem 定理（最大似然估计不变性）
 
 设 $\hat{\theta}$ 是未知参数 $\theta$ 的最大似然估计，函数 $g(\theta)$ 具有单值反函数，则 $g(\hat{\theta})$ 是参数 $g(\theta)$ 的最大似然估计量.
 :::
@@ -1935,7 +1935,7 @@ L (\theta) = L (x _ {1}, \dots , x _ {n}; \theta) = \prod_ {i = 1} ^ {n} f (x _ 
 
 ### 7.3 区间估计
 
-::: info 定义（置信区间）
+::: definition 定义（置信区间）
 
 设总体 X 的分布中含有一个未知参数 $\theta$ 。若对于给定的概率 $1 - \alpha (0 < \alpha < 1)$ ，存在两个统计量 $\hat{\theta}_{1} = \hat{\theta}_{1}(X_{1}, X_{2}, \cdots, X_{n})$ 与 $\hat{\theta}_{2} = \hat{\theta}_{2}(X_{1}, X_{2}, \cdots, X_{n})$ ，使得
 
@@ -2013,7 +2013,7 @@ P \left\{\hat {\theta} _ {1} \leq \theta \leq \hat {\theta} _ {2} \right\} = 1 -
 
 “小概率事件原理”，即小概率事件在一次试验中几乎不可能发生，如果发生，则有理由认为假设不成立，从而拒绝假设.
 
-::: info 定义（假设检验）
+::: definition 定义（假设检验）
 
 先对总体分布中某些未知参数作某种假设, 然后由所抽取的样本构造合适的统计量, 对假设的真伪进行判断, 并作出接受或拒绝决定的问题, 称为假设检验. 提出的假设称为原假设, 记作 $H_{0}$ , 与原假设对立的假设称为备择假设, 记作 $H_{1}$ .
 :::

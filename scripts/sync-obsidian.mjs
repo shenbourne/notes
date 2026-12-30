@@ -471,11 +471,14 @@ function transformPlainLines(lines, currentEntry, slugForHeading) {
       const rawType = calloutMatch[1].toLowerCase();
       const vpType = CALLOUT_TYPES[rawType] ?? 'info';
       const title = (calloutMatch[2] || calloutMatch[1]).trim();
+      let containerType = vpType;
+      if (title.startsWith('定义')) containerType = 'definition';
+      else if (title.startsWith('定理')) containerType = 'theorem';
       const inner = transformPlainLines(bodyLines, currentEntry, slugForHeading)
         .join('\n')
         .replace(/\n{3,}/g, '\n\n')
         .trim();
-      output.push('', `::: ${vpType} ${title}`, '', inner, ':::', '');
+      output.push('', `::: ${containerType} ${title}`, '', inner, ':::', '');
       continue;
     }
     for (const imageLine of transformImagesOnLine(line)) {
