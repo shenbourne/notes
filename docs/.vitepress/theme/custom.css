@@ -1,0 +1,172 @@
+.vp-doc {
+  overflow-wrap: break-word;
+}
+
+.vp-doc .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 0.4rem 0;
+}
+
+.vp-doc .katex-block {
+  margin: 1rem 0;
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4,
+.vp-doc h5,
+.vp-doc h6,
+.vp-doc .katex-block,
+.vp-doc .katex-display,
+.vp-doc hr,
+.vp-doc .custom-block,
+.vp-doc table {
+  clear: both;
+}
+
+.vp-doc ul,
+.vp-doc ol {
+  overflow: visible;
+}
+
+.vp-doc li {
+  overflow-wrap: break-word;
+}
+
+.vp-doc table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1rem 0 1.5rem;
+}
+
+.vp-doc .custom-block {
+  margin: 1.25rem 0;
+}
+
+.vp-doc .custom-block .katex-display {
+  clear: none;
+}
+
+.obsidian-image {
+  max-width: 100%;
+  margin: 1.25rem auto;
+}
+
+.obsidian-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+.obsidian-image--center,
+.obsidian-image--wrap-block {
+  float: none;
+  text-align: center;
+}
+
+.vp-doc img.obsidian-image--table,
+.vp-doc img.obsidian-image--list-inline {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0.25rem 0.4rem;
+}
+
+@media (min-width: 641px) {
+  .obsidian-image--wrap-right {
+    float: right;
+    width: min(var(--image-wrap-width, 240px), 45%);
+    max-width: 45%;
+    margin: 0.25rem 0 1rem 1.5rem;
+  }
+
+  .obsidian-image--wrap-left {
+    float: left;
+    width: min(var(--image-wrap-width, 240px), 45%);
+    max-width: 45%;
+    margin: 0.25rem 1.5rem 1rem 0;
+  }
+
+  .obsidian-image--wrap-right img,
+  .obsidian-image--wrap-left img {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .obsidian-image--wrap-right,
+  .obsidian-image--wrap-left {
+    float: none;
+    width: min(var(--image-wrap-width, 240px), 100%);
+    max-width: 100%;
+    margin: 1rem auto;
+  }
+
+  .obsidian-image--wrap-right img,
+  .obsidian-image--wrap-left img {
+    width: auto;
+    max-width: 100%;
+  }
+}
+
+.notes-intro {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+}
+
+.notes-group {
+  margin-top: 36px;
+}
+
+.notes-group h2 {
+  margin: 0 0 16px;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 1.45rem;
+  letter-spacing: 0.01em;
+}
+
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+}
+
+.note-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s, background-color 0.2s;
+}
+
+.note-card:hover {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-brand-1);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.note-card strong {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.note-card span {
+  color: var(--vp-c-text-2);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
