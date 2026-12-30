@@ -189,6 +189,45 @@ function imageInfo(altRaw, url) {
   return { alt: baseAlt, url, width, wrapRight, wrapLeft, wrapBlock, gap0 };
 }
 
+function quotePrefix(line) {
+  return line.match(/^[ \t]*(?:>[ \t]*)+/)?.[0] ?? '';
+}
+
+function normalizeTableSpacing(text, onFix) {
+  const lines = text.split('\n');
+  const fenceLines = new Set();
+  for (const { type, map } of layoutParser.parse(text, {})) {
+    if (type !== 'fence' || !map) continue;
+    for (let line = map[0]; line < map[1]; line += 1) fenceLines.add(line);
+  }
+  const output = [];
+  let inMath = false;
+  const contents = lines.map((line) => line.slice(quotePrefix(line).length).trim());
+  const delimiter = /^\|[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)*\|?$/;
+  for (let index = 0; index < lines.length; index += 1) {
+    output.push(lines[index]);
+    if (fenceLines.has(index)) continue;
+    if (!inMath && contents[index].startsWith('|') && delimiter.test(contents[index + 1] ?? '')) {
+      const prefix = quotePrefix(lines[index]);
+      const depth = prefix.replace(/[^>]/g, '').length;
+      while (contents[index + 1]?.startsWith('|') && !fenceLines.has(index + 1) &&
+        quotePrefix(lines[index + 1]).replace(/[^>]/g, '').length === depth) {
+        index += 1;
+        output.push(lines[index]);
+      }
+      const nextContent = contents[index + 1];
+      if (nextContent && !nextContent.startsWith('|') && !/^:{3,}$/.test(nextContent)) {
+        output.push(prefix.trimEnd());
+        onFix?.(nextContent.slice(0, 40));
+      }
+      continue;
+    }
+    const delimiters = contents[index].replace(/`[^`\n]*`/g, '').match(/(?<!\\)\$\$/g)?.length ?? 0;
+    if (delimiters % 2 === 1) inMath = !inMath;
+  }
+  return output.join('\n');
+}
+
 function buildImageMarkup(info, mode) {
   const src = escapeHtml(info.url);
   const alt = escapeHtml(info.alt);
@@ -477,7 +516,7 @@ function normalizeLinks(text, slugForHeading) {
   });
 }
 
-export function transformNote(rawMarkdown, entry, slugForHeading) {
+export function transformNote(rawMarkdown, entry, slugForHeading, onTableSpacingFix) {
   const body = stripFrontmatter(rawMarkdown);
   const codeBlocks = [];
   const inlineCodes = [];
@@ -490,13 +529,15 @@ export function transformNote(rawMarkdown, entry, slugForHeading) {
       return `\n\n${token}\n\n`;
     },
   );
+  protectedText = normalizeTableSpacing(protectedText, onTableSpacingFix);
   protectedText = protectedText.replace(/`[^`\n]*`/g, (span) => {
     const token = `\uE000INLINECODE${inlineCodes.length}\uE001`;
     inlineCodes.push(span);
     return token;
   });
-
-  const structured = transformPlainLines(protectedText.split('\n')).join('\n').replace(/\n{3,}/g, '\n\n');
+  const structured = transformPlainLines(protectedText.split('\n'))
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n');
   const transformed = normalizeLinks(
     normalizeMath(transformWikilinks(structured, entry, slugForHeading)),
     slugForHeading,
@@ -526,10 +567,13 @@ export async function syncObsidian({ sourceDir, rootDir = ROOT_DIR, log = consol
 
   const summary = [];
   const pendingWrites = [];
+  const tableSpacingFixes = [];
   for (const entry of NOTES) {
     const sourcePath = path.resolve(src, entry.rel);
     const raw = fs.readFileSync(sourcePath, 'utf8');
-    const output = transformNote(raw, entry, slugForHeading);
+    const output = transformNote(raw, entry, slugForHeading, (preview) => {
+      tableSpacingFixes.push({ dest: entry.dest, preview });
+    });
     const destAbs = path.join(rootDir, entry.dest);
     pendingWrites.push({ destAbs, output });
     summary.push({
@@ -550,6 +594,15 @@ export async function syncObsidian({ sourceDir, rootDir = ROOT_DIR, log = consol
       log(`已同步 ${item.title} <- ${path.relative(src, item.source)} (${item.images} 图, wrap-right ${item.wrapRight}) -> ${item.dest}`);
     }
     log(`共同步 ${summary.length} 篇笔记，来源：${src}`);
+    log(`表格后缺空行修复：${tableSpacingFixes.length} 处`);
+    const groupedFixes = new Map();
+    for (const fix of tableSpacingFixes) {
+      if (!groupedFixes.has(fix.dest)) groupedFixes.set(fix.dest, []);
+      groupedFixes.get(fix.dest).push(fix.preview);
+    }
+    for (const [dest, previews] of groupedFixes) {
+      log(`  - ${dest}（${previews.length} 处）：后续行如「${previews.join('」「')}」`);
+    }
   }
   return summary;
 }

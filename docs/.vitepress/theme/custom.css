@@ -1,6 +1,34 @@
+:root {
+  --vp-layout-max-width: 1760px;
+  --vp-sidebar-width: 344px;
+  --notes-layout-gutter: max(0px, calc((100vw - var(--vp-layout-max-width)) / 2));
+}
+
 .VPDoc .content-container,
 .VPDoc.has-aside .content-container {
-  max-width: 700px !important;
+  max-width: 900px !important;
+}
+
+@media (min-width: 1280px) {
+  .VPDoc.has-sidebar .container .content {
+    min-width: 0;
+  }
+
+  .VPDoc.has-sidebar .aside {
+    flex: 0 0 256px;
+  }
+}
+
+@media (min-width: 1440px) {
+  #VPContent.has-sidebar {
+    padding-left: calc(var(--vp-sidebar-width) + var(--notes-layout-gutter));
+    padding-right: var(--notes-layout-gutter);
+  }
+
+  .Layout aside.VPSidebar {
+    width: calc(var(--vp-sidebar-width) + var(--notes-layout-gutter));
+    padding-left: calc(32px + var(--notes-layout-gutter));
+  }
 }
 
 .vp-doc {
@@ -11,7 +39,7 @@
   overflow-x: auto;
   overflow-y: hidden;
   max-width: 100%;
-  padding: 0.4rem 0;
+  padding: 0.4rem 0.25rem;
 }
 
 .vp-doc .katex-block {
@@ -62,7 +90,8 @@
 
 .vp-doc table .katex-display {
   margin: 0.25em 0;
-  padding: 0.1em 0;
+  padding: 0.1em 0.25rem;
+  overflow: visible;
 }
 
 .vp-doc .custom-block {

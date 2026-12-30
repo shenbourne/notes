@@ -43,6 +43,7 @@ title: "「概率统计」复习笔记"
 | 差    | $A - B$                                   | A 发生，B 不发生                           |
 | 互斥   | $AB = \varnothing$                        | A 与 B 不能同时发生                          |
 | 对立   | $A \cup B = \Omega$ 且 $AB = \varnothing$  | A 与 B 中有且只有一个发生， $B=\bar{A}=\Omega-A$ |
+
 **基本运算律：**
 
 1. 交换律：$A \cup B = B \cup A$，$AB = BA$
@@ -2230,6 +2231,7 @@ P \left\{\hat {\theta} _ {1} \leq \theta \leq \hat {\theta} _ {2} \right\} = 1 -
 | $\sigma^2$ 未知 | $$\begin{gathered}\mu=\mu_0\\\mu\leq\mu_0\\\mu\geq\mu_0\end{gathered}$$                               | $$\begin{gathered}\mu\neq\mu_0\\\mu>\mu_0\\\mu<\mu_0\end{gathered}$$                               | $$T=\frac{\overline{X}-\mu_0}{S/\sqrt{n}}\\ \\\sim t(n-1)$$          | $$\begin{gathered}\lvert T\rvert>t_{\alpha/2}(n-1)\\T>t_\alpha(n-1)\\T<-t_\alpha(n-1)\end{gathered}$$                                            |
 | $\mu$ 已知      | $$\begin{gathered}\sigma^2=\sigma_0^2\\\sigma^2\leq\sigma_0^2\\\sigma^2\geq\sigma_0^2\end{gathered}$$ | $$\begin{gathered}\sigma^2\neq\sigma_0^2\\\sigma^2>\sigma_0^2\\\sigma^2<\sigma_0^2\end{gathered}$$ | $$Q=\frac{\sum_{i=1}^{n}(X_i-\mu)^2}{\sigma_0^2}\\ \\\sim\chi^2(n)$$ | $$\begin{gathered}Q<\chi_{1-\alpha/2}^2(n)\;\text{或}\;Q>\chi_{\alpha/2}^2(n)\\Q>\chi_\alpha^2(n)\\Q<\chi_{1-\alpha}^2(n)\end{gathered}$$         |
 | $\mu$ 未知      | $$\begin{gathered}\sigma^2=\sigma_0^2\\\sigma^2\leq\sigma_0^2\\\sigma^2\geq\sigma_0^2\end{gathered}$$ | $$\begin{gathered}\sigma^2\neq\sigma_0^2\\\sigma^2>\sigma_0^2\\\sigma^2<\sigma_0^2\end{gathered}$$ | $$Q=\frac{(n-1)S^2}{\sigma_0^2}\\ \\\sim\chi^2(n-1)$$                | $$\begin{gathered}Q<\chi_{1-\alpha/2}^2(n-1)\;\text{或}\;Q>\chi_{\alpha/2}^2(n-1)\\Q>\chi_\alpha^2(n-1)\\Q<\chi_{1-\alpha}^2(n-1)\end{gathered}$$ |
+
 > **对于正态总体下均值 $\mu$ 的检验**（$U$ 检验、$T$ 检验）
 > 
 > 1) 提出假设：$H_{0}:\mu=\mu_{0},\ H_{1}:\mu\neq \mu_{0}$
@@ -2261,3 +2263,5 @@ P \left\{\hat {\theta} _ {1} \leq \theta \leq \hat {\theta} _ {2} \right\} = 1 -
 注：其中 $\displaystyle S_{w} = \sqrt{\frac{(n_{1} - 1)S_{1}^{2} + (n_{2} - 1)S_{2}^{2}}{n_{1} + n_{2} - 2}}$
 
 ## 9 方差分析与回归分析
+
+### 9.

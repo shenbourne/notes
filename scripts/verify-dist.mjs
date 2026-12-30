@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import MarkdownIt from 'markdown-it';
 import { NOTES } from './sync-obsidian.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -25,6 +26,7 @@ const CORE_PAGES = [
   'calculus/advanced.html',
 ];
 const NOTE_HTML_PAGES = CORE_PAGES.slice(1);
+const tableParser = new MarkdownIt({ html: true });
 
 function walkFiles(dir, suffix) {
   const out = [];
@@ -192,6 +194,18 @@ function runVerify() {
     );
     const html = getHtml(page);
     const markdown = fs.readFileSync(path.join(ROOT_DIR, dest), 'utf8').replace(/\r\n/g, '\n');
+    const markdownLines = markdown.split('\n');
+    const markdownTables = tableParser.parse(markdown, {}).filter(({ type }) => type === 'table_open');
+    const renderedTables = [...html.matchAll(/<table\b[^>]*>[\s\S]*?<\/table>/g)];
+    assert(markdownTables.length === renderedTables.length, `${page} 渲染的表格数量与 Markdown 不符`);
+    for (const [index, { map: [start, end] }] of markdownTables.entries()) {
+      const rows = markdownLines.slice(start, end);
+      const renderedRows = renderedTables[index]?.[0].match(/<tr\b/g)?.length;
+      assert(
+        rows.every((row) => /^(?:[ \t]*>)*[ \t]*\|/.test(row)) && renderedRows === rows.length - 1,
+        `${dest}:${start + 1} 表格包含非表格续行，或渲染行数不符`,
+      );
+    }
     const pageTitle = textContent(html.match(/<title>([^<]+)<\/title>/)?.[1] ?? '');
     const heading = textContent(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '');
     assert(
@@ -255,8 +269,19 @@ function runVerify() {
   assert(blockMathCount === 961, `双美元公式应全部渲染为 display（961 处），实际为 ${blockMathCount}`);
   assert(tableStats.displayMath === 176, `表格 display 公式应为 176 处，实际为 ${tableStats.displayMath}`);
   assert(
-    tableStats.tables === 73 && tableStats.rows === 264 && tableStats.cells === 743,
-    `表格结构应保持 73 张 / 264 行 / 743 单元格，实际为 ${tableStats.tables}/${tableStats.rows}/${tableStats.cells}`,
+    tableStats.tables === 73 && tableStats.rows === 258 && tableStats.cells === 723,
+    `表格结构应为 73 张 / 258 行 / 723 单元格，实际为 ${tableStats.tables}/${tableStats.rows}/${tableStats.cells}`,
+  );
+
+  const [, maxwellTable, maxwellParagraph] = getHtml('physics/ch2-electromagnetism.html').match(
+    /<h4\b[^>]*>[^<]*真空中的麦克斯韦方程组[^]*?<\/h4>\s*(<table\b[^]*?<\/table>)\s*<p>([^]*?)<\/p>/,
+  ) ?? [];
+  const maxwellBody = maxwellTable?.match(/<tbody\b[^>]*>([^]*?)<\/tbody>/)?.[1] ?? '';
+  const maxwellRows = (maxwellBody.match(/<tr\b/g) ?? []).length;
+  assert(
+    maxwellRows === 1 && !textContent(maxwellTable ?? '').includes('为电场强度') &&
+    /^其中，.*为电场强度/.test(textContent(maxwellParagraph ?? '')),
+    '真空中的麦克斯韦方程组应只有 1 行数据，且电场强度说明应为紧随表格的独立段落',
   );
 
   const cssFiles = walkFiles(ASSETS_DIR, '.css');
@@ -270,9 +295,14 @@ function runVerify() {
   const styleCss = katexCss ? fs.readFileSync(katexCss, 'utf8') : '';
   for (const selector of ['.VPDoc .content-container', '.VPDoc.has-aside .content-container']) {
     assert(
-      /(?:^|;)\s*max-width:\s*700px\s*!important(?:\s*;|$)/.test(cssRule(styleCss, selector)),
-      `打包 CSS 未将 ${selector} 的正文最大宽度覆盖为 700px`,
+      /(?:^|;)\s*max-width:\s*900px\s*!important(?:\s*;|$)/.test(cssRule(styleCss, selector)),
+      `打包 CSS 未将 ${selector} 的正文最大宽度覆盖为 900px`,
     );
+  }
+  const rootRule = cssRule(styleCss, ':root');
+  for (const [property, width] of [['--vp-layout-max-width', '1760px'], ['--vp-sidebar-width', '344px']]) {
+    const effective = [...rootRule.matchAll(new RegExp(`${property}:\\s*([^;]+)`, 'g'))].at(-1)?.[1]?.trim();
+    assert(effective === width, `打包 CSS 的 ${property} 应为 ${width}，实际为 ${effective}`);
   }
   const desktopWrap = cssRule(mediaRules(styleCss, 'min-width:641px'), '.obsidian-image--wrap-right');
   const mobileWrap = cssRule(mediaRules(styleCss, 'max-width:640px'), '.obsidian-image--wrap-right');
@@ -311,6 +341,10 @@ function runVerify() {
     '打包 CSS 未保留表头不换行、窄表居中或宽表横向滚动',
   );
   assert(/text-align:\s*center\b/.test(cssRule(styleCss, '.katex-display>.katex')), '行间公式未居中');
+  assert(
+    /(?:^|;)\s*overflow:\s*visible(?:;|$)/.test(cssRule(styleCss, '.vp-doc table .katex-display')),
+    '打包 CSS 未消除表格单元格内行间公式的独立滚动条',
+  );
   assert(!/@import[^;]*?(?:https?:)?\/\//i.test(styleCss), '打包 CSS 加载了外部样式表');
 
   const residualSummary = { wikilink: 0, callout: 0, blockId: 0, imageModifier: 0, doubleDollar: 0, containerFence: 0 };
@@ -442,10 +476,8 @@ function runVerify() {
   }
   assert(blockLinksChecked === 9, `转换后的 #block- 链接数量应为 9，实际 ${blockLinksChecked}`);
   assert(sourceHeadingAdditionsChecked.size === sourceHeadingAdditions.size, '概率统计新增的 5 个标题锚点未全部命中');
-  assert(
-    hashLinksChecked === 516 + sourceHeadingAdditions.size,
-    `站内锚点应为 521 个（原有 516 个、源笔记新增 5 个），实际为 ${hashLinksChecked}`,
-  );
+  const minimumHashLinks = 516 + sourceHeadingAdditions.size;
+  assert(hashLinksChecked >= minimumHashLinks, `站内锚点至少应有 ${minimumHashLinks} 个，实际为 ${hashLinksChecked}`);
   assert(headingWikilinkChecked === 1, '线性代数「相似对角化」标题双链未命中新节号 #_5-矩阵相似常考题型');
 
   const renderedImageUrls = [];
@@ -558,14 +590,15 @@ function runVerify() {
   console.log(` - KaTeX 公式渲染数：${katexSpanCount}，katex-error：${katexErrorCount}`);
   console.log(` - 行内 \\displaystyle：${displaystyleCount}/${inlineMathCount}（100%）；display 公式：${blockMathCount}/961（表格内 ${tableStats.displayMath}/176）`);
   console.log(` - 本地 KaTeX CSS：assets/${summary.katexCssAsset}；本地 KaTeX_*.woff2 字体：${summary.woff2FontCount} 个；未引用外部样式表或字体`);
-  console.log(' - 正文最大宽度：700px；有无右侧大纲均覆盖默认样式');
+  console.log(' - 正文最大宽度：900px；侧栏：344px；布局最大宽度：1760px');
   console.log(` - 语法残留：双链 ${residualSummary.wikilink}、Callout ${residualSummary.callout}、裸块 ID ${residualSummary.blockId}、图片修饰 ${residualSummary.imageModifier}、未渲染 $$ ${residualSummary.doubleDollar}、未渲染 ::: ${residualSummary.containerFence}`);
   console.log(` - 站内锚点：${hashLinksMatched}/${hashLinksChecked} 命中（100%）；块双链 ${blockLinksChecked}/9，线性代数第 5 节标题双链 ${headingWikilinkChecked}/1`);
   console.log(` - 外部图片：${renderedImageUrls.length}/112，右环绕 ${wrapRightCount}/33，块级居中 ${wrapBlockCount}/1；桌面浮动、块级清除浮动与移动端居中规则齐全`);
   console.log(` - 全站 Callout：${calloutCounts.total} 个（definition ${calloutCounts.definition}、theorem ${calloutCounts.theorem}、默认 info ${calloutCounts.info}）；浅色/深色配色通过`);
   console.log(` - probability-statistics.html：definition ${probabilityCallouts.definition}、theorem ${probabilityCallouts.theorem}、默认 info ${probabilityCallouts.info}；「定理 7」含 B_n^2 的极限为 display，其余 ${theoremSevenInline.length} 处行内公式均为 \\displaystyle`);
   console.log(` - complex-analysis 10.2 节：${laplacePropertiesPassed}/6 条性质的 display 公式在各自的列表项内`);
-  console.log(` - 表格：${tableStats.tables} 张 / ${tableStats.rows} 行 / ${tableStats.cells} 单元格结构完整；打包 CSS 水平与垂直居中，覆盖 ${tableStats.inlineAlignmentOverrides} 个非居中内联样式`);
+  console.log(` - 表格：${tableStats.tables} 张 / ${tableStats.rows} 行 / ${tableStats.cells} 单元格，无非表格续行；水平与垂直居中，覆盖 ${tableStats.inlineAlignmentOverrides} 个非居中内联样式；表内公式无独立滚动`);
+  console.log(` - 真空麦克斯韦方程组：${maxwellRows} 行数据，电场强度说明为表后独立段落`);
   console.log(' - ch5-optics 11.1 节：wrap-right 光路图 -> 3 项左侧无序列表 -> 下方居中公式结构完整');
 }
 

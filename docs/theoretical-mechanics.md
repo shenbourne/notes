@@ -197,6 +197,7 @@ $\quad$
 | 直角坐标系 $(\hat{i},\hat{j},\hat{k})$ | $\vec{r}=x \hat{i}+y\hat{j}+z\hat{k}$ | $\vec{v}=\dot{x}\hat{i}+\dot{y}\hat{j}+\dot{z}\hat{k}$ |                     $\vec{a}=\ddot{x}\hat{i}+\ddot{y}\hat{j}+\ddot{z}\hat{k}$                      |
 |   极坐标系 $(\hat{r},\hat{\theta})$   |          $\vec{r}=r\hat{r}$           |  $\vec{v}=\dot{r}\hat{r}+r \dot{\theta}\hat{\theta}$   | $\vec{a}=( \ddot{r}-r \dot{\theta}^{2})\hat{r}+(r \ddot{\theta}+2\dot{r}\dot{\theta})\hat{\theta}$ |
 |   自然坐标系 $(\hat{\tau},\hat{n})$    |                  $-$                  |                 $\vec{v}=v\hat{\tau}$                  |                       $\vec{a}=\dot{v}\hat{\tau}+\dfrac{v^{2}}{\rho}\hat{n}$                       |
+
 **自然坐标系** 的加速度 $\vec{a}$ 可分为切向加速度 $\vec{a}_{\tau}=\dot{v}\hat{\tau}$ 与径向加速度 $\vec{a}_{n}=\dfrac{v^{2}}{\rho}\hat{n}$ .
 其中 $v$ 为质点速度大小，$\rho$ 为曲率半径.  $\vec{a}_{\tau}$ 控制速度大小变化；$\vec{a}_{n}$ 控制速度方向变化.
 
@@ -216,6 +217,7 @@ $\quad$
 
 | 一般形式 | 角度 $\vec{\varphi}$ | 角速度 $\vec{\omega}=\dot{\vec{\varphi}}$ | 角加速度 $\vec{\beta}=\dot{\vec{\omega}}=\ddot{\vec{\varphi}}$ |
 | :--: | :----------------: | :------------------------------------: | :--------------------------------------------------------: |
+
 角速度 $\vec{\omega}$、角加速度 $\vec{\alpha}$ 依右手螺旋定则确定方向.
 
 **定轴转动刚体上点的运动**
@@ -362,6 +364,7 @@ v=\omega R, \quad  \quad a_{\tau}=\beta R, \quad  \quad a_{n}=\omega^{2}R=\frac{
 |                                      积分形式                                      |                                        微分形式                                         |
 | :----------------------------------------------------------------------------: | :---------------------------------------------------------------------------------: |
 | $$\Delta \vec{p}= m\Delta \vec{v}_{C}=\sum \int \vec{F}_{i}^{(e)}\mathrm{d}t$$ | $$\frac{ \mathrm{d} \vec{p} }{ \mathrm{d} t }=m\vec{a}_{C}=\sum \vec{F}_{i}^{(e)}$$ |
+
 - 利用**质心运动定理** $\displaystyle m\vec{a}_{C}=\sum\vec{F}^{(e)}_{i}$，可快速判断质心的运动情况，另外也常用于求约束力。
 
 **质点系动量守恒**
@@ -574,6 +577,7 @@ m\vec{a}_{C}= \vec{F}^{(e)},  \quad  \quad J_{C}\vec{\beta}= \vec{M}^{(e)}_{C}
 | ------------------------------------------------------ | ----------------------------------------------------------------- |
 | $$\vec{p}_{2}-\vec{p}_{1}=\sum I_{i}^{(*)}$$           | $$\vec{L}_{O_{2}}-\vec{L}_{O_{1}}=\sum \vec{M}_{O}(I_{i}^{(*)})$$ |
 | $$m\vec{v}_{C_{2}}-m\vec{v}_{C_{1}}=\sum I_{i}^{(*)}$$ | $$\vec{L}_{C_{2}}-\vec{L}_{C_{1}}=\sum \vec{M}_{C}(I_{i}^{(*)})$$ |
+
 **打击中心**：
 
 对于具有质量对称平面的定轴转动刚体（转轴 $O$ 垂直于对称面），当外碰撞冲量 $\vec{I}$ 作用在质量对称面内且垂直于 $OC$ 连线时，若使**转轴轴承处不产生附加碰撞约束冲量**（$\vec{I}_{Ox}=\vec{I}_{Oy}=\vec{0}$），冲量作用线与 $OC$ 延长线的交点 $K$ 称为**打击中心**。
