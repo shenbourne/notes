@@ -9,6 +9,17 @@
   max-width: 900px !important;
 }
 
+:is(.VPDocAsideOutline, .VPLocalNavOutlineDropdown) .outline-link > * {
+  pointer-events: none;
+}
+
+:is(.VPDocAsideOutline, .VPLocalNavOutlineDropdown) .outline-link .katex {
+  font-size: 0.92em;
+  line-height: 1.1;
+  vertical-align: baseline;
+  color: inherit;
+}
+
 @media (min-width: 1280px) {
   .VPDoc.has-sidebar .container .content {
     min-width: 0;

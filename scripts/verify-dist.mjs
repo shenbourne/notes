@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import MarkdownIt from 'markdown-it';
 import { NOTES } from './sync-obsidian.mjs';
 
@@ -123,7 +123,11 @@ function collectMath(html) {
     /(<span class="katex-display">)?<span class="katex"><span class="katex-mathml">(<math\b[^>]*>(?:(?!<\/math>)[\s\S])*<\/math>)/g,
   )].map(([, display, math]) => {
     const annotation = math.match(/<annotation encoding="application\/x-tex">([\s\S]*?)<\/annotation>/);
-    return { display: Boolean(display), tex: annotation && decodeEntities(annotation[1]) };
+    return {
+      display: Boolean(display),
+      tex: annotation && decodeEntities(annotation[1]),
+      mathmlDisplaystyle: /<mstyle\b[^>]*\bdisplaystyle="true"/.test(math),
+    };
   });
 }
 
@@ -153,7 +157,7 @@ function extractImgSourcesFromMarkdown() {
   return urls.sort();
 }
 
-function runVerify() {
+async function runVerify() {
   if (!fs.existsSync(DIST_DIR)) throw new Error(`未找到构建目录：${DIST_DIR}，请先运行 npm run docs:build`);
   const errors = [];
   const assert = (condition, message) => {
@@ -225,6 +229,10 @@ function runVerify() {
   let inlineMathCount = 0;
   let displaystyleCount = 0;
   let blockMathCount = 0;
+  const mathHeadings = new Map();
+  const headingCounts = new Map();
+  const mathmlPattern = /<span class="katex-mathml"><math\b[^]*?<\/math><\/span>/g;
+  const latexCommand = /\\+[A-Za-z]+/;
   const tableStats = { tables: 0, rows: 0, cells: 0, displayMath: 0, inlineAlignmentOverrides: 0 };
   for (const file of allHtmlFiles) {
     const rel = path.relative(DIST_DIR, file).replace(/\\/g, '/');
@@ -233,7 +241,28 @@ function runVerify() {
     const renderedCount = (html.match(/class="katex(?:\s|")/g) ?? []).length;
     const formulas = collectMath(html);
     const inlineFormulas = formulas.filter(({ display }) => !display);
-    const styledInlineCount = inlineFormulas.filter(({ tex }) => hasDisplaystyle(tex)).length;
+    let headingDisplaystyleCount = 0;
+    let headingMathCount = 0;
+    for (const [, , attrs, body] of html.matchAll(/<h([1-6])\b([^>]*)>([^]*?)<\/h\1>/g)) {
+      const headingFormulas = collectMath(body);
+      if (!headingFormulas.length) continue;
+      const id = [...collectIds(`<h2${attrs}>`)][0];
+      const title = textContent(body.replace(mathmlPattern, ''));
+      assert(id && title && !latexCommand.test(title) && !/<annotation\b/i.test(body),
+        `${rel} 的公式标题缺少锚点、可读文字，或泄露 LaTeX 注释`);
+      for (const formula of headingFormulas.filter(({ display }) => !display)) {
+        headingMathCount += 1;
+        if (formula.tex === null && formula.mathmlDisplaystyle) headingDisplaystyleCount += 1;
+      }
+      mathHeadings.set(`/${rel.replace(/\.html$/, '')}#${id}`, title);
+      headingCounts.set(rel, (headingCounts.get(rel) ?? 0) + 1);
+    }
+    assert(
+      inlineFormulas.filter(({ tex }) => tex === null).length === headingMathCount,
+      `${rel} 有标题外行内公式缺少 TeX 注释，或标题内公式未清除 TeX 注释`,
+    );
+    const styledInlineCount =
+      inlineFormulas.filter(({ tex }) => hasDisplaystyle(tex)).length + headingDisplaystyleCount;
     katexSpanCount += renderedCount;
     inlineMathCount += inlineFormulas.length;
     displaystyleCount += styledInlineCount;
@@ -241,7 +270,7 @@ function runVerify() {
     assert(formulas.length === renderedCount, `${rel} 存在无法分类的 KaTeX 公式`);
     assert(
       styledInlineCount === inlineFormulas.length,
-      `${rel} 的行内公式仅有 ${styledInlineCount}/${inlineFormulas.length} 带有有效的 \\displaystyle 注释`,
+      `${rel} 的行内公式仅有 ${styledInlineCount}/${inlineFormulas.length} 使用有效的 \\displaystyle`,
     );
     for (const [table] of html.matchAll(/<table\b[^>]*>[\s\S]*?<\/table>/g)) {
       tableStats.tables += 1;
@@ -267,6 +296,34 @@ function runVerify() {
   assert(katexErrorCount === 0, `katex-error 数量应为 0，实际为 ${katexErrorCount}`);
   assert(inlineMathCount === 4481, `单美元行内公式应为 4481 处，实际为 ${inlineMathCount}`);
   assert(blockMathCount === 961, `双美元公式应全部渲染为 display（961 处），实际为 ${blockMathCount}`);
+  assert(
+    mathHeadings.size === 16 && headingCounts.get('probability-statistics.html') === 14 &&
+    headingCounts.get('physics/ch4-waves.html') === 1 && headingCounts.get('physics/ch5-optics.html') === 1,
+    '公式标题分布应为概率统计 14 处、振动与波 1 处、光学 1 处',
+  );
+  const searchAssets = walkFiles(ASSETS_DIR, '.js')
+    .filter((file) => /^@localSearchIndexroot\..+\.js$/.test(path.basename(file)));
+  assert(searchAssets.length === 1, `预期唯一 root 本地搜索索引，实际为 ${searchAssets.length}`);
+  if (searchAssets.length === 1) {
+    try {
+      const asset = searchAssets[0];
+      const { default: payload } = await import(pathToFileURL(asset).href);
+      const { documentIds, storedFields, index } = JSON.parse(payload);
+      assert(
+        !/\\+displaystyle\b/.test(fs.readFileSync(asset, 'utf8')) &&
+        index.every(([term]) => !/^displaystyle\d*$/.test(term)),
+        '本地搜索索引泄露了 \\displaystyle',
+      );
+      const titlesById = new Map(Object.entries(documentIds).map(([key, id]) => [id, storedFields[key]?.title]));
+      for (const [id, title] of mathHeadings) {
+        const stored = titlesById.get(id);
+        assert(typeof stored === 'string' && textContent(stored) === title && !latexCommand.test(stored),
+          `${id} 的搜索标题不完整或泄露 LaTeX`);
+      }
+    } catch (error) {
+      assert(false, `无法核验本地搜索索引：${error.message}`);
+    }
+  }
   assert(tableStats.displayMath === 176, `表格 display 公式应为 176 处，实际为 ${tableStats.displayMath}`);
   assert(
     tableStats.tables === 73 && tableStats.rows === 258 && tableStats.cells === 723,
@@ -589,6 +646,7 @@ function runVerify() {
   console.log(` - 规范标题与路由：${verifiedNotes}/14 篇；frontmatter、<title>、一级标题、顶部导航、侧栏和首页卡片一致`);
   console.log(` - KaTeX 公式渲染数：${katexSpanCount}，katex-error：${katexErrorCount}`);
   console.log(` - 行内 \\displaystyle：${displaystyleCount}/${inlineMathCount}（100%）；display 公式：${blockMathCount}/961（表格内 ${tableStats.displayMath}/176）`);
+  console.log(` - 公式标题：${mathHeadings.size}/16（概率统计 14、振动与波 1、光学 1）；本地搜索标题完整，零 LaTeX 源码泄露`);
   console.log(` - 本地 KaTeX CSS：assets/${summary.katexCssAsset}；本地 KaTeX_*.woff2 字体：${summary.woff2FontCount} 个；未引用外部样式表或字体`);
   console.log(' - 正文最大宽度：900px；侧栏：344px；布局最大宽度：1760px');
   console.log(` - 语法残留：双链 ${residualSummary.wikilink}、Callout ${residualSummary.callout}、裸块 ID ${residualSummary.blockId}、图片修饰 ${residualSummary.imageModifier}、未渲染 $$ ${residualSummary.doubleDollar}、未渲染 ::: ${residualSummary.containerFence}`);
@@ -602,4 +660,4 @@ function runVerify() {
   console.log(' - ch5-optics 11.1 节：wrap-right 光路图 -> 3 项左侧无序列表 -> 下方居中公式结构完整');
 }
 
-runVerify();
+await runVerify();

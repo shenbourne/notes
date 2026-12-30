@@ -30,6 +30,7 @@ export default defineConfig({
   lang: 'zh-CN',
   title: 'Bourne Shen 笔记库',
   description: '大学数学与物理课程复习笔记',
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]],
   cleanUrls: true,
   lastUpdated: true,
   markdown: {
@@ -58,22 +59,27 @@ export default defineConfig({
         state.pos = end + 2;
         return true;
       });
+      md.core.ruler.push('mark_heading_math', ({ tokens }) => {
+        for (const [index, token] of tokens.entries()) {
+          if (token.type !== 'heading_open') continue;
+          for (const child of tokens[index + 1]?.children ?? []) {
+            if (child.type === 'math_inline') child.meta = { ...child.meta, inHeading: true };
+          }
+        }
+      });
       const renderMathBlock = md.renderer.rules.math_block!;
       const renderMathInline = md.renderer.rules.math_inline!;
       md.renderer.rules.math_inline = (tokens, index, options, env, renderer) => {
         const token = tokens[index];
-        if (token.markup === '$$') {
-          return renderMathBlock(tokens, index, options, env, renderer)
-            .trim().replace(/^<p class='katex-block'>|<\/p>$/g, '');
-        }
         const original = token.content;
         const tex = original.trim();
-        if (/^\\displaystyle(?![A-Za-z])/.test(tex)) {
-          return renderMathInline(tokens, index, options, env, renderer);
-        }
-        token.content = `\\displaystyle ${tex}`;
+        const display = token.markup === '$$';
+        if (!display && !/^\\displaystyle(?![A-Za-z])/.test(tex)) token.content = `\\displaystyle ${tex}`;
         try {
-          return renderMathInline(tokens, index, options, env, renderer);
+          const html = display
+            ? renderMathBlock(tokens, index, options, env, renderer).trim().replace(/^<p class='katex-block'>|<\/p>$/g, '')
+            : renderMathInline(tokens, index, options, env, renderer);
+          return token.meta?.inHeading ? html.replace(/<annotation\b[^>]*>[^]*?<\/annotation>/g, '') : html;
         } finally {
           token.content = original;
         }
@@ -191,6 +197,11 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
+        _render(src, env, md) {
+          const html = md.render(src, env);
+          if (env.frontmatter?.search === false) return '';
+          return html.replace(/<span class="katex-mathml"><math\b[^]*?<\/math><\/span>/g, '');
+        },
         translations: chineseSearchTranslations,
         locales: {
           root: {
