@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitepress';
 import { katex } from '@mdit/plugin-katex';
 import container from 'markdown-it-container';
@@ -34,6 +35,17 @@ export default defineConfig({
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]],
   cleanUrls: true,
   lastUpdated: true,
+  vite: {
+    plugins: [{
+      name: 'notes-outline-breakpoint',
+      enforce: 'pre',
+      resolveId(source, importer) {
+        if (source === './aside' && importer?.endsWith('/vitepress/dist/client/theme-default/composables/outline.js')) {
+          return fileURLToPath(new URL('./theme/outline-breakpoint.ts', import.meta.url)).replace(/\\/g, '/');
+        }
+      },
+    }],
+  },
   markdown: {
     config(md) {
       md.use(tableSpans);
@@ -132,7 +144,7 @@ export default defineConfig({
         ],
       },
       {
-        text: '其他学科',
+        text: '其他主科',
         items: [
           { text: '「复变函数」复习笔记', link: '/complex-analysis' },
           { text: '「概率统计」复习笔记', link: '/probability-statistics' },
@@ -144,7 +156,7 @@ export default defineConfig({
     ],
     sidebar: [
       {
-        text: '核心单科',
+        text: '其他主科',
         collapsed: false,
         items: [
           { text: '「复变函数」复习笔记', link: '/complex-analysis' },
@@ -164,7 +176,7 @@ export default defineConfig({
         ],
       },
       {
-        text: '基础物理学（Chapter 1–6）',
+        text: '基础物理学',
         collapsed: false,
         items: [
           { text: 'Chapter 1 动力学', link: '/physics/ch1-dynamics' },

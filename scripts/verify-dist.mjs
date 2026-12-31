@@ -78,17 +78,10 @@ function cssRule(css, selector) {
 }
 
 function mediaRules(css, condition) {
-  const prefix = `@media(${condition}){`;
-  const compact = css.replace(/\s/g, '');
-  const rules = [];
-  let start = compact.indexOf(prefix);
-  while (start !== -1) {
-    const end = compact.indexOf('}}', start + prefix.length);
-    if (end === -1) break;
-    rules.push(compact.slice(start + prefix.length, end + 1));
-    start = compact.indexOf(prefix, end + 2);
-  }
-  return rules.join('');
+  return [...css.matchAll(/@media\s*([^{]+)\{((?:[^{}]*\{[^{}]*\})*)\}/g)]
+    .filter(([, query]) => query.replace(/\s/g, '') === `(${condition})`)
+    .map(([, , rules]) => rules)
+    .join('');
 }
 
 function collectIds(html) {
@@ -187,7 +180,19 @@ async function runVerify() {
   };
 
   const homeHtml = getHtml('index.html');
-  const homeNav = collectLinks(homeHtml.match(/<header class="VPNav"[^]*?<\/header>/)?.[0] ?? '');
+  const homeNavHtml = homeHtml.match(/<header class="VPNav"[^]*?<\/header>/)?.[0] ?? '';
+  const homeNav = collectLinks(homeNavHtml);
+  const subjectGroups = ['其他主科', '数学分析', '基础物理学'];
+  for (const group of subjectGroups) {
+    assert(homeNavHtml.includes(`>${group}</span>`), `顶部导航缺少分组「${group}」`);
+    assert(homeHtml.includes(`<h2>${group}</h2>`), `首页卡片缺少分组「${group}」`);
+  }
+  const retiredGroup = /核心单[科]|其他学[科]|基础物理学\s*[（(]\s*Chapter\s*1\s*[-‐‑‒–—−]\s*6\s*[）)]/i;
+  for (const file of walkFiles(DIST_DIR).filter((file) => /\.(?:html|js|json|css)$/.test(file))) {
+    const relative = path.relative(DIST_DIR, file).replace(/\\/g, '/');
+    const text = relative.endsWith('.html') ? getHtml(relative) : fs.readFileSync(file, 'utf8');
+    assert(!retiredGroup.test(decodeEntities(text)), `${relative} 包含旧学科分组名称`);
+  }
   const homeCards = new Map([...homeHtml.matchAll(
     /<a class="note-card" href="([^"]+)"><strong>([^<]+)<\/strong><span>([^<]+)<\/span><\/a>/g,
   )].map(([, url, title, description]) => [url, { title: textContent(title), description: textContent(description) }]));
@@ -231,8 +236,12 @@ async function runVerify() {
     );
     const card = homeCards.get(url);
     assert(card?.title === title && card.description && !legacyTitle.test(card.description), `${url} 首页卡片名称或简介无效`);
-    const sidebar = collectLinks(html.match(/<aside class="VPSidebar"[^]*?<\/aside>/)?.[0] ?? '');
+    const sidebarHtml = html.match(/<aside class="VPSidebar"[^]*?<\/aside>/)?.[0] ?? '';
+    const sidebar = collectLinks(sidebarHtml);
     assert(hasCanonicalLabels(sidebar), `${page} 的侧栏未完整使用 14 个规范名称`);
+    for (const group of subjectGroups) {
+      assert(sidebarHtml.includes(`>${group}</h2>`), `${page} 的侧栏缺少分组「${group}」`);
+    }
     verifiedNotes += 1;
   }
 
@@ -431,6 +440,20 @@ async function runVerify() {
     /width:calc\(var\(--notes-aside-width\)\s*-\s*16px\)/.test(cssRule(styleCss, '.VPDoc.has-sidebar .aside-container')) &&
     /display:inline-block/.test(outlineMath) && /visibility:hidden/.test(cssRule(styleCss, '.outline-math-clipped')),
   '打包 CSS 缺少 344px 右侧目录或目录公式截断保护');
+  const twoColumn = mediaRules(styleCss, '960px<=width<1440px');
+  const deskLayout = mediaRules(styleCss, 'min-width:960px');
+  const threeColumn = mediaRules(styleCss, 'min-width:1440px');
+  assert(
+    /display:block/.test(cssRule(deskLayout, '.VPDoc.has-sidebar .aside')) &&
+    /visibility:hidden/.test(cssRule(mediaRules(styleCss, 'width<1440px'), '.Layout>.VPSidebar:not(.open)')) &&
+    /padding:0(?:;|$)/.test(cssRule(twoColumn, '#VPContent.has-sidebar')) &&
+    /display:block/.test(cssRule(twoColumn, '.Layout>.VPLocalNav.has-sidebar')) &&
+    /display:flex/.test(cssRule(twoColumn, '.Layout>.VPLocalNav.has-sidebar .menu')) &&
+    /display:none/.test(cssRule(twoColumn, '.Layout>.VPLocalNav.has-sidebar .VPLocalNavOutlineDropdown')) &&
+    /display:block/.test(cssRule(twoColumn, '.Layout>.VPBackdrop')) &&
+    /width:var\(--vp-sidebar-width\)/.test(cssRule(threeColumn, '.Layout aside.VPSidebar')),
+    '打包 CSS 未保留 960px 起右侧目录优先和 1440px 起三栏同显的规则',
+  );
   const spanRule = cssRule(styleCss, '.vp-doc table :is(th,td):is([rowspan],[colspan])');
   assert(/text-align:center!important/.test(spanRule) && /vertical-align:middle/.test(spanRule) &&
     /border-color:var\(--vp-c-divider\)/.test(spanRule) && /background:var\(--vp-c-bg-soft\)/.test(spanRule),
@@ -476,6 +499,9 @@ async function runVerify() {
     /(?:^|;)\s*overflow:\s*visible(?:;|$)/.test(cssRule(styleCss, '.vp-doc table .katex-display')),
     '打包 CSS 未消除表格单元格内行间公式的独立滚动条',
   );
+  const mobileMath = cssRule(mediaRules(styleCss, 'max-width:640px'), '.vp-doc .katex:not(.katex-display .katex,table .katex)');
+  assert(/max-width:100%/.test(mobileMath) && /overflow-x:auto/.test(mobileMath),
+    '打包 CSS 未限制窄屏长行内公式的横向溢出');
   assert(!/@import[^;]*?(?:https?:)?\/\//i.test(styleCss), '打包 CSS 加载了外部样式表');
 
   const residualSummary = { wikilink: 0, callout: 0, blockId: 0, imageModifier: 0, doubleDollar: 0, containerFence: 0 };
@@ -718,12 +744,13 @@ async function runVerify() {
   console.log('构建产物校验全部通过：');
   console.log(` - 核心页面：${summary.corePagesFound}/15（dist 全部 HTML 页面：${summary.totalHtmlPages}）`);
   console.log(` - 规范标题与路由：${verifiedNotes}/14 篇；frontmatter、<title>、一级标题、顶部导航、侧栏和首页卡片一致`);
+  console.log(' - 学科分组：顶部导航、侧栏与首页名称一致，构建产物无旧名称');
   console.log(` - KaTeX 公式渲染数：${katexSpanCount}，katex-error：${katexErrorCount}`);
   console.log(` - 行内 \\displaystyle：${displaystyleCount}/${inlineMathCount}（100%）；display 公式：${blockMathCount}/961（表格内 ${tableStats.displayMath}/176）`);
   console.log(` - 标题 ID：${headingIds.length}/496 与基线一致；公式标题：${mathHeadings.size}/16（概率统计 14、振动与波 1、光学 1）`);
   console.log(` - 本地搜索：${path.basename(searchAssets[0])}，标题完整、零 LaTeX 源码泄露`);
   console.log(` - 本地 KaTeX CSS：assets/${summary.katexCssAsset}；本地 KaTeX_*.woff2 字体：${summary.woff2FontCount} 个；未引用外部样式表或字体`);
-  console.log(' - 正文最大宽度：900px；左侧栏 / 右侧目录：344px / 344px；布局最大宽度：1880px');
+  console.log(' - 960px 起右侧目录优先，1440px 起三栏同显；正文 / 左侧栏 / 右侧目录：最宽 900px / 344px / 344px；布局最大宽度：1880px');
   console.log(` - 语法残留：双链 ${residualSummary.wikilink}、Callout ${residualSummary.callout}、裸块 ID ${residualSummary.blockId}、图片修饰 ${residualSummary.imageModifier}、未渲染 $$ ${residualSummary.doubleDollar}、未渲染 ::: ${residualSummary.containerFence}`);
   console.log(` - 站内锚点：${hashLinksMatched}/${hashLinksChecked} 命中（100%）；块双链 ${blockLinksChecked}/9，线性代数第 5 节标题双链 ${headingWikilinkChecked}/1`);
   console.log(` - 外部图片：${renderedImageUrls.length}/112，右环绕 ${wrapRightCount}/33，块级居中 ${wrapBlockCount}/1；桌面浮动、块级清除浮动与移动端居中规则齐全`);

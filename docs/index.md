@@ -16,7 +16,7 @@ hero:
 
 <div class="notes-intro">
   <section class="notes-group">
-    <h2>核心单科</h2>
+    <h2>其他主科</h2>
     <div class="note-grid">
       <a class="note-card" href="/complex-analysis"><strong>「复变函数」复习笔记</strong><span>解析函数、积分、级数、留数与保角映射</span></a>
       <a class="note-card" href="/probability-statistics"><strong>「概率统计」复习笔记</strong><span>随机变量、数字特征、极限定理与统计推断</span></a>

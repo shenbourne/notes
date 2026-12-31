@@ -23,7 +23,7 @@ npm run docs:dev
 | `npm run docs:build` | 构建静态站点到 `docs/.vitepress/dist` |
 | `npm run docs:preview` | 本地预览构建产物 |
 | `npm run sync:obsidian` | 从本机 Obsidian 白名单源目录重新同步 14 篇笔记 |
-| `npm run verify` | 对构建产物执行页面、公式、字体、语法残留、锚点与图片断言 |
+| `npm run verify` | 对构建产物执行页面、分组名称、响应式样式、公式、字体、锚点与图片断言 |
 
 ## 从 Obsidian 同步更新
 
@@ -50,6 +50,8 @@ npm run docs:build && npm run verify
 ```
 
 `verify` 会检查 15 个核心页面、14 篇笔记的显示名与路由、公式渲染与本地字体、Callout 配色、表格居中、站内锚点、Obsidian 语法残留、112 张外部图片及 33 处右环绕图片，并检查光学 11.1 节三定律的排版结构。
+
+笔记页的响应式布局：小于 `960px` 时通过本地导航打开侧栏或本页目录；`960px` 至 `1440px`（不含）常驻右侧目录，左侧栏从「菜单」呼出；`1440px` 起左右栏同时常驻。两侧常驻栏各宽 `344px`，正文最大宽度 `900px`，首页不使用这套三栏布局。目录高亮沿用默认主题逻辑，仅通过 `notes-outline-breakpoint` 同步其启用断点；升级 VitePress 后应复测 `960px` 到 `1279px` 的目录滚动高亮。
 
 ## 部署到 Cloudflare Pages
 
